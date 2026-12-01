@@ -23,6 +23,9 @@ import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from normalize import canonical  # noqa: E402
+
 DATA = os.path.abspath(os.path.join(HERE, "..", "data"))
 SNAP = os.path.abspath(os.path.join(HERE, "..", "snapshots"))
 CHANGES = os.path.join(DATA, "changes.json")
@@ -117,8 +120,15 @@ def ids_lmarena(doc):
 
 
 def ids_aa(doc):
-    return {m["slug"]: m.get("intelligenceIndex")
-            for m in (doc.get("models") or []) if m.get("slug")}
+    """按 canonical(name) 对齐 AA 模型 —— 与合成层 build_aa() 同一个键。
+
+    2026-12-01 源站把 slug 字段整体下线（294 条全部没有 slug），若继续按
+    slug 做键，288 个旧条目会被误判成「掉出」（MAX_LIST 截断后才只显示 40），
+    真实按 canonical(name) 是掉出 10 / 新增 17。模型 id 本来就是
+    canonical(name) 算出来的，差异报告必须与页面用同一把尺子。
+    """
+    return {canonical(m["name"])[0]: m.get("intelligenceIndex")
+            for m in (doc.get("models") or []) if m.get("name")}
 
 
 def ids_llmstats(doc):

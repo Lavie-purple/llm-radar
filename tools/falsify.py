@@ -126,6 +126,10 @@ CASES = [
      '', 'check_unranked.py'),
     ('变更报告不回写页面（页面「自上次以来」永远慢一轮）',
      SA, '    sync_changes_to_app(payload)\n', '', 'check_unranked.py'),
+    # AA 2026-12-01 把 slug 整个下线；diff 退回去按 slug 会把全库误判成掉出。
+    ('AA diff 退回按 slug 做键（源站下线该字段就全库假掉出）',
+     SA, '    return {canonical(m["name"])[0]: m.get("intelligenceIndex")',
+     '    return {m.get("slug"): m.get("intelligenceIndex")', 'check_unranked.py'),
 ]
 
 # 需要联网 + 真浏览器的用例，默认不跑（每次推完手动开一次就够）。

@@ -28,6 +28,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 TOOLS = os.path.join(ROOT, 'tools')
 sys.path.insert(0, TOOLS)
+from normalize import canonical  # noqa: E402
 
 fails = 0
 total = 0
@@ -116,6 +117,35 @@ def main():
     check(calls >= 2,
           'snapshot.py 两个分支都保留了变更回写调用（别静默掉）',
           '%d 处' % calls)
+
+    # ⑥ AA 变更报告的键必须与合成层同一把尺子（2026-12-01 源站下线 slug）
+    # 注入夹具：同样两个人，一个有 slug 一个没有，canonical(name) 必须给出同一 id。
+    # 若 diff 退回按 slug，整份 AA 会被误判成「全掉出 + 全新增」。
+    sp = importlib.util.spec_from_file_location(
+        'snapshot_probe', os.path.join(TOOLS, 'snapshot.py'))
+    sn = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(sn)
+    fixture_a = {"models": [{"name": "Alpha 2 Pro", "slug": "a", "intelligenceIndex": 50}]}
+    fixture_b = {"models": [{"name": "Alpha 2 Pro", "intelligenceIndex": 52}]}
+    # 异常也算失败（拆掉修复后 ids_aa 会对无 slug 夹具抛 KeyError）——
+    # 崩溃不能让整条守卫「没跑完」，必须落成可见的 FAIL。
+    try:
+        ka = sn.ids_aa(fixture_a)
+        kb = sn.ids_aa(fixture_b)
+    except Exception:
+        ka, kb = {}, {}
+    check(bool(ka) and bool(kb) and set(ka) == set(kb),
+          'AA diff 在无 slug 时仍给出与有 slug 相同的 id（源站随时可能下线字段）',
+          '%s / %s' % (list(ka), list(kb)))
+    check(set(ka) == {canonical('Alpha 2 Pro')[0]},
+          'AA diff 的键是 canonical(name)，与合成层 build_aa 同一把尺子',
+          str(list(ka)))
+    # 真实数据自证：本轮 aa.json 确实没有 slug，这条守卫不是空跑
+    aa_now = load(os.path.join(ROOT, 'data', 'aa.json'))
+    check(len(aa_now.get('models') or []) > 0 and
+          not any(m.get('slug') for m in aa_now['models']),
+          '当前 AA 数据确实没有 slug（夹具针对的是真实故障，不是假想）',
+          '%d 条模型' % len(aa_now.get('models') or []))
 
     print()
     print('无名次核验：%d 项 ／ FAIL %d' % (total, fails))
