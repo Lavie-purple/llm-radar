@@ -5,13 +5,13 @@
   "note": "解析自页面内嵌 RSC payload，未使用官方 API（免 key）。Intelligence Index 版本请以站方标注为准。",
   "licenseNote": "isOpenWeights 字段区分开放权重与闭源；官方另有 Openness Index。"
  },
- "fetchedAt": "2026-12-01T21:06:40+08:00",
- "count": 294,
+ "fetchedAt": "2026-12-09T21:18:04+08:00",
+ "count": 291,
  "coverage": {
-  "intelligenceIndex": 128,
-  "omniscience": 136,
+  "intelligenceIndex": 130,
+  "omniscience": 138,
   "gdpval": 0,
-  "price": 177,
+  "price": 176,
   "speed": 0
  },
  "models": [
@@ -22,6 +22,19 @@
    "isReasoning": false,
    "isOpenWeights": false,
    "contextWindowTokens": 256000
+  },
+  {
+   "name": "MiniMax-M4 (Max)",
+   "shortName": "MiniMax-M4 (max)",
+   "modelCreatorName": "MiniMax",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 46.6982704751241,
+   "omniscience": 16.4,
+   "price1mInputTokens": 0.8,
+   "price1mOutputTokens": 3.1,
+   "cacheHitPrice": 0.05
   },
   {
    "name": "Qwen3.5 Omni Plus",
@@ -309,7 +322,8 @@
    "isOpenWeights": true,
    "contextWindowTokens": 131072,
    "price1mInputTokens": 0.07,
-   "price1mOutputTokens": 0.3
+   "price1mOutputTokens": 0.3,
+   "cacheHitPrice": 0.07
   },
   {
    "name": "o3",
@@ -531,20 +545,6 @@
    "cacheHitPrice": 0.5
   },
   {
-   "name": "MiniMax-M3",
-   "shortName": "MiniMax-M3",
-   "modelCreatorName": "MiniMax",
-   "isReasoning": true,
-   "isOpenWeights": true,
-   "contextWindowTokens": 1000000,
-   "intelligenceIndex": 19.0483629313801,
-   "omniscience": -5.5,
-   "price1mInputTokens": 0.3,
-   "price1mOutputTokens": 1.2,
-   "cacheHitPrice": 0.06,
-   "cacheWritePrice": 0.375
-  },
-  {
    "name": "Mistral Large 4 (Medium)",
    "shortName": "Mistral Large 4 (medium)",
    "modelCreatorName": "Mistral",
@@ -584,6 +584,19 @@
    "price1mInputTokens": 0.06,
    "price1mOutputTokens": 0.2,
    "cacheHitPrice": 0.035
+  },
+  {
+   "name": "GLM-5.4 (Low)",
+   "shortName": "GLM-5.4 (low)",
+   "modelCreatorName": "Z AI",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 31.0190071134168,
+   "omniscience": -5.033333333333333,
+   "price1mInputTokens": 1.4,
+   "price1mOutputTokens": 4.4,
+   "cacheHitPrice": 0.26
   },
   {
    "name": "LFM3-VL-2B",
@@ -756,19 +769,6 @@
    "contextWindowTokens": 262144
   },
   {
-   "name": "Qwen3.8 27B (Non-reasoning)",
-   "shortName": "Qwen3.8 27B (non-reasoning)",
-   "modelCreatorName": "Alibaba",
-   "isReasoning": false,
-   "isOpenWeights": true,
-   "contextWindowTokens": 256000,
-   "intelligenceIndex": 10.0316676028892,
-   "omniscience": -7.266666666666667,
-   "price1mInputTokens": 0.5,
-   "price1mOutputTokens": 3,
-   "cacheHitPrice": 0.1
-  },
-  {
    "name": "Muse Spark Open (Xhigh)",
    "shortName": "Muse Spark Open (xhigh)",
    "modelCreatorName": "Meta",
@@ -811,7 +811,8 @@
    "isOpenWeights": true,
    "contextWindowTokens": 131072,
    "price1mInputTokens": 0.05,
-   "price1mOutputTokens": 0.22
+   "price1mOutputTokens": 0.22,
+   "cacheHitPrice": 0.05
   },
   {
    "name": "Muse Wonder (High)",
@@ -1012,14 +1013,6 @@
    "omniscience": -4.4
   },
   {
-   "name": "Doubao Seed Code",
-   "shortName": "Doubao Seed Code",
-   "modelCreatorName": "ByteDance Seed",
-   "isReasoning": true,
-   "isOpenWeights": false,
-   "contextWindowTokens": 256000
-  },
-  {
    "name": "EXAONE 4.5 33B (Reasoning)",
    "shortName": "EXAONE 4.5 33B",
    "modelCreatorName": "LG AI Research",
@@ -1034,19 +1027,6 @@
    "isReasoning": false,
    "isOpenWeights": true,
    "contextWindowTokens": 128000
-  },
-  {
-   "name": "Ling 3.1 Flash 1019",
-   "shortName": "Ling 3.1 Flash 1019",
-   "modelCreatorName": "InclusionAI",
-   "isReasoning": true,
-   "isOpenWeights": true,
-   "contextWindowTokens": 1048576,
-   "intelligenceIndex": 29.654715329433,
-   "omniscience": -0.13333333333333333,
-   "price1mInputTokens": 0.3,
-   "price1mOutputTokens": 0.9,
-   "cacheHitPrice": 0.06
   },
   {
    "name": "K2 Horizon MoVA 36B A4B",
@@ -1263,6 +1243,16 @@
    "contextWindowTokens": 131072
   },
   {
+   "name": "Nanbeige4.3-3B",
+   "shortName": "Nanbeige4.3-3B",
+   "modelCreatorName": "Nanbeige",
+   "isReasoning": true,
+   "isOpenWeights": true,
+   "contextWindowTokens": 524288,
+   "intelligenceIndex": 14.8909325648274,
+   "omniscience": -2.8333333333333335
+  },
+  {
    "name": "Nova 2.0 Lite (High)",
    "shortName": "Nova 2.0 Lite (high)",
    "modelCreatorName": "Amazon",
@@ -1315,19 +1305,6 @@
    "contextWindowTokens": 262144
   },
   {
-   "name": "Qwen3.8 27B (Medium)",
-   "shortName": "Qwen3.8 27B (medium)",
-   "modelCreatorName": "Alibaba",
-   "isReasoning": true,
-   "isOpenWeights": true,
-   "contextWindowTokens": 256000,
-   "intelligenceIndex": 17.5023479440148,
-   "omniscience": -35.86666666666667,
-   "price1mInputTokens": 0.5,
-   "price1mOutputTokens": 3,
-   "cacheHitPrice": 0.1
-  },
-  {
    "name": "Kimi K3.1 Pro",
    "shortName": "Kimi K3.1 Pro",
    "modelCreatorName": "Kimi",
@@ -1347,16 +1324,6 @@
    "isReasoning": true,
    "isOpenWeights": false,
    "contextWindowTokens": 128000
-  },
-  {
-   "name": "Qwen3.6 35B A3B (Non-reasoning)",
-   "shortName": "Qwen3.6 35B A3B (non-reasoning)",
-   "modelCreatorName": "Alibaba",
-   "isReasoning": false,
-   "isOpenWeights": true,
-   "contextWindowTokens": 262144,
-   "price1mInputTokens": 0.375,
-   "price1mOutputTokens": 2.25
   },
   {
    "name": "Ministral 3 3B",
@@ -1516,6 +1483,19 @@
    "contextWindowTokens": 65536
   },
   {
+   "name": "Ling 3.2 Flash",
+   "shortName": "Ling 3.2 Flash",
+   "modelCreatorName": "InclusionAI",
+   "isReasoning": true,
+   "isOpenWeights": true,
+   "contextWindowTokens": 1048576,
+   "intelligenceIndex": 32.6594496648168,
+   "omniscience": 8.166666666666666,
+   "price1mInputTokens": 0.075,
+   "price1mOutputTokens": 0.22,
+   "cacheHitPrice": 0.015
+  },
+  {
    "name": "Mercury 2.5",
    "shortName": "Mercury 2.5",
    "modelCreatorName": "Inception",
@@ -1573,6 +1553,19 @@
    "cacheHitPrice": 0.014
   },
   {
+   "name": "Muse Ember 1.1 (Max)",
+   "shortName": "Muse Ember 1.1 (max)",
+   "modelCreatorName": "Meta",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1048576,
+   "intelligenceIndex": 40.76129367865,
+   "omniscience": 6.833333333333333,
+   "price1mInputTokens": 0.07,
+   "price1mOutputTokens": 0.35,
+   "cacheHitPrice": 0.002
+  },
+  {
    "name": "MiniCPM5-1B (Reasoning)",
    "shortName": "MiniCPM5-1B",
    "modelCreatorName": "OpenBMB",
@@ -1587,19 +1580,6 @@
    "isReasoning": false,
    "isOpenWeights": true,
    "contextWindowTokens": 256000
-  },
-  {
-   "name": "Muse Ember (Xhigh)",
-   "shortName": "Muse Ember (xhigh)",
-   "modelCreatorName": "Meta",
-   "isReasoning": true,
-   "isOpenWeights": false,
-   "contextWindowTokens": 1048576,
-   "intelligenceIndex": 34.1654659114838,
-   "omniscience": 7.733333333333333,
-   "price1mInputTokens": 0.1,
-   "price1mOutputTokens": 0.5,
-   "cacheHitPrice": 0.004
   },
   {
    "name": "Gemini 4 Neon (Xhigh)",
@@ -1658,19 +1638,6 @@
    "isReasoning": true,
    "isOpenWeights": true,
    "contextWindowTokens": 256000
-  },
-  {
-   "name": "Qwen3.8 27B (Low)",
-   "shortName": "Qwen3.8 27B (low)",
-   "modelCreatorName": "Alibaba",
-   "isReasoning": true,
-   "isOpenWeights": true,
-   "contextWindowTokens": 256000,
-   "intelligenceIndex": 15.6850612405479,
-   "omniscience": -21.466666666666665,
-   "price1mInputTokens": 0.5,
-   "price1mOutputTokens": 3,
-   "cacheHitPrice": 0.1
   },
   {
    "name": "Solar Open2 250B",
@@ -1786,16 +1753,6 @@
    "contextWindowTokens": 128000
   },
   {
-   "name": "Qwen3.6 35B A3B (Reasoning)",
-   "shortName": "Qwen3.6 35B A3B",
-   "modelCreatorName": "Alibaba",
-   "isReasoning": true,
-   "isOpenWeights": true,
-   "contextWindowTokens": 262144,
-   "price1mInputTokens": 0.375,
-   "price1mOutputTokens": 2.25
-  },
-  {
    "name": "Gemini 4 Hydrogen (Low)",
    "shortName": "Gemini 4 Hydrogen (low)",
    "modelCreatorName": "Google",
@@ -1848,6 +1805,18 @@
    "price1mInputTokens": 0.95,
    "price1mOutputTokens": 4,
    "cacheHitPrice": 0.19
+  },
+  {
+   "name": "MiniCPM5-15B-A2.5B",
+   "shortName": "MiniCPM5-15B-A2.5B",
+   "modelCreatorName": "OpenBMB",
+   "isReasoning": true,
+   "isOpenWeights": true,
+   "contextWindowTokens": 524288,
+   "intelligenceIndex": 10.8546812447609,
+   "omniscience": -2.2666666666666666,
+   "price1mInputTokens": 0,
+   "price1mOutputTokens": 0
   },
   {
    "name": "Qwen3.8 2.4T A95B",
@@ -2098,6 +2067,19 @@
    "contextWindowTokens": 262144
   },
   {
+   "name": "Tencent Hy4 Flash",
+   "shortName": "Tencent Hy4 Flash",
+   "modelCreatorName": "Tencent",
+   "isReasoning": true,
+   "isOpenWeights": true,
+   "contextWindowTokens": 1048576,
+   "intelligenceIndex": 24.3039032635036,
+   "omniscience": -24.666666666666668,
+   "price1mInputTokens": 0.07,
+   "price1mOutputTokens": 0.281,
+   "cacheHitPrice": 0.003
+  },
+  {
    "name": "Apriel-v1.6-15B-Thinker",
    "shortName": "Apriel-v1.6-15B-Thinker",
    "modelCreatorName": "ServiceNow",
@@ -2207,19 +2189,6 @@
    "isReasoning": false,
    "isOpenWeights": true,
    "contextWindowTokens": 4096
-  },
-  {
-   "name": "Qwen3.8 27B (Xhigh)",
-   "shortName": "Qwen3.8 27B (xhigh)",
-   "modelCreatorName": "Alibaba",
-   "isReasoning": true,
-   "isOpenWeights": true,
-   "contextWindowTokens": 256000,
-   "intelligenceIndex": 20.1068756031705,
-   "omniscience": -6.366666666666666,
-   "price1mInputTokens": 0.5,
-   "price1mOutputTokens": 3,
-   "cacheHitPrice": 0.1
   },
   {
    "name": "Motif 3",
@@ -2450,6 +2419,19 @@
    "cacheWritePrice": 1.25
   },
   {
+   "name": "Solar Mini 4.5",
+   "shortName": "Solar Mini 4.5",
+   "modelCreatorName": "Upstage",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 524288,
+   "intelligenceIndex": 24.4525809356459,
+   "omniscience": 4.966666666666667,
+   "price1mInputTokens": 0.1,
+   "price1mOutputTokens": 0.4,
+   "cacheHitPrice": 0.01
+  },
+  {
    "name": "Falcon-H1R-7B",
    "shortName": "Falcon-H1R-7B",
    "modelCreatorName": "TII UAE",
@@ -2504,19 +2486,6 @@
    "cacheHitPrice": 0.15
   },
   {
-   "name": "GLM-5.3 (Low)",
-   "shortName": "GLM-5.3 (low)",
-   "modelCreatorName": "Z AI",
-   "isReasoning": true,
-   "isOpenWeights": true,
-   "contextWindowTokens": 1000000,
-   "intelligenceIndex": 23.1079373025379,
-   "omniscience": -11.166666666666666,
-   "price1mInputTokens": 1.4,
-   "price1mOutputTokens": 4.4,
-   "cacheHitPrice": 0.26
-  },
-  {
    "name": "GPT-6.2 Astra (Low)",
    "shortName": "GPT-6.2 Astra (low)",
    "modelCreatorName": "OpenAI",
@@ -2541,19 +2510,6 @@
    "omniscience": -48.53333333333333,
    "price1mInputTokens": 0,
    "price1mOutputTokens": 0
-  },
-  {
-   "name": "GLM-5.3 (Max)",
-   "shortName": "GLM-5.3 (max)",
-   "modelCreatorName": "Z AI",
-   "isReasoning": true,
-   "isOpenWeights": true,
-   "contextWindowTokens": 1000000,
-   "intelligenceIndex": 31.5523717428719,
-   "omniscience": 6.033333333333333,
-   "price1mInputTokens": 1.4,
-   "price1mOutputTokens": 4.4,
-   "cacheHitPrice": 0.26
   },
   {
    "name": "GPT-6.2 Sol (High)",
@@ -2601,6 +2557,20 @@
    "price1mInputTokens": 0.175,
    "price1mOutputTokens": 0.4,
    "cacheHitPrice": 0.14
+  },
+  {
+   "name": "Amazon Ergo",
+   "shortName": "Amazon Ergo",
+   "modelCreatorName": "Amazon",
+   "isReasoning": true,
+   "isOpenWeights": true,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 38.0205690673569,
+   "omniscience": 19.066666666666666,
+   "price1mInputTokens": 1,
+   "price1mOutputTokens": 3,
+   "cacheHitPrice": 0.03,
+   "cacheWritePrice": 1.25
   },
   {
    "name": "Tencent Hy4",
@@ -2761,19 +2731,6 @@
    "price1mOutputTokens": 0.2
   },
   {
-   "name": "Muse Ember (Max)",
-   "shortName": "Muse Ember (max)",
-   "modelCreatorName": "Meta",
-   "isReasoning": true,
-   "isOpenWeights": false,
-   "contextWindowTokens": 1048576,
-   "intelligenceIndex": 36.0920058571983,
-   "omniscience": 7.366666666666666,
-   "price1mInputTokens": 0.1,
-   "price1mOutputTokens": 0.5,
-   "cacheHitPrice": 0.004
-  },
-  {
    "name": "Mistral Medium 3.5",
    "shortName": "Mistral Medium 3.5",
    "modelCreatorName": "Mistral",
@@ -2787,12 +2744,17 @@
    "cacheHitPrice": 0.15
   },
   {
-   "name": "Mi:dm K 2.5 Pro",
-   "shortName": "Mi:dm K 2.5 Pro",
-   "modelCreatorName": "Korea Telecom",
+   "name": "Qwen4 35B A3B (Xhigh)",
+   "shortName": "Qwen4 35B A3B (xhigh)",
+   "modelCreatorName": "Alibaba",
    "isReasoning": true,
-   "isOpenWeights": false,
-   "contextWindowTokens": 128000
+   "isOpenWeights": true,
+   "contextWindowTokens": 983616,
+   "intelligenceIndex": 24.714610711491,
+   "omniscience": 2.3666666666666667,
+   "price1mInputTokens": 0.06,
+   "price1mOutputTokens": 0.36,
+   "cacheHitPrice": 0.003
   },
   {
    "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
@@ -2835,7 +2797,7 @@
    "omniscience": -2.8666666666666667,
    "price1mInputTokens": 0.15,
    "price1mOutputTokens": 0.5,
-   "cacheHitPrice": 0.05
+   "cacheHitPrice": 0.04
   },
   {
    "name": "Inkling 2 Small",
@@ -2983,7 +2945,7 @@
    "omniscience": -46.43333333333333,
    "price1mInputTokens": 0.15,
    "price1mOutputTokens": 0.6,
-   "cacheHitPrice": 0.125
+   "cacheHitPrice": 0.15
   },
   {
    "name": "Gemini 4 Hydrogen (Medium)",
@@ -3032,6 +2994,19 @@
    "omniscience": -13.4
   },
   {
+   "name": "GLM-5.4 (High)",
+   "shortName": "GLM-5.4 (high)",
+   "modelCreatorName": "Z AI",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 35.8564967801431,
+   "omniscience": 1.3333333333333333,
+   "price1mInputTokens": 1.4,
+   "price1mOutputTokens": 4.4,
+   "cacheHitPrice": 0.26
+  },
+  {
    "name": "Claude Opus 5.5 (High, Default Fallback)",
    "shortName": "Claude Opus 5.5 (high)",
    "modelCreatorName": "Anthropic",
@@ -3044,14 +3019,6 @@
    "price1mOutputTokens": 20,
    "cacheHitPrice": 0.2,
    "cacheWritePrice": 5
-  },
-  {
-   "name": "Agnes 2.5 Pro Beta",
-   "shortName": "Agnes 2.5 Pro Beta",
-   "modelCreatorName": "Sapiens AI",
-   "isReasoning": true,
-   "isOpenWeights": false,
-   "contextWindowTokens": 1000000
   },
   {
    "name": "Nova 2.0 Pro Preview (Low)",
@@ -3078,6 +3045,19 @@
    "isReasoning": true,
    "isOpenWeights": false,
    "contextWindowTokens": 1000000
+  },
+  {
+   "name": "GLM-5.4 (Max)",
+   "shortName": "GLM-5.4 (max)",
+   "modelCreatorName": "Z AI",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 41.6819477980116,
+   "omniscience": 17.2,
+   "price1mInputTokens": 1.4,
+   "price1mOutputTokens": 4.4,
+   "cacheHitPrice": 0.26
   },
   {
    "name": "LFM2 24B A2B",
