@@ -209,7 +209,16 @@ node tools/check_deploy.js --wait=120   # 等 Pages 追平 + 部署任务跑完�
   `snapshot.py` 和 `build_history.py` 不设防：旧 `aa.json` 被复制进 `snapshots/2026-12-01/`、
   回写进 `app.json` 的变更条却写着「11-14→12-01、新增 41」——页面数据与变更条自相矛盾。
   **处置**：发现抓取非全绿时，不要直接看变更报告；单独重跑失败的抓取器，再重跑整条管道
-  覆盖当天快照。这是目前的已知缺口（管道本身尚未把这一步自动化）。
+  覆盖当天快照。**2026-12-09 已根治**：`run_all.py` 现在用 `chain_ok`（四源全绿 + 体检通过）
+  把快照 / 变更报告 / 走势整条链包住，抓取失败时一并跳过，不再写旧数据基线。
+  `check_unranked.py` 与 `falsify.py` 都有对应守卫（拆掉跳过分支会变红）。
+- **llm-stats 2026-12-09 把数据从首页 RSC 移到后端 API。** 首页 HTML 从数 MB 缩到 165KB，
+  RSC 里一个模型数组都没有；真数据在 `https://api.zeroeval.com`（从页面 JS bundle 的
+  `BACKEND_URL` 常量解出）：`/leaderboard/models/full?justCanonicals=true` 给模型档案，
+  `/leaderboard/indexes/compact?payloadVersion=2` 给分类榜（404 回退 `/indexes/all`）。
+  抓取器改成 API 优先 + 旧 RSC 兼容回退，两边都拿不到就明确失败、不写半份文件。
+  当天该后端整站 504（Cloudflare `error_category=origin`、`retryable=true`，
+  独立网络通道复测一致），属源站故障：本轮**不推进数据**，保持 12-01 的完整版本在线上。
 
 ---
 

@@ -42,6 +42,10 @@ CD = os.path.join(ROOT, 'tools', 'check_deploy.js')
 BA = os.path.join(ROOT, 'tools', 'build_app.py')
 # 变更报告慢一轮（build_app 读的是上一轮 changes.json）也是数据层问题。
 SA = os.path.join(ROOT, 'tools', 'snapshot.py')
+# 抓取部分失败时快照/变更条照写，会让旧数据冒充当天（2026-12-09）。
+RA = os.path.join(ROOT, 'tools', 'run_all.py')
+# llm-stats 2026-12-09 改版：数据从首页 RSC 移到后端 API
+LS = os.path.join(ROOT, 'tools', 'fetch_llmstats.py')
 NODE = os.environ.get('NODE_BIN') or 'node'
 NET = os.environ.get('FALSIFY_NET') == '1'
 
@@ -130,6 +134,17 @@ CASES = [
     ('AA diff 退回按 slug 做键（源站下线该字段就全库假掉出）',
      SA, '    return {canonical(m["name"])[0]: m.get("intelligenceIndex")',
      '    return {m.get("slug"): m.get("intelligenceIndex")', 'check_unranked.py'),
+    # 抓取部分失败时若照写快照，旧数据会被标成今天，变更条也跟着说谎。
+    ('快照链失去链条条件（抓取失败也写旧数据基线）',
+     RA, '    if not chain_ok:\n        print("快照 / 变更报告 / 走势一并跳过',
+     '    if True:\n        print("快照 / 变更报告 / 走势一并跳过', 'check_unranked.py'),
+    # llm-stats 2026-12-09 把数据从页面 RSC 移到后端 API；退回旧通道会静默抓空。
+    ('llm-stats 抓取器退回旧 RSC 单通道（首页已无数据）',
+     LS, 'BACKEND_URL = "https://api.zeroeval.com"',
+     'BACKEND_URL = "https://api.llm-stats.invalid"', 'check_unranked.py'),
+    ('llm-stats 去掉 model_id 闸门（空数据会覆盖旧文件）',
+     LS, 'if not any(m.get("model_id") for m in models):',
+     'if False:', 'check_unranked.py'),
 ]
 
 # 需要联网 + 真浏览器的用例，默认不跑（每次推完手动开一次就够）。
@@ -181,7 +196,7 @@ def run(tool):
 
 def main():
     orig = {JS: read(JS), CSS: read(CSS), VC: read(VC), CD: read(CD),
-            BA: read(BA), SA: read(SA)}
+            BA: read(BA), SA: read(SA), RA: read(RA), LS: read(LS)}
 
     # ⚠️ 这个脚本会**真的改源码**再还原。被 Ctrl-C / SIGTERM 打断时（无 TTY 环境里
     # 超时杀进程也算），`finally` 不保证执行 —— 于是替换留在源码里没人还原。

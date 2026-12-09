@@ -129,7 +129,18 @@ def main():
         why = "抓取失败" if ok != len(results) else ("抓取量体检异常" if not health_ok else "无可用结果")
         print(f"\n{why}，跳过数据合成（保留上一版 app.json）", file=sys.stderr)
 
-    if not args.no_snapshot:
+    # 快照与变更报告必须与「这一轮真正合成成功的 app.json」同源。
+    # 2026-12-01 / 12-09 两次踩坑：某个源抓取失败时，合成被正确跳过，
+    # 但 snapshot.py 照样把 data/ 里**上一版**的源数据存成当天的快照，
+    # sync_changes_to_app() 还把「12-01→12-09」写进仍停在 12-01 的 app.json ——
+    # 页面数据与变更条自相矛盾，且旧快照被冒充成新的一天污染走势。
+    # 只有四源全绿 + 体检通过 + 合成成功，才走快照/变更/走势这条链。
+    chain_ok = ok == len(results) and results and health_ok
+    if not chain_ok:
+        print("快照 / 变更报告 / 走势一并跳过（避免旧数据被标成今天的基线）",
+              file=sys.stderr)
+
+    if chain_ok and not args.no_snapshot:
         code, out, err = run("snapshot.py", [])
         print("\n" + (out or "").rstrip())
         if err:
@@ -141,13 +152,15 @@ def main():
     # 名次走势数据：扫描 snapshots/ 全量重算，输出 data/history.json(.js)。
     # 必须排在 snapshot.py 之后 —— 它读的就是刚存下的那一份。
     # 即使 --no-snapshot 也照跑：快照没变时它只是把同样的结果重写一遍，无副作用。
-    code, out, err = run("build_history.py", [])
-    print("\n" + (out or "").rstrip())
-    if err:
-        print(err.rstrip(), file=sys.stderr)
-    if code != 0:
-        print("走势数据生成失败", file=sys.stderr)
-        return 1
+    # 但抓取失败时不能跑 —— snapshots/ 里可能残留被误存的旧数据（见上）。
+    if chain_ok:
+        code, out, err = run("build_history.py", [])
+        print("\n" + (out or "").rstrip())
+        if err:
+            print(err.rstrip(), file=sys.stderr)
+        if code != 0:
+            print("走势数据生成失败", file=sys.stderr)
+            return 1
 
     elapsed = (dt.datetime.now() - started).total_seconds()
     print(f"\n总耗时 {elapsed:.1f}s")

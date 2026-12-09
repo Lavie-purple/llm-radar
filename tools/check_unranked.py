@@ -147,6 +147,43 @@ def main():
           '当前 AA 数据确实没有 slug（夹具针对的是真实故障，不是假想）',
           '%d 条模型' % len(aa_now.get('models') or []))
 
+    # ⑦ 抓取失败时不得写快照/变更/走势（2026-12-01、12-09 两次踩坑）
+    # 静态守不住时序，但能守住「链条条件包住下游调用」这个结构不变量：
+    # 把 chain_ok 判断拆掉、或让 snapshot/build_history 跑在判断之外，立刻变红。
+    run_src = io.open(os.path.join(TOOLS, 'run_all.py'), encoding='utf-8').read()
+    check('chain_ok = ok == len(results) and results and health_ok' in run_src,
+          '管道保留了「四源全绿 + 体检通过」的链条条件')
+    tail = run_src.split('chain_ok = ok == len(results) and results and health_ok')[-1]
+    snap_calls = [m.start() for m in re.finditer(r'run\("snapshot\.py"', tail)]
+    hist_calls = [m.start() for m in re.finditer(r'run\("build_history\.py"', tail)]
+    body = tail.split('elapsed = (dt.datetime.now()')[0]
+    in_chain = body.count('if chain_ok') >= 2
+    # 关键：必须有「非 chain_ok 时提前跳过」的显式分支。只查 if chain_ok 的出现次数
+    # 是假断言 —— 把 `if not chain_ok:` 改成 `if True:` 那分支就永不执行，
+    # 快照照写，而计数断言仍然全绿（2026-12-09 falsify 实测抓到）。
+    guard = re.search(r'if\s+not\s+chain_ok\s*:\s*\n\s+print\([^\n]*快照', body)
+    check(bool(snap_calls) and bool(hist_calls) and in_chain and bool(guard),
+          '快照 / 变更 / 走势都在链条条件内（失败时不写旧数据基线）',
+          'snapshot %d / history %d / if chain_ok %d / 跳过分支 %s' %
+          (len(snap_calls), len(hist_calls), body.count('if chain_ok'),
+           '有' if guard else '无'))
+
+    # ⑧ llm-stats 2026-12-09 改走后端 API：抓取器必须认新结构，且 site_html
+    # 里确实已无内嵌数据（否则这条守卫是空跑）
+    fl_spec = importlib.util.spec_from_file_location(
+        'fetch_llmstats_probe', os.path.join(TOOLS, 'fetch_llmstats.py'))
+    fl = importlib.util.module_from_spec(fl_spec)
+    fl_spec.loader.exec_module(fl)
+    ls_src = io.open(os.path.join(TOOLS, 'fetch_llmstats.py'), encoding='utf-8').read()
+    check(fl.BACKEND_URL == 'https://api.zeroeval.com' and
+          '/leaderboard/indexes/compact' in ls_src and
+          '/leaderboard/models/full' in ls_src,
+          'llm-stats 抓取器认后端 API 新通道（首页 RSC 已无数据）')
+    # 必须查闸门条件本身，不能只查错误文案 —— 把 `if not any(...)` 改成
+    # `if False:` 文案还在但闸门永不触发（2026-12-09 falsify 实测抓到）。
+    check('if not any(m.get("model_id") for m in models):' in ls_src,
+          'llm-stats 保留 model_id 闸门（空数据不覆盖旧文件）')
+
     print()
     print('无名次核验：%d 项 ／ FAIL %d' % (total, fails))
     return 1 if fails else 0
