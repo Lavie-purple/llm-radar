@@ -250,7 +250,12 @@ const METRICS = () => {
 async function gotoAndMeasure(page, url, errs, failed) {
   errs.length = 0;
   failed.length = 0;
-  const resp = await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
+  /* 2026-12-10：原用 networkidle，Google Fonts 跨域请求偶尔一直挂着，
+     goto 直接 ERR_TIMED_OUT（静态比对/数据自洽都过了却拿不到渲染数字）。
+     改等 DOM 就绪 + 表格行出现（数据脚本已跑完的可靠信号），不再赌网络空闲。
+     资源失败仍由 page 事件收集，语义不变。 */
+  const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForSelector('#matrix tbody td.cell', { timeout: 20000 });
   await page.waitForTimeout(600);
   const m = await page.evaluate(METRICS);
   return { status: resp ? resp.status() : 0, m, errs: errs.slice(), failed: failed.slice() };
