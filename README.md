@@ -121,11 +121,11 @@ python tools/run_all.py --no-snapshot --no-selftest --no-health   # 只抓取与
 - **模型库 189 个**，其中开源 28 个、覆盖 ≥3 个榜的 52 个
 - 其中 **120 个进入矩阵** —— 入选条件是**覆盖 ≥2 个榜，或在单榜排进前 10**；
   其余 69 个只在「大类详情」视图里按子类出现
-- 矩阵 120 × 17 = **2040 格**，有值 388 格、空位 1652 格（**填充率 19.0%**）。
+- 矩阵 120 × 17 = **2040 格**，有值 386 格、空位 1654 格（**填充率 18.9%**）。
   空位多是正常的 —— 不是每个模型都参加了每一个榜
-- **「新」标识**（窗口 **30 天**）：矩阵里 **8 行**亮标；有发布日期的 65 行、无日期的 55 行。
-  各窗口的亮标数也由 `stat_app.py` 一并打印（14 天 0 行 / **30 天 8 行** / 45 天 12 行 /
-  60 天 15 行 / 90 天 24 行）—— 换窗口前先看这组数，别凭感觉调
+- **「新」标识**（窗口 **30 天**）：矩阵里 **6 行**亮标；有发布日期的 65 行、无日期的 55 行。
+  各窗口的亮标数也由 `stat_app.py` 一并打印（14 天 0 行 / **30 天 6 行** / 45 天 12 行 /
+  60 天 15 行 / 90 天 23 行）—— 换窗口前先看这组数，别凭感觉调
 
 **单源子类 10 个**（分歧度必然为空）：
 图生网页、文生图、图像编辑、文生视频、图生视频、视频编辑，
@@ -578,15 +578,34 @@ node tools/check_deploy.js --wait=120
   `styles/*.css` + `data/*.js`）。仓库里其它文件线上即使 404 也发现不了 —— 比如 `_` 开头的目录
   会被 Jekyll 吃掉（`_legacy/` 线上就是 404），页面不依赖它们，所以不算问题。
   另外字体走 Google Fonts，**跨域请求失败只记账不判错**，避免一个 CDN 抖动把部署判成坏的。
-- **2026-12-09 起 llm-stats 源站整站 504，本轮以「3 源新 + llm-stats 沿用 12-01」发布。**
+- **2026-12-09 起 llm-stats 源站整站 504，截至 12-10 仍未恢复，以「3 源新 + llm-stats 沿用 12-01」发布。**
   `api.zeroeval.com` 的 `/leaderboard/*` 全部返回 Cloudflare 504（`error_category=origin`、
-  `retryable=true`），命令行、浏览器 fetch、服务端 RSC 三条通道一致复现；首页 HTML 从数 MB
-  缩到 165KB、RSC 里已无模型数组（抓取器已改走后端 API，见上文）。这是源站故障，不是抓取代码问题。
-  **经用户拍板**，用 `--only lmarena,aa,livebench` 发布：三个源为 12-09 新数据，llm-stats 沿用 12-01，
-  页面顶栏对 llm-stats 显示 stale（8 天前），变更报告里它显示 0 变更 —— 不伪造新鲜度。
+  `retryable=true`、`owner_action_required=true`），命令行、浏览器 fetch、服务端 RSC 三条通道一致复现；
+  首页 HTML 从数 MB 缩到 165KB、RSC 里已无模型数组（抓取器已改走后端 API，见上文）。这是源站故障，不是抓取代码问题。
+  **经用户拍板**，用 `--only lmarena,aa,livebench` 发布：三个源为当日新数据，llm-stats 沿用 12-01，
+  页面顶栏对 llm-stats 显示 stale，变更报告里它显示 0 变更 —— 不伪造新鲜度。
   代价：llm-stats 主源的几个子类（指令遵循 / 推理 / 数学 / 幻觉控制）以及「新」标识的发布日期仍是 12-01 的。
   等 API 恢复后重跑整条管道即可四源齐平 —— 届时快照链会自然接上。
   `run_all.py` 的四源全绿护栏**没有**为这次放宽（`chain_ok` 原样保留），本次只是用 `--only` 缩小了 results 集合。
+- **2026-12-10 LMArena 镜像站两处改版**（`arena.atease.dev`，均已适配 + 守卫）：
+  ① **agent 榜主指标从「净改善度」换成「Agent Index」**（表头 Net Improvement → Agent Index，
+  `score_val` 由 33.17 变成 1432 这类积分）。净改善度没删，挪到 `netImprovement_val`，
+  经全榜 76 条验证与 rank 严格单调。本页 agent 维沿用「净改善度」口径以保历史可比，
+  `fetch_lmarena.py` 的 agent 榜改取 `netImprovement_val`，Agent Index 存 `extra.agentIndex` 不丢信息；
+  其它榜仍取 `score_val`（Elo）。退回旧值会把三位数渲染成 1432%（selftest 会红）。
+  ② **`openrouter_id` 字段整体下线**（277/342 → 0/342），卡片「去试」链接消失。
+  改用源站 `detail_slug` 精确推导（`anthropic--x` → `anthropic/x`），仅当命中
+  `data/openrouter_models.json`（OpenRouter 公开 API 快照，474 个 id）才采信，且只补空位。
+  命中 205/342 —— 未命中多是图像模型（OpenRouter 本就不收录）。**这是精确 id 对齐，不做名称模糊匹配**
+  （见第 6 节「release_date 模糊匹配实测否决」的教训）。badge 语义不变。
+- **2026-12-10 AA 代理 502 的应急通道**：本机代理 `Tunnel connection failed: 502` 连续 6 次挡住 urllib
+  （直连超时、备用代理端口也不通），但 Playwright 浏览器走不同网络栈能拿到页面。
+  `fetch_aa.py` 加 `--html-file` 显式输入通道：浏览器抓的 HTML 存盘后喂进去，RSC 解析 / 字段闸门 /
+  覆盖率统计全部原样执行，只在 source.note 标注「浏览器应急通道」。**不静默 fallback** ——
+  默认仍走网络，只有显式传参才用；`run_all.py` 对应加 `--aa-html`。
+- **`mobile_check.js` 的字体时序（2026-12-10）**：守卫曾偶发 `--grph 46px / 行高 45px`（5 次中 2 次）。
+  根因是守卫用 `domcontentloaded` + 数据格出现就测，此时 `document.fonts.ready` 的重排可能还没落地。
+  修法是守卫测量前等字体就绪 + 两帧 RAF（业务代码 `radar.js` 无需改）—— 实测 5/5 稳定。
 - **每日计划任务未注册**（Windows `schtasks.exe` 被本机安全策略拦截），
   目前靠手动执行 `tools/run_daily.bat`。
 

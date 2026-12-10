@@ -184,6 +184,43 @@ def main():
     check('if not any(m.get("model_id") for m in models):' in ls_src,
           'llm-stats 保留 model_id 闸门（空数据不覆盖旧文件）')
 
+    # ⑨ LMArena 2026-12-10 改版：agent 主指标换 Agent Index、openrouter_id 下线。
+    # 用注入夹具直接测 build_row 的语义，不依赖当天源站恰好有这些字段。
+    fm_spec = importlib.util.spec_from_file_location(
+        'fetch_lmarena_probe', os.path.join(TOOLS, 'fetch_lmarena.py'))
+    fm = importlib.util.module_from_spec(fm_spec)
+    fm_spec.loader.exec_module(fm)
+    fixture_agent = {
+        'rank': 1, 'model': 'X', 'score_val': 1432, 'score_ci': 37,
+        'netImprovement_val': 33.17, 'netImprovement_ci': 3.67,
+        'detail_slug': 'anthropic--claude-fable-5.2', 'openrouter_id': None,
+    }
+    row = fm.build_row(fixture_agent, 'agent', {'anthropic/claude-fable-5.2'})
+    check(row['score'] == 33.17 and row['scoreCi'] == 3.67,
+          'agent 榜主指标取净改善度（不是被放大成三位数的 Agent Index）',
+          'score=%s' % row['score'])
+    check(row.get('extra', {}).get('agentIndex') == 1432,
+          'agent 榜把 Agent Index 存进 extra（信息不丢）')
+    check(row.get('openrouterId') == 'anthropic/claude-fable-5.2',
+          'openrouterId 由 detailSlug 精确推导（只认 id 白名单）')
+    # 只补空位：源站哪天恢复 openrouter_id，不能被推导值覆盖
+    fixture_keep = dict(fixture_agent, openrouter_id='vendor/original-id')
+    row_keep = fm.build_row(fixture_keep, 'agent', {'anthropic/claude-fable-5.2'})
+    check(row_keep['openrouterId'] == 'vendor/original-id',
+          '推导不覆盖源站已有的 openrouterId（只补空位）')
+    # 白名单外的 slug 不能凭空造链接（防模糊匹配）
+    row_miss = fm.build_row(
+        dict(fixture_agent, detail_slug='foo--not-in-or'), 'agent',
+        {'anthropic/claude-fable-5.2'})
+    check(not row_miss.get('openrouterId'),
+          'OpenRouter 白名单外的模型不造链接（精确 id 对齐，非模糊匹配）')
+    # 其它榜仍是 Elo，不能被 agent 逻辑污染
+    row_text = fm.build_row(
+        {'rank': 1, 'model': 'Y', 'score_val': 1527, 'detail_slug': 'x--y'},
+        'text', set())
+    check(row_text['score'] == 1527,
+          '非 agent 榜仍取 score_val（Elo 未被改版逻辑误伤）')
+
     print()
     print('无名次核验：%d 项 ／ FAIL %d' % (total, fails))
     return 1 if fails else 0

@@ -75,6 +75,12 @@ const VISIBLE_CELLS = `(() => {
   page.on('pageerror', e => errs.push('PAGEERROR: ' + e.message));
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#matrix tbody td.cell', { timeout: 10000 });
+  /* --grph 由页面在 fonts.ready 时重算：字体到位前分组行可能高 46px，
+     到位后重排成 45px。守卫必须等字体重排结束再量，否则偶发 46/45 抖动
+     （2026-12-10 实测：load 后 5/5 稳定，domcontentloaded 立即量则 2/3 抖）。
+     等两帧确保 reheader() 的回调和其后重排都已落地。 */
+  await page.evaluate(() => document.fonts && document.fonts.ready);
+  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 
   const m = await page.evaluate(() => {
     const R = s => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; };

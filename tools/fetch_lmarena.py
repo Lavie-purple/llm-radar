@@ -13,6 +13,18 @@
 ⚠️ 该镜像为第三方（非 LMArena 官方）。数据口径：镜像同步官方默认视图，
 而官方自 2025-05-16 起 text / vision arena 默认即 style-controlled。
 
+2026-12-10 镜像改版记录（本次踩过）
+----------------------------------
+1. agent 榜主指标从「净改善度」换成「Agent Index」（score_val 由 33.17 变成
+   1432 这类积分，表头 Net Improvement -> Agent Index）。净改善度未删，挪到
+   netImprovement_val（0~100，经全榜 76 条验证与 rank 严格单调）。本页 agent 维
+   沿用「净改善度」口径以保历史可比，故 agent 榜主指标改取 netImprovement_val，
+   Agent Index 存 extra.agentIndex。其它榜仍是 Elo，取 score_val 不变。
+2. openrouter_id 字段整体下线（277/342 -> 0/342），卡片「去试」链接消失。
+   改用源站 detail_slug 精确推导（anthropic--x -> anthropic/x），仅当 id 命中
+   data/openrouter_models.json（OpenRouter 公开 API 快照）才采信，且只补空位。
+   这是精确 id 对齐，不做名称模糊匹配。未命中的多是图像模型（OpenRouter 本就不收录）。
+
 用法
 ----
     python tools/fetch_lmarena.py              # 每榜 Top 30（默认）
@@ -119,8 +131,37 @@ def parse_price(text):
     return vals[0], vals[1]
 
 
-def build_row(m):
-    """把镜像的原始记录规整成统一行结构。"""
+def build_row(m, route=None, or_ids=None):
+    """把镜像的原始记录规整成统一行结构。
+
+    2026-12-10 镜像改版适配：
+    * agent 榜主指标从「净改善度」换成「Agent Index」（score_val=1432 这类积分），
+      净改善度挪到 netImprovement_val（33.17，0~100 百分数，与 rank 严格单调）。
+      本页 agent 维沿用既有「净改善度」口径（历史可比、语义清晰），故 agent 榜
+      主指标改取 netImprovement_val；Agent Index 存入 extra.agentIndex 不丢信息。
+      其它榜仍是 Elo，照旧取 score_val。
+    * openrouter_id 字段整体下线（277/342 -> 0/342）。用源站自带的 detail_slug
+      精确推导 OpenRouter id（anthropic--x -> anthropic/x），仅当 id 在公开模型
+      列表里才采信；这是精确 id 对齐，不是名称模糊匹配。仅补空位，不覆盖源站值。
+    """
+    is_agent = route == "agent"
+
+    score = m.get("score_val")
+    score_ci = m.get("score_ci")
+    if is_agent:
+        ni = m.get("netImprovement_val")
+        if ni is not None:
+            score = ni  # 主指标：净改善度（百分数）
+            score_ci = m.get("netImprovement_ci")
+        # Agent Index（积分制）保留为附加信息
+
+    or_id = m.get("openrouter_id")
+    slug = m.get("detail_slug")
+    if not or_id and slug and or_ids:
+        cand = slug.replace("--", "/", 1)
+        if cand in or_ids:
+            or_id = cand
+
     row = {
         "rank": m.get("rank"),
         "rankSpread": m.get("rankSpread"),
@@ -128,16 +169,16 @@ def build_row(m):
         "displayName": m.get("display_name") or m.get("model"),
         "vendor": m.get("vendor_override") or m.get("vendor"),
         "license": m.get("license"),
-        "score": m.get("score_val"),
+        "score": score,
         "votes": m.get("votes_val"),
         "country": m.get("country"),
-        "openrouterId": m.get("openrouter_id"),
+        "openrouterId": or_id,
         "huggingfaceId": m.get("huggingface_id"),
-        "detailSlug": m.get("detail_slug"),
+        "detailSlug": slug,
     }
 
-    if m.get("score_ci") is not None:
-        row["scoreCi"] = m.get("score_ci")
+    if score_ci is not None:
+        row["scoreCi"] = score_ci
 
     price_in, price_out = parse_price(m.get("price"))
     if price_in is not None:
@@ -157,20 +198,37 @@ def build_row(m):
         ci = m.get(key + "_ci")
         if ci is not None:
             extra[key + "Ci"] = ci
+    if is_agent and isinstance(m.get("score_val"), (int, float)):
+        extra["agentIndex"] = m["score_val"]
+        if m.get("score_ci") is not None:
+            extra["agentIndexCi"] = m["score_ci"]
     if extra:
         row["extra"] = extra
 
     return row
 
 
-def scrape_board(route, top):
+OR_PATH = os.path.join(HERE, "..", "data", "openrouter_models.json")
+
+
+def load_openrouter_ids(path=OR_PATH):
+    """读 OpenRouter id 缓存快照；不存在或损坏时返回空集（不影响主抓取）。"""
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        return set(doc.get("ids") or [])
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def scrape_board(route, top, or_ids=None):
     url = f"{BASE}/{route}/"
     html = fetch(url)
     data = extract_initial_data(html)
     if not data:
         raise RuntimeError("页面中未找到 initialData（镜像可能已改版）")
     models = data.get("models") or []
-    rows = [build_row(m) for m in models]
+    rows = [build_row(m, route, or_ids) for m in models]
     if top and top > 0:
         rows = rows[:top]
     return data.get("meta") or {}, rows, len(models)
@@ -185,13 +243,16 @@ def main():
 
     top = 0 if args.all else args.top
 
+    or_ids = load_openrouter_ids()
+    print(f"OpenRouter id 缓存 {len(or_ids)} 条（用于补全去试链接）")
+
     boards = {}
     total = 0
     errors = []
 
     for route, group, label, unit in BOARDS:
         try:
-            meta, rows, full_count = scrape_board(route, top)
+            meta, rows, full_count = scrape_board(route, top, or_ids)
         except Exception as e:  # noqa: BLE001
             errors.append(f"{route}: {e}")
             print(f"  ✗ {route:<18} {e}", file=sys.stderr)

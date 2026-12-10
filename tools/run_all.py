@@ -8,6 +8,7 @@
     python tools/run_all.py
     python tools/run_all.py --only lmarena,aa    # 只跑指定源
     python tools/run_all.py --no-snapshot        # 不存档
+    python tools/run_all.py --aa-html data/aa.html   # AA 应急：用浏览器抓的 HTML
 """
 
 import argparse
@@ -59,6 +60,9 @@ def main():
     ap.add_argument("--no-snapshot", action="store_true")
     ap.add_argument("--no-selftest", action="store_true", help="跳过页面自检")
     ap.add_argument("--no-health", action="store_true", help="跳过抓取量体检")
+    ap.add_argument("--aa-html", default=None,
+                    help="AA 应急：把本地 HTML 路径透传给 fetch_aa.py --html-file"
+                         "（本机代理 502 时用浏览器抓的页面）")
     args = ap.parse_args()
 
     only = set(x.strip() for x in args.only.split(",")) if args.only else None
@@ -70,6 +74,10 @@ def main():
     for name, script, extra in FETCHERS:
         if only and name not in only:
             continue
+        extra = list(extra)
+        # AA 应急通道：显式给路径时透传 --html-file，解析与闸门逻辑不变。
+        if name == "aa" and args.aa_html:
+            extra += ["--html-file", args.aa_html]
         t0 = dt.datetime.now()
         code, out, err = run(script, extra)
         dt_s = (dt.datetime.now() - t0).total_seconds()

@@ -28,10 +28,19 @@ Intelligence Index + **omniscience**（AA-Omniscience Index，站方口径：
 实测 omniscience 与旧 accuracy/nonHallucination 不是线性关系（残差最大 13.5），
 是站方换的口径，不是字段换算。FIELDS 里保留旧字段名做兼容：字段回来会自动接上。
 
+2026-12-10 应急输入通道
+----------------------
+本机代理 `Tunnel connection failed: 502` 持续挡住 urllib 时，可用浏览器
+（Playwright 走不同网络栈）抓到页面 HTML 存盘，再用 `--html-file` 喂给本脚本。
+这只是**换输入来源**：RSC 解析、字段闸门、覆盖率统计全部原样执行，
+并在 source.note 里标注为浏览器通道，保证可追溯。不会静默 fallback ——
+只有显式传 `--html-file` 才走这条路径，默认仍走网络。
+
 用法
 ----
     python tools/fetch_aa.py
     python tools/fetch_aa.py --all        # 不过滤 deprecated
+    python tools/fetch_aa.py --html-file data/_probe_aa.html   # 代理故障应急
 """
 
 import argparse
@@ -82,10 +91,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="保留 deprecated 模型")
     ap.add_argument("--out", default=OUT_PATH)
+    ap.add_argument("--html-file", default=None,
+                    help="应急：从本地 HTML 文件读取（代理故障时浏览器抓的页面），"
+                         "解析与闸门逻辑不变；仅在显式指定时启用")
     args = ap.parse_args()
 
-    print(f"抓取 {URL} ...")
-    html = rsc.http_get(URL)
+    via_browser = bool(args.html_file)
+    if via_browser:
+        import io
+        with io.open(args.html_file, encoding="utf-8", errors="replace") as f:
+            html = f.read()
+        print(f"从本地 HTML 读取（浏览器应急通道）: {args.html_file}")
+    else:
+        print(f"抓取 {URL} ...")
+        html = rsc.http_get(URL)
+    if not html or "self.__next_f.push" not in html:
+        print("HTML 为空或不含 RSC payload，拒绝写出", file=sys.stderr)
+        return 1
     print(f"  HTML {len(html)/1024/1024:.2f} MB")
 
     chunks = rsc.rsc_chunks(html)
@@ -169,7 +191,9 @@ def main():
             "name": "artificialanalysis.ai",
             "url": URL,
             "note": "解析自页面内嵌 RSC payload，未使用官方 API（免 key）。"
-                    "Intelligence Index 版本请以站方标注为准。",
+                    "Intelligence Index 版本请以站方标注为准。"
+                    + ("本次经浏览器应急通道抓取（本机代理 502），解析口径相同。"
+                       if via_browser else ""),
             "licenseNote": "isOpenWeights 字段区分开放权重与闭源；官方另有 Openness Index。",
         },
         "fetchedAt": dt.datetime.now().astimezone().isoformat(timespec="seconds"),

@@ -188,7 +188,49 @@
      "rows": 342
     }
    }
+  },
+  {
+   "at": "2026-12-10T12:27:22+08:00",
+   "sources": {
+    "aa": {
+     "groups": 5,
+     "rows": 294
+    },
+    "livebench": {
+     "groups": 7,
+     "rows": 46
+    },
+    "llmstats": {
+     "groups": 46,
+     "rows": 1771
+    },
+    "lmarena": {
+     "groups": 12,
+     "rows": 342
+    }
+   }
+  },
+  {
+   "at": "2026-12-10T12:38:42+08:00",
+   "sources": {
+    "aa": {
+     "groups": 5,
+     "rows": 294
+    },
+    "livebench": {
+     "groups": 7,
+     "rows": 46
+    },
+    "llmstats": {
+     "groups": 46,
+     "rows": 1771
+    },
+    "lmarena": {
+     "groups": 12,
+     "rows": 342
+    }
+   }
   }
  ],
- "updatedAt": "2026-12-09T21:18:18+08:00"
+ "updatedAt": "2026-12-10T12:38:42+08:00"
 }

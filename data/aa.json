@@ -2,16 +2,16 @@
  "source": {
   "name": "artificialanalysis.ai",
   "url": "https://artificialanalysis.ai/leaderboards/models",
-  "note": "解析自页面内嵌 RSC payload，未使用官方 API（免 key）。Intelligence Index 版本请以站方标注为准。",
+  "note": "解析自页面内嵌 RSC payload，未使用官方 API（免 key）。Intelligence Index 版本请以站方标注为准。本次经浏览器应急通道抓取（本机代理 502），解析口径相同。",
   "licenseNote": "isOpenWeights 字段区分开放权重与闭源；官方另有 Openness Index。"
  },
- "fetchedAt": "2026-12-09T21:18:04+08:00",
- "count": 291,
+ "fetchedAt": "2026-12-10T12:38:36+08:00",
+ "count": 294,
  "coverage": {
-  "intelligenceIndex": 130,
-  "omniscience": 138,
+  "intelligenceIndex": 134,
+  "omniscience": 142,
   "gdpval": 0,
-  "price": 176,
+  "price": 180,
   "speed": 0
  },
  "models": [
@@ -868,6 +868,19 @@
    "contextWindowTokens": 36864
   },
   {
+   "name": "MiniMax-M4 (Medium)",
+   "shortName": "MiniMax-M4 (medium)",
+   "modelCreatorName": "MiniMax",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 41.2743806255318,
+   "omniscience": 3.7,
+   "price1mInputTokens": 0.8,
+   "price1mOutputTokens": 3.1,
+   "cacheHitPrice": 0.05
+  },
+  {
    "name": "Mistral Small 4 (Reasoning)",
    "shortName": "Mistral Small 4",
    "modelCreatorName": "Mistral",
@@ -1358,6 +1371,19 @@
    "contextWindowTokens": 128000
   },
   {
+   "name": "MiniMax-M4 (Xhigh)",
+   "shortName": "MiniMax-M4 (xhigh)",
+   "modelCreatorName": "MiniMax",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 41.6475681310416,
+   "omniscience": 3.8,
+   "price1mInputTokens": 0.8,
+   "price1mOutputTokens": 3.1,
+   "cacheHitPrice": 0.05
+  },
+  {
    "name": "Ling-3.0-flash-Fin",
    "shortName": "Ling-3.0-flash-Fin",
    "modelCreatorName": "InclusionAI",
@@ -1630,14 +1656,6 @@
    "isReasoning": true,
    "isOpenWeights": true,
    "contextWindowTokens": 262144
-  },
-  {
-   "name": "Nanbeige4.1-3B",
-   "shortName": "Nanbeige4.1-3B",
-   "modelCreatorName": "Nanbeige",
-   "isReasoning": true,
-   "isOpenWeights": true,
-   "contextWindowTokens": 256000
   },
   {
    "name": "Solar Open2 250B",
@@ -2265,6 +2283,19 @@
    "price1mOutputTokens": 20,
    "cacheHitPrice": 0.2,
    "cacheWritePrice": 4
+  },
+  {
+   "name": "MiniMax-M4 (High)",
+   "shortName": "MiniMax-M4 (high)",
+   "modelCreatorName": "MiniMax",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 40.2338552765444,
+   "omniscience": 3.533333333333333,
+   "price1mInputTokens": 0.8,
+   "price1mOutputTokens": 3.1,
+   "cacheHitPrice": 0.05
   },
   {
    "name": "Jamba 1.7 Mini",
@@ -2959,6 +2990,19 @@
    "price1mInputTokens": 1.5,
    "price1mOutputTokens": 7.5,
    "cacheHitPrice": 0.075
+  },
+  {
+   "name": "MiniMax-M4 (Low)",
+   "shortName": "MiniMax-M4 (low)",
+   "modelCreatorName": "MiniMax",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 40.1593847055452,
+   "omniscience": -0.9,
+   "price1mInputTokens": 0.8,
+   "price1mOutputTokens": 3.1,
+   "cacheHitPrice": 0.05
   },
   {
    "name": "DeepSeek V4.1 Flash 1017 (Max)",

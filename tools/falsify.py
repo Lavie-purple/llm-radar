@@ -46,6 +46,8 @@ SA = os.path.join(ROOT, 'tools', 'snapshot.py')
 RA = os.path.join(ROOT, 'tools', 'run_all.py')
 # llm-stats 2026-12-09 改版：数据从首页 RSC 移到后端 API
 LS = os.path.join(ROOT, 'tools', 'fetch_llmstats.py')
+# LMArena 2026-12-10 改版：agent 主指标换 Agent Index、openrouter_id 下线
+FM = os.path.join(ROOT, 'tools', 'fetch_lmarena.py')
 NODE = os.environ.get('NODE_BIN') or 'node'
 NET = os.environ.get('FALSIFY_NET') == '1'
 
@@ -145,6 +147,24 @@ CASES = [
     ('llm-stats 去掉 model_id 闸门（空数据会覆盖旧文件）',
      LS, 'if not any(m.get("model_id") for m in models):',
      'if False:', 'check_unranked.py'),
+    # LMArena 2026-12-10 把 agent 主指标换成 Agent Index（1432 这类积分）；
+    # 退回 score_val 会把三位数渲染成 1432%（selftest 量纲 FAIL）。
+    ('agent 榜退回 Agent Index 当主指标（三位数百分数）',
+     FM, '            score = ni  # 主指标：净改善度（百分数）',
+     '            score = m.get("score_val")  # 退回：Agent Index（积分）',
+     'check_unranked.py'),
+    ('agent 榜丢掉 Agent Index 附加信息（改版后信息丢失）',
+     FM, '        extra["agentIndex"] = m["score_val"]',
+     '        pass  # 丢掉 Agent Index',
+     'check_unranked.py'),
+    ('openrouterId 推导退回名称模糊匹配（白名单外的也造链接）',
+     FM, '        if cand in or_ids:\n            or_id = cand',
+     '        if cand:\n            or_id = cand',
+     'check_unranked.py'),
+    ('openrouterId 推导覆盖源站已有值（不再是只补空位）',
+     FM, '    if not or_id and slug and or_ids:',
+     '    if slug and or_ids:',
+     'check_unranked.py'),
 ]
 
 # 需要联网 + 真浏览器的用例，默认不跑（每次推完手动开一次就够）。
@@ -196,7 +216,7 @@ def run(tool):
 
 def main():
     orig = {JS: read(JS), CSS: read(CSS), VC: read(VC), CD: read(CD),
-            BA: read(BA), SA: read(SA), RA: read(RA), LS: read(LS)}
+            BA: read(BA), SA: read(SA), RA: read(RA), LS: read(LS), FM: read(FM)}
 
     # ⚠️ 这个脚本会**真的改源码**再还原。被 Ctrl-C / SIGTERM 打断时（无 TTY 环境里
     # 超时杀进程也算），`finally` 不保证执行 —— 于是替换留在源码里没人还原。
