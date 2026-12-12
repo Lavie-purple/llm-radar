@@ -132,6 +132,11 @@ CASES = [
      '', 'check_unranked.py'),
     ('变更报告不回写页面（页面「自上次以来」永远慢一轮）',
      SA, '    sync_changes_to_app(payload)\n', '', 'check_unranked.py'),
+    # 2026-12-13 真实崩过：快照里的原始名次可能是 None（源站预览版），
+    # 拆掉 None 分支就会 None - int 崩，changes.json 停在前一天而 app.json 已是新数据。
+    ('变更报告把 None 名次拿去相减（diff 崩掉，变更报告停在前一天）',
+     SA, '            if a is None or b is None:\n',
+     '            if False:\n', 'check_unranked.py'),
     # AA 2026-12-01 把 slug 整个下线；diff 退回去按 slug 会把全库误判成掉出。
     ('AA diff 退回按 slug 做键（源站下线该字段就全库假掉出）',
      SA, '    return {canonical(m["name"])[0]: m.get("intelligenceIndex")',

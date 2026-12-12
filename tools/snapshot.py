@@ -159,17 +159,30 @@ def diff_lmarena(prev, cur):
         c = c_all.get(board) or {}
         added = sorted(set(c) - set(p))
         removed = sorted(set(p) - set(c))
+        # ⚠️ 名次可能是 None（源站预览/未定榜，见 2026-11-14）。None 不是 0，
+        # 也不能拿来相减 —— 2026-12-13 就因此在这里 TypeError 崩掉，导致
+        # changes.json 停在前一天而 app.json 已是新数据（页面变更报告说谎）。
+        # 名次出现的消失/恢复单独记进 unranked，不算「名次变动」。
         moved = []
+        unranked = []
         for m in set(p) & set(c):
-            if p[m] != c[m]:
-                moved.append({"model": m, "from": p[m], "to": c[m], "delta": c[m] - p[m]})
+            a, b = p[m], c[m]
+            if a is None or b is None:
+                if a != b:
+                    unranked.append({"model": m, "from": a, "to": b})
+                continue
+            if a != b:
+                moved.append({"model": m, "from": a, "to": b, "delta": b - a})
         moved.sort(key=lambda x: -abs(x["delta"]))
-        if added or removed or moved:
+        unranked.sort(key=lambda x: x["model"])
+        if added or removed or moved or unranked:
             boards[board] = {
                 "added": added[:MAX_LIST],
                 "removed": removed[:MAX_LIST],
                 "moved": moved[:15],
             }
+            if unranked:
+                boards[board]["unranked"] = unranked[:MAX_LIST]
     return {"boards": boards}
 
 

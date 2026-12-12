@@ -118,6 +118,45 @@ def main():
           'snapshot.py 两个分支都保留了变更回写调用（别静默掉）',
           '%d 处' % calls)
 
+    # ⑤b 变更报告的名次差值不许拿 None 相减（2026-12-13 真实崩过：抓取端已过滤
+    # 无名次行，但 diff 层按快照里的原始名次相减，None - int 直接 TypeError，
+    # changes.json 停在前一天、app.json 已是新数据 —— 页面变更报告说谎。）
+    # 夹具三态：一个人从有名次变成 None（记 unranked，不算变动）、
+    # 一个人真的换了名次（必须仍算出 delta）、一个人名次没变（不许出现）。
+    spd = importlib.util.spec_from_file_location(
+        'snapshot_probe', os.path.join(TOOLS, 'snapshot.py'))
+    sm = importlib.util.module_from_spec(spd)
+    spd.loader.exec_module(sm)          # main() 在 __main__ 保护里，不会跑
+    prev_doc = {'boards': {'code': {'rows': [
+        {'model': 'M_LOST', 'rank': 7},
+        {'model': 'M_MOVED', 'rank': 9},
+        {'model': 'M_SAME', 'rank': 4},
+    ]}}}
+    cur_doc = {'boards': {'code': {'rows': [
+        {'model': 'M_LOST', 'rank': None},
+        {'model': 'M_MOVED', 'rank': 3},
+        {'model': 'M_SAME', 'rank': 4},
+    ]}}}
+    try:
+        dl = sm.diff_lmarena(prev_doc, cur_doc)
+        crashed = None
+    except Exception as e:              # noqa: BLE001
+        dl, crashed = None, repr(e)
+    check(crashed is None, 'diff_lmarena 遇到名次 None 不崩', crashed or '')
+    bd = ((dl or {}).get('boards') or {}).get('code') or {}
+    unk = {u['model'] for u in (bd.get('unranked') or [])}
+    mv = {x['model']: x for x in (bd.get('moved') or [])}
+    check(unk == {'M_LOST'},
+          '名次从 int 变 None 记进 unranked，不编造 delta',
+          str(sorted(unk)))
+    check(not [u for u in (bd.get('unranked') or []) if u.get('model') == 'M_MOVED'],
+          '真名次变动不会被误塞进 unranked')
+    check(mv.get('M_MOVED', {}).get('delta') == -6,
+          '真名次变动仍算出 delta（守卫不是只看「不崩」）',
+          str(mv.get('M_MOVED')))
+    check('M_SAME' not in mv and 'M_SAME' not in unk,
+          '名次没变的模型不出现在任何变更列表')
+
     # ⑥ AA 变更报告的键必须与合成层同一把尺子（2026-12-01 源站下线 slug）
     # 注入夹具：同样两个人，一个有 slug 一个没有，canonical(name) 必须给出同一 id。
     # 若 diff 退回按 slug，整份 AA 会被误判成「全掉出 + 全新增」。

@@ -5,7 +5,7 @@
   "officialUrl": "https://lmarena.ai/",
   "licenseNote": "license 字段区分 open / proprietary，可直接用于开源筛选。"
  },
- "fetchedAt": "2026-12-10T12:38:35+08:00",
+ "fetchedAt": "2026-12-13T01:41:00+08:00",
  "top": 30,
  "boards": {
   "agent": {
@@ -14,9 +14,9 @@
    "unit": "pct",
    "route": "/agent/",
    "sourceUrl": "https://arena.ai/leaderboard/agent",
-   "sourceUpdated": "Dec 10, 2026",
-   "sourceFetchedAt": "2026-12-10T03:00:14.097Z",
-   "fullCount": 76,
+   "sourceUpdated": "Dec 12, 2026",
+   "sourceFetchedAt": "2026-12-12T15:00:40.318Z",
+   "fullCount": 75,
    "rows": [
     {
      "rank": 1,
@@ -25,121 +25,121 @@
      "displayName": "Claude Fable 5.2 (Max)",
      "vendor": "Anthropic",
      "license": "proprietary",
-     "score": 33.17,
-     "votes": 9175,
+     "score": 33.11,
+     "votes": 12785,
      "country": "US",
      "openrouterId": "anthropic/claude-fable-5.2",
      "huggingfaceId": null,
      "detailSlug": "anthropic--claude-fable-5.2",
-     "scoreCi": 3.67,
+     "scoreCi": 3.19,
      "priceIn": 8.0,
      "priceOut": 40.0,
      "extra": {
-      "confirmedSuccess": 21.91,
-      "confirmedSuccessCi": 3.63,
-      "praiseVsComplaint": 64.99,
-      "praiseVsComplaintCi": 11.77,
-      "steerability": 23.02,
-      "steerabilityCi": 1.95,
-      "bashRecovery": 12.35,
-      "bashRecoveryCi": 0.44,
-      "costTaskP50": 12.066821,
+      "confirmedSuccess": 22.24,
+      "confirmedSuccessCi": 3.19,
+      "praiseVsComplaint": 65.11,
+      "praiseVsComplaintCi": 10.05,
+      "steerability": 22.39,
+      "steerabilityCi": 1.66,
+      "bashRecovery": 12.3,
+      "bashRecoveryCi": 0.39,
+      "costTaskP50": 12.060603,
       "outputTokensTaskP50": 170.8,
-      "agentIndex": 1432,
-      "agentIndexCi": 37
+      "agentIndex": 1433,
+      "agentIndexCi": 32
      }
     },
     {
      "rank": 2,
-     "rankSpread": "2 3",
+     "rankSpread": "2 2",
      "model": "Claude Opus 5.5 (Max)",
      "displayName": "Claude Opus 5.5 (Max)",
      "vendor": "Anthropic",
      "license": "proprietary",
-     "score": 25.85,
-     "votes": 10000,
+     "score": 25.99,
+     "votes": 10621,
      "country": "US",
      "openrouterId": "anthropic/claude-opus-5.5",
      "huggingfaceId": null,
      "detailSlug": "anthropic--claude-opus-5.5",
-     "scoreCi": 2.76,
+     "scoreCi": 2.69,
      "priceIn": 4.0,
      "priceOut": 20.0,
      "extra": {
-      "confirmedSuccess": 19.73,
-      "confirmedSuccessCi": 3.58,
-      "praiseVsComplaint": 45.31,
-      "praiseVsComplaintCi": 7.99,
-      "steerability": 18.79,
-      "steerabilityCi": 1.53,
+      "confirmedSuccess": 19.27,
+      "confirmedSuccessCi": 3.47,
+      "praiseVsComplaint": 46.48,
+      "praiseVsComplaintCi": 7.77,
+      "steerability": 18.58,
+      "steerabilityCi": 1.52,
       "bashRecovery": 13.3,
-      "bashRecoveryCi": 0.42,
-      "costTaskP50": 8.070343,
-      "outputTokensTaskP50": 147.5,
-      "agentIndex": 1359,
-      "agentIndexCi": 28
+      "bashRecoveryCi": 0.4,
+      "costTaskP50": 8.082092,
+      "outputTokensTaskP50": 148.5,
+      "agentIndex": 1361,
+      "agentIndexCi": 27
      }
     },
     {
      "rank": 3,
-     "rankSpread": "2 8",
-     "model": "Gemini 4 Neon (xHigh)",
-     "displayName": "Gemini 4 Neon (xHigh)",
-     "vendor": "Google",
-     "license": "proprietary",
-     "score": 21.43,
-     "votes": 9696,
-     "country": "US",
-     "openrouterId": "google/gemini-4-neon",
-     "huggingfaceId": null,
-     "detailSlug": "google--gemini-4-neon",
-     "scoreCi": 2.03,
-     "priceIn": 1.5,
-     "priceOut": 7.5,
-     "extra": {
-      "confirmedSuccess": 18.53,
-      "confirmedSuccessCi": 2.57,
-      "praiseVsComplaint": 42.77,
-      "praiseVsComplaintCi": 5.81,
-      "steerability": 17.01,
-      "steerabilityCi": 1.48,
-      "bashRecovery": -6.61,
-      "bashRecoveryCi": 1.65,
-      "costTaskP50": 2.687989,
-      "outputTokensTaskP50": 68,
-      "agentIndex": 1315,
-      "agentIndexCi": 20
-     }
-    },
-    {
-     "rank": 4,
-     "rankSpread": "3 7",
+     "rankSpread": "3 5",
      "model": "Gemini 4 Carbon (High)",
      "displayName": "Gemini 4 Carbon (High)",
      "vendor": "Google",
      "license": "proprietary",
-     "score": 20.58,
-     "votes": 50079,
+     "score": 21,
+     "votes": 60837,
      "country": "US",
      "openrouterId": "google/gemini-4-carbon",
      "huggingfaceId": null,
      "detailSlug": "google--gemini-4-carbon",
-     "scoreCi": 0.97,
+     "scoreCi": 0.88,
      "priceIn": 4.0,
      "priceOut": 20.0,
      "extra": {
-      "confirmedSuccess": 17.48,
-      "confirmedSuccessCi": 1.27,
-      "praiseVsComplaint": 41.15,
-      "praiseVsComplaintCi": 2.76,
-      "steerability": 16.58,
-      "steerabilityCi": 0.69,
-      "bashRecovery": -6.32,
-      "bashRecoveryCi": 0.65,
-      "costTaskP50": 2.253777,
-      "outputTokensTaskP50": 57.2,
-      "agentIndex": 1307,
-      "agentIndexCi": 10
+      "confirmedSuccess": 18.05,
+      "confirmedSuccessCi": 1.14,
+      "praiseVsComplaint": 42.34,
+      "praiseVsComplaintCi": 2.5,
+      "steerability": 16.34,
+      "steerabilityCi": 0.63,
+      "bashRecovery": -6.43,
+      "bashRecoveryCi": 0.58,
+      "costTaskP50": 2.260141,
+      "outputTokensTaskP50": 58,
+      "agentIndex": 1312,
+      "agentIndexCi": 9
+     }
+    },
+    {
+     "rank": 4,
+     "rankSpread": "3 8",
+     "model": "Gemini 4 Neon (xHigh)",
+     "displayName": "Gemini 4 Neon (xHigh)",
+     "vendor": "Google",
+     "license": "proprietary",
+     "score": 20.89,
+     "votes": 12812,
+     "country": "US",
+     "openrouterId": "google/gemini-4-neon",
+     "huggingfaceId": null,
+     "detailSlug": "google--gemini-4-neon",
+     "scoreCi": 1.78,
+     "priceIn": 1.5,
+     "priceOut": 7.5,
+     "extra": {
+      "confirmedSuccess": 18.47,
+      "confirmedSuccessCi": 2.29,
+      "praiseVsComplaint": 42.07,
+      "praiseVsComplaintCi": 5.12,
+      "steerability": 16.33,
+      "steerabilityCi": 1.28,
+      "bashRecovery": -7.49,
+      "bashRecoveryCi": 1.44,
+      "costTaskP50": 2.691222,
+      "outputTokensTaskP50": 68,
+      "agentIndex": 1310,
+      "agentIndexCi": 18
      }
     },
     {
@@ -149,768 +149,739 @@
      "displayName": "Claude Sonnet 5.5 (Max)",
      "vendor": "Anthropic",
      "license": "proprietary",
-     "score": 18.88,
-     "votes": 6197,
+     "score": 18.42,
+     "votes": 6490,
      "country": "US",
      "openrouterId": "anthropic/claude-sonnet-5.5",
      "huggingfaceId": null,
      "detailSlug": "anthropic--claude-sonnet-5.5",
-     "scoreCi": 3.94,
+     "scoreCi": 3.95,
      "extra": {
-      "confirmedSuccess": 14.75,
-      "confirmedSuccessCi": 5.66,
-      "praiseVsComplaint": 31.56,
-      "praiseVsComplaintCi": 11.39,
-      "steerability": 13.7,
-      "steerabilityCi": 2.59,
-      "bashRecovery": 12.14,
-      "bashRecoveryCi": 0.55,
-      "costTaskP50": 5.001772,
-      "outputTokensTaskP50": 213.4,
-      "agentIndex": 1289,
-      "agentIndexCi": 39
+      "confirmedSuccess": 12.93,
+      "confirmedSuccessCi": 5.73,
+      "praiseVsComplaint": 31.66,
+      "praiseVsComplaintCi": 11.22,
+      "steerability": 13.91,
+      "steerabilityCi": 2.42,
+      "bashRecovery": 11.94,
+      "bashRecoveryCi": 0.56,
+      "costTaskP50": 5.025011,
+      "outputTokensTaskP50": 214.5,
+      "agentIndex": 1286,
+      "agentIndexCi": 40
      }
     },
     {
      "rank": 6,
-     "rankSpread": "4 10",
+     "rankSpread": "4 9",
      "model": "Claude Opus 5.5 (High)",
      "displayName": "Claude Opus 5.5 (High)",
      "vendor": "Anthropic",
      "license": "proprietary",
-     "score": 17.91,
-     "votes": 18685,
+     "score": 18.15,
+     "votes": 19262,
      "country": "US",
      "openrouterId": "anthropic/claude-opus-5.5",
      "huggingfaceId": null,
      "detailSlug": "anthropic--claude-opus-5.5",
-     "scoreCi": 1.5,
+     "scoreCi": 1.53,
      "priceIn": 4.0,
      "priceOut": 20.0,
      "extra": {
-      "confirmedSuccess": 12.39,
+      "confirmedSuccess": 12.51,
       "confirmedSuccessCi": 2.29,
-      "praiseVsComplaint": 30.65,
-      "praiseVsComplaintCi": 4.12,
-      "steerability": 14.45,
+      "praiseVsComplaint": 31.48,
+      "praiseVsComplaintCi": 4.18,
+      "steerability": 14.31,
       "steerabilityCi": 0.97,
-      "bashRecovery": 10.39,
-      "bashRecoveryCi": 0.36,
-      "costTaskP50": 2.431269,
-      "outputTokensTaskP50": 36.1,
-      "agentIndex": 1280,
+      "bashRecovery": 10.4,
+      "bashRecoveryCi": 0.35,
+      "costTaskP50": 2.435894,
+      "outputTokensTaskP50": 36.3,
+      "agentIndex": 1283,
       "agentIndexCi": 15
      }
     },
     {
      "rank": 7,
-     "rankSpread": "3 12",
-     "model": "GPT-6 Astra (Max)",
-     "displayName": "GPT 6 Astra (Max)",
-     "vendor": "OpenAI",
-     "license": "proprietary",
-     "score": 17.67,
-     "votes": 11783,
-     "country": "US",
-     "openrouterId": "openai/gpt-6-astra",
-     "huggingfaceId": null,
-     "detailSlug": "openai--gpt-6-astra",
-     "scoreCi": 2.75,
-     "priceIn": 10.0,
-     "priceOut": 50.0,
-     "extra": {
-      "confirmedSuccess": 16.96,
-      "confirmedSuccessCi": 3.61,
-      "praiseVsComplaint": 29.41,
-      "praiseVsComplaintCi": 7.71,
-      "steerability": 12.55,
-      "steerabilityCi": 2.07,
-      "bashRecovery": 5.83,
-      "bashRecoveryCi": 1.12,
-      "costTaskP50": 6.697015,
-      "outputTokensTaskP50": 44.6,
-      "agentIndex": 1277,
-      "agentIndexCi": 28
-     }
-    },
-    {
-     "rank": 8,
-     "rankSpread": "3 14",
+     "rankSpread": "4 13",
      "model": "Claude Fable 5.1 (Max)",
      "displayName": "Claude Fable 5.1 (Max)",
      "vendor": "Anthropic",
      "license": "proprietary",
-     "score": 17.27,
-     "votes": 11648,
+     "score": 17.11,
+     "votes": 11875,
      "country": "US",
      "openrouterId": "anthropic/claude-fable-5.1",
      "huggingfaceId": null,
      "detailSlug": "anthropic--claude-fable-5.1",
-     "scoreCi": 2.75,
+     "scoreCi": 2.88,
      "priceIn": 10.0,
      "priceOut": 50.0,
      "extra": {
-      "confirmedSuccess": 14.21,
-      "confirmedSuccessCi": 4.05,
-      "praiseVsComplaint": 28.02,
-      "praiseVsComplaintCi": 7.82,
-      "steerability": 13.68,
-      "steerabilityCi": 1.97,
-      "bashRecovery": 9.08,
-      "bashRecoveryCi": 0.83,
-      "costTaskP50": 10.146334,
-      "outputTokensTaskP50": 75.7,
+      "confirmedSuccess": 14.47,
+      "confirmedSuccessCi": 4.13,
+      "praiseVsComplaint": 27.63,
+      "praiseVsComplaintCi": 7.97,
+      "steerability": 13.28,
+      "steerabilityCi": 1.98,
+      "bashRecovery": 9.01,
+      "bashRecoveryCi": 0.85,
+      "costTaskP50": 10.078657,
+      "outputTokensTaskP50": 76.5,
       "agentIndex": 1273,
-      "agentIndexCi": 28
+      "agentIndexCi": 29
+     }
+    },
+    {
+     "rank": 8,
+     "rankSpread": "4 13",
+     "model": "GPT-6 Astra (Max)",
+     "displayName": "GPT 6 Astra (Max)",
+     "vendor": "OpenAI",
+     "license": "proprietary",
+     "score": 16.88,
+     "votes": 12207,
+     "country": "US",
+     "openrouterId": "openai/gpt-6-astra",
+     "huggingfaceId": null,
+     "detailSlug": "openai--gpt-6-astra",
+     "scoreCi": 2.74,
+     "priceIn": 10.0,
+     "priceOut": 50.0,
+     "extra": {
+      "confirmedSuccess": 16.91,
+      "confirmedSuccessCi": 3.59,
+      "praiseVsComplaint": 27.34,
+      "praiseVsComplaintCi": 7.42,
+      "steerability": 11.73,
+      "steerabilityCi": 2.22,
+      "bashRecovery": 6.23,
+      "bashRecoveryCi": 1.05,
+      "costTaskP50": 6.840137,
+      "outputTokensTaskP50": 44.8,
+      "agentIndex": 1270,
+      "agentIndexCi": 27
      }
     },
     {
      "rank": 9,
-     "rankSpread": "5 13",
+     "rankSpread": "5 10",
      "model": "Gemini 4 Hydrogen (xHigh)",
      "displayName": "Gemini 4 Hydrogen (xHigh)",
      "vendor": "Google",
      "license": "proprietary",
-     "score": 16.36,
-     "votes": 12057,
+     "score": 16.8,
+     "votes": 15948,
      "country": "US",
      "openrouterId": "google/gemini-4-hydrogen",
      "huggingfaceId": null,
      "detailSlug": "google--gemini-4-hydrogen",
-     "scoreCi": 1.83,
+     "scoreCi": 1.64,
      "priceIn": 1.5,
      "priceOut": 7.5,
      "extra": {
-      "confirmedSuccess": 14.44,
-      "confirmedSuccessCi": 2.4,
-      "praiseVsComplaint": 32.16,
-      "praiseVsComplaintCi": 5.18,
-      "steerability": 13.37,
-      "steerabilityCi": 1.36,
-      "bashRecovery": -5.41,
-      "bashRecoveryCi": 1.34,
-      "costTaskP50": 1.56106,
+      "confirmedSuccess": 14.71,
+      "confirmedSuccessCi": 2.11,
+      "praiseVsComplaint": 33.88,
+      "praiseVsComplaintCi": 4.61,
+      "steerability": 12.86,
+      "steerabilityCi": 1.22,
+      "bashRecovery": -5.33,
+      "bashRecoveryCi": 1.18,
+      "costTaskP50": 1.558735,
       "outputTokensTaskP50": 74.5,
-      "agentIndex": 1264,
-      "agentIndexCi": 18
-     }
-    },
-    {
-     "rank": 10,
-     "rankSpread": "6 15",
-     "model": "GPT-6.1 Sol (Max)",
-     "displayName": "GPT 6.1 Sol (Max)",
-     "vendor": "OpenAI",
-     "license": "proprietary",
-     "score": 13.71,
-     "votes": 24792,
-     "country": "US",
-     "openrouterId": "openai/gpt-6.1-sol",
-     "huggingfaceId": null,
-     "detailSlug": "openai--gpt-6.1-sol",
-     "scoreCi": 1.58,
-     "priceIn": 2.0,
-     "priceOut": 10.0,
-     "extra": {
-      "confirmedSuccess": 11.11,
-      "confirmedSuccessCi": 2.31,
-      "praiseVsComplaint": 24.53,
-      "praiseVsComplaintCi": 4.25,
-      "steerability": 10.07,
-      "steerabilityCi": 1.28,
-      "bashRecovery": 4.52,
-      "bashRecoveryCi": 0.65,
-      "costTaskP50": 1.092772,
-      "outputTokensTaskP50": 39.5,
-      "agentIndex": 1238,
+      "agentIndex": 1270,
       "agentIndexCi": 16
      }
     },
     {
+     "rank": 10,
+     "rankSpread": "7 15",
+     "model": "GPT-6.1 Sol (Max)",
+     "displayName": "GPT 6.1 Sol (Max)",
+     "vendor": "OpenAI",
+     "license": "proprietary",
+     "score": 13.54,
+     "votes": 26117,
+     "country": "US",
+     "openrouterId": "openai/gpt-6.1-sol",
+     "huggingfaceId": null,
+     "detailSlug": "openai--gpt-6.1-sol",
+     "scoreCi": 1.53,
+     "priceIn": 2.0,
+     "priceOut": 10.0,
+     "extra": {
+      "confirmedSuccess": 11.34,
+      "confirmedSuccessCi": 2.24,
+      "praiseVsComplaint": 24.04,
+      "praiseVsComplaintCi": 4.07,
+      "steerability": 9.55,
+      "steerabilityCi": 1.27,
+      "bashRecovery": 4.92,
+      "bashRecoveryCi": 0.6,
+      "costTaskP50": 1.097339,
+      "outputTokensTaskP50": 39.7,
+      "agentIndex": 1237,
+      "agentIndexCi": 15
+     }
+    },
+    {
      "rank": 11,
-     "rankSpread": "9 15",
+     "rankSpread": "7 15",
      "model": "GPT-6.1 Terra (Max)",
      "displayName": "GPT 6.1 Terra (Max)",
      "vendor": "OpenAI",
      "license": "proprietary",
-     "score": 13.08,
-     "votes": 25316,
+     "score": 13.45,
+     "votes": 31244,
      "country": "US",
      "openrouterId": "openai/gpt-6.1-terra",
      "huggingfaceId": null,
      "detailSlug": "openai--gpt-6.1-terra",
-     "scoreCi": 1.42,
+     "scoreCi": 1.25,
      "priceIn": 1.0,
      "priceOut": 5.0,
      "extra": {
-      "confirmedSuccess": 7.71,
-      "confirmedSuccessCi": 2.26,
-      "praiseVsComplaint": 19.47,
-      "praiseVsComplaintCi": 3.76,
-      "steerability": 12.46,
-      "steerabilityCi": 1.15,
-      "bashRecovery": 12.26,
-      "bashRecoveryCi": 0.3,
-      "costTaskP50": 1.011273,
-      "outputTokensTaskP50": 52.5,
-      "agentIndex": 1231,
-      "agentIndexCi": 14
+      "confirmedSuccess": 8.62,
+      "confirmedSuccessCi": 1.96,
+      "praiseVsComplaint": 20.46,
+      "praiseVsComplaintCi": 3.36,
+      "steerability": 11.73,
+      "steerabilityCi": 0.99,
+      "bashRecovery": 12.51,
+      "bashRecoveryCi": 0.26,
+      "costTaskP50": 0.991026,
+      "outputTokensTaskP50": 52.9,
+      "agentIndex": 1236,
+      "agentIndexCi": 13
      }
     },
     {
      "rank": 12,
+     "rankSpread": "6 18",
+     "model": "GPT-6.2 Astra (Max)",
+     "displayName": "GPT 6.2 Astra (Max)",
+     "vendor": "OpenAI",
+     "license": "proprietary",
+     "score": 13.01,
+     "votes": 10832,
+     "country": "US",
+     "openrouterId": "openai/gpt-6.2-astra",
+     "huggingfaceId": null,
+     "detailSlug": "openai--gpt-6.2-astra",
+     "scoreCi": 2.66,
+     "priceIn": 8.0,
+     "priceOut": 40.0,
+     "extra": {
+      "confirmedSuccess": 11.69,
+      "confirmedSuccessCi": 3.96,
+      "praiseVsComplaint": 19.76,
+      "praiseVsComplaintCi": 7.28,
+      "steerability": 9.92,
+      "steerabilityCi": 2.31,
+      "bashRecovery": 8.3,
+      "bashRecoveryCi": 0.69,
+      "costTaskP50": 3.894402,
+      "outputTokensTaskP50": 40.3,
+      "agentIndex": 1232,
+      "agentIndexCi": 27
+     }
+    },
+    {
+     "rank": 13,
      "rankSpread": "10 15",
      "model": "Gemini 4 Argon (High)",
      "displayName": "Gemini 4 Argon (High)",
      "vendor": "Google",
      "license": "proprietary",
-     "score": 13.02,
-     "votes": 40510,
+     "score": 12.8,
+     "votes": 42772,
      "country": "US",
      "openrouterId": "google/gemini-4-argon",
      "huggingfaceId": null,
      "detailSlug": "google--gemini-4-argon",
-     "scoreCi": 1.29,
+     "scoreCi": 1.23,
      "priceIn": 2.0,
      "priceOut": 10.0,
      "extra": {
-      "confirmedSuccess": 12.62,
-      "confirmedSuccessCi": 1.9,
-      "praiseVsComplaint": 25.53,
-      "praiseVsComplaintCi": 3.47,
-      "steerability": 11.03,
-      "steerabilityCi": 1.08,
-      "bashRecovery": -7.24,
+      "confirmedSuccess": 13.28,
+      "confirmedSuccessCi": 1.81,
+      "praiseVsComplaint": 24.12,
+      "praiseVsComplaintCi": 3.3,
+      "steerability": 10.86,
+      "steerabilityCi": 1.03,
+      "bashRecovery": -6.93,
       "bashRecoveryCi": 1.17,
-      "costTaskP50": 1.22815,
+      "costTaskP50": 1.230083,
       "outputTokensTaskP50": 40.4,
-      "agentIndex": 1231,
-      "agentIndexCi": 13
-     }
-    },
-    {
-     "rank": 13,
-     "rankSpread": "6 20",
-     "model": "GPT-6.2 Astra (Max)",
-     "displayName": "GPT 6.2 Astra (Max)",
-     "vendor": "OpenAI",
-     "license": "proprietary",
-     "score": 12.74,
-     "votes": 7970,
-     "country": "US",
-     "openrouterId": "openai/gpt-6.2-astra",
-     "huggingfaceId": null,
-     "detailSlug": "openai--gpt-6.2-astra",
-     "scoreCi": 3.07,
-     "priceIn": 8.0,
-     "priceOut": 40.0,
-     "extra": {
-      "confirmedSuccess": 11.22,
-      "confirmedSuccessCi": 4.59,
-      "praiseVsComplaint": 19.7,
-      "praiseVsComplaintCi": 8.38,
-      "steerability": 9.72,
-      "steerabilityCi": 2.72,
-      "bashRecovery": 7.89,
-      "bashRecoveryCi": 0.81,
-      "costTaskP50": 3.899222,
-      "outputTokensTaskP50": 40.4,
-      "agentIndex": 1228,
-      "agentIndexCi": 31
+      "agentIndex": 1230,
+      "agentIndexCi": 12
      }
     },
     {
      "rank": 14,
-     "rankSpread": "5 22",
+     "rankSpread": "8 21",
      "model": "MiniMax-M4",
      "displayName": "MiniMax M4",
      "vendor": "MiniMax",
      "license": "open",
-     "score": 12.61,
-     "votes": 11277,
+     "score": 10.99,
+     "votes": 15183,
      "country": "CN",
      "openrouterId": "minimax/minimax-m4",
      "huggingfaceId": null,
      "detailSlug": "minimax--minimax-m4",
-     "scoreCi": 4.46,
+     "scoreCi": 3.33,
      "extra": {
-      "confirmedSuccess": 11.16,
-      "confirmedSuccessCi": 5.37,
-      "praiseVsComplaint": 26.7,
-      "praiseVsComplaintCi": 12.56,
-      "steerability": 10.12,
-      "steerabilityCi": 4.22,
-      "bashRecovery": -7.66,
-      "bashRecoveryCi": 1.64,
-      "costTaskP50": 0.66462,
+      "confirmedSuccess": 11.97,
+      "confirmedSuccessCi": 4.37,
+      "praiseVsComplaint": 20.09,
+      "praiseVsComplaintCi": 9.26,
+      "steerability": 10.07,
+      "steerabilityCi": 2.69,
+      "bashRecovery": -7.3,
+      "bashRecoveryCi": 1.31,
+      "costTaskP50": 0.662942,
       "outputTokensTaskP50": 75.6,
-      "agentIndex": 1227,
-      "agentIndexCi": 45
+      "agentIndex": 1211,
+      "agentIndexCi": 33
      }
     },
     {
      "rank": 15,
-     "rankSpread": "8 23",
-     "model": "GPT-6.2 Sol (Max)",
-     "displayName": "GPT 6.2 Sol (Max)",
-     "vendor": "OpenAI",
+     "rankSpread": "10 21",
+     "model": "Claude Sonnet 5.5 (High)",
+     "displayName": "Claude Sonnet 5.5 (High)",
+     "vendor": "Anthropic",
      "license": "proprietary",
-     "score": 10.86,
-     "votes": 7199,
+     "score": 10.47,
+     "votes": 9414,
      "country": "US",
-     "openrouterId": "openai/gpt-6.2-sol",
+     "openrouterId": "anthropic/claude-sonnet-5.5",
      "huggingfaceId": null,
-     "detailSlug": "openai--gpt-6.2-sol",
-     "scoreCi": 3.81,
-     "priceIn": 1.0,
-     "priceOut": 5.0,
+     "detailSlug": "anthropic--claude-sonnet-5.5",
+     "scoreCi": 2.65,
+     "priceIn": 2.0,
+     "priceOut": 10.0,
      "extra": {
-      "confirmedSuccess": 10.33,
-      "confirmedSuccessCi": 6.05,
-      "praiseVsComplaint": 17.36,
-      "praiseVsComplaintCi": 9.85,
-      "steerability": 10,
-      "steerabilityCi": 3.14,
-      "bashRecovery": 0.67,
-      "bashRecoveryCi": 2.39,
-      "costTaskP50": 1.172737,
-      "outputTokensTaskP50": 43.4,
-      "agentIndex": 1209,
-      "agentIndexCi": 38
+      "confirmedSuccess": 5.01,
+      "confirmedSuccessCi": 4.29,
+      "praiseVsComplaint": 19.54,
+      "praiseVsComplaintCi": 6.96,
+      "steerability": 9.66,
+      "steerabilityCi": 1.87,
+      "bashRecovery": 4.84,
+      "bashRecoveryCi": 0.92,
+      "costTaskP50": 1.072388,
+      "outputTokensTaskP50": 29.8,
+      "agentIndex": 1206,
+      "agentIndexCi": 27
      }
     },
     {
      "rank": 16,
-     "rankSpread": "13 22",
-     "model": "GPT-6.1 Sol (Medium)",
-     "displayName": "GPT 6.1 Sol (Medium)",
-     "vendor": "OpenAI",
-     "license": "proprietary",
-     "score": 10.24,
-     "votes": 21704,
-     "country": "US",
-     "openrouterId": "openai/gpt-6.1-sol",
-     "huggingfaceId": null,
-     "detailSlug": "openai--gpt-6.1-sol",
-     "scoreCi": 1.31,
-     "extra": {
-      "confirmedSuccess": 5.93,
-      "confirmedSuccessCi": 2.19,
-      "praiseVsComplaint": 15.86,
-      "praiseVsComplaintCi": 3.38,
-      "steerability": 11.7,
-      "steerabilityCi": 0.98,
-      "bashRecovery": 4.69,
-      "bashRecoveryCi": 0.59,
-      "costTaskP50": 0.462225,
-      "outputTokensTaskP50": 10.9,
-      "agentIndex": 1203,
-      "agentIndexCi": 13
-     }
-    },
-    {
-     "rank": 17,
-     "rankSpread": "13 22",
+     "rankSpread": "13 21",
      "model": "Muse Wonder Full (Max)",
      "displayName": "Muse Wonder Full (Max)",
      "vendor": "Meta",
      "license": "proprietary",
-     "score": 10.06,
-     "votes": 24536,
+     "score": 9.8,
+     "votes": 26036,
      "country": "US",
      "openrouterId": "meta/muse-wonder",
      "huggingfaceId": null,
      "detailSlug": "meta--muse-wonder",
-     "scoreCi": 1.2,
+     "scoreCi": 1.17,
      "extra": {
-      "confirmedSuccess": 11.26,
-      "confirmedSuccessCi": 1.88,
-      "praiseVsComplaint": 14.16,
-      "praiseVsComplaintCi": 3.12,
-      "steerability": 6.46,
-      "steerabilityCi": 1.13,
-      "bashRecovery": 6.66,
-      "bashRecoveryCi": 0.45,
-      "outputTokensTaskP50": 42.5,
-      "agentIndex": 1201,
+      "confirmedSuccess": 10.88,
+      "confirmedSuccessCi": 1.84,
+      "praiseVsComplaint": 14.04,
+      "praiseVsComplaintCi": 3.03,
+      "steerability": 6.1,
+      "steerabilityCi": 1.08,
+      "bashRecovery": 6.57,
+      "bashRecoveryCi": 0.46,
+      "outputTokensTaskP50": 42.6,
+      "agentIndex": 1200,
+      "agentIndexCi": 12
+     }
+    },
+    {
+     "rank": 17,
+     "rankSpread": "13 21",
+     "model": "GPT-6.1 Sol (Medium)",
+     "displayName": "GPT 6.1 Sol (Medium)",
+     "vendor": "OpenAI",
+     "license": "proprietary",
+     "score": 9.65,
+     "votes": 25605,
+     "country": "US",
+     "openrouterId": "openai/gpt-6.1-sol",
+     "huggingfaceId": null,
+     "detailSlug": "openai--gpt-6.1-sol",
+     "scoreCi": 1.17,
+     "extra": {
+      "confirmedSuccess": 5.8,
+      "confirmedSuccessCi": 2.01,
+      "praiseVsComplaint": 14.47,
+      "praiseVsComplaintCi": 3.01,
+      "steerability": 10.93,
+      "steerabilityCi": 0.91,
+      "bashRecovery": 5.12,
+      "bashRecoveryCi": 0.53,
+      "costTaskP50": 0.463782,
+      "outputTokensTaskP50": 11.1,
+      "agentIndex": 1198,
       "agentIndexCi": 12
      }
     },
     {
      "rank": 18,
-     "rankSpread": "13 24",
-     "model": "Claude Sonnet 5.5 (High)",
-     "displayName": "Claude Sonnet 5.5 (High)",
+     "rankSpread": "14 24",
+     "model": "Claude Opus 5 (Max)",
+     "displayName": "Claude Opus 5 (Max)",
      "vendor": "Anthropic",
      "license": "proprietary",
-     "score": 8.44,
-     "votes": 8851,
+     "score": 8.3,
+     "votes": 18664,
      "country": "US",
-     "openrouterId": "anthropic/claude-sonnet-5.5",
+     "openrouterId": "anthropic/claude-opus-5",
      "huggingfaceId": null,
-     "detailSlug": "anthropic--claude-sonnet-5.5",
-     "scoreCi": 2.62,
-     "priceIn": 2.0,
-     "priceOut": 10.0,
+     "detailSlug": "anthropic--claude-opus-5",
+     "scoreCi": 1.92,
+     "priceIn": 5.0,
+     "priceOut": 25.0,
      "extra": {
-      "confirmedSuccess": 4.93,
-      "confirmedSuccessCi": 4.53,
-      "praiseVsComplaint": 12.95,
-      "praiseVsComplaintCi": 6.77,
-      "steerability": 9.25,
-      "steerabilityCi": 1.98,
-      "bashRecovery": 4.8,
-      "bashRecoveryCi": 1.01,
-      "costTaskP50": 1.07007,
-      "outputTokensTaskP50": 29.3,
+      "confirmedSuccess": 10.4,
+      "confirmedSuccessCi": 3.03,
+      "praiseVsComplaint": 12.56,
+      "praiseVsComplaintCi": 4.91,
+      "steerability": 2.07,
+      "steerabilityCi": 1.84,
+      "bashRecovery": 8.07,
+      "bashRecoveryCi": 0.62,
+      "costTaskP50": 7.045419,
+      "outputTokensTaskP50": 82.9,
       "agentIndex": 1185,
-      "agentIndexCi": 26
+      "agentIndexCi": 19
      }
     },
     {
      "rank": 19,
-     "rankSpread": "13 24",
+     "rankSpread": "14 25",
      "model": "GPT-6 Sol (Max)",
      "displayName": "GPT 6 Sol (Max)",
      "vendor": "OpenAI",
      "license": "proprietary",
-     "score": 7.94,
-     "votes": 10841,
+     "score": 7.91,
+     "votes": 11482,
      "country": "US",
      "openrouterId": "openai/gpt-6-sol",
      "huggingfaceId": null,
      "detailSlug": "openai--gpt-6-sol",
-     "scoreCi": 2.06,
+     "scoreCi": 2.04,
      "priceIn": 1.0,
      "priceOut": 5.0,
      "extra": {
-      "confirmedSuccess": 4.77,
-      "confirmedSuccessCi": 3.47,
-      "praiseVsComplaint": 10.19,
-      "praiseVsComplaintCi": 5.26,
-      "steerability": 8.17,
-      "steerabilityCi": 1.94,
-      "bashRecovery": 9.28,
-      "bashRecoveryCi": 0.53,
-      "costTaskP50": 2.046058,
+      "confirmedSuccess": 4.63,
+      "confirmedSuccessCi": 3.36,
+      "praiseVsComplaint": 11.33,
+      "praiseVsComplaintCi": 5.24,
+      "steerability": 7.01,
+      "steerabilityCi": 1.85,
+      "bashRecovery": 9.42,
+      "bashRecoveryCi": 0.5,
+      "costTaskP50": 2.029751,
       "outputTokensTaskP50": 43.8,
-      "agentIndex": 1180,
+      "agentIndex": 1181,
       "agentIndexCi": 21
      }
     },
     {
      "rank": 20,
-     "rankSpread": "13 24",
-     "model": "Claude Opus 5 (Max)",
-     "displayName": "Claude Opus 5 (Max)",
-     "vendor": "Anthropic",
-     "license": "proprietary",
-     "score": 7.81,
-     "votes": 18328,
-     "country": "US",
-     "openrouterId": "anthropic/claude-opus-5",
-     "huggingfaceId": null,
-     "detailSlug": "anthropic--claude-opus-5",
-     "scoreCi": 1.87,
-     "priceIn": 5.0,
-     "priceOut": 25.0,
-     "extra": {
-      "confirmedSuccess": 9.85,
-      "confirmedSuccessCi": 3.03,
-      "praiseVsComplaint": 11.17,
-      "praiseVsComplaintCi": 4.69,
-      "steerability": 2.27,
-      "steerabilityCi": 1.9,
-      "bashRecovery": 8.14,
-      "bashRecoveryCi": 0.59,
-      "costTaskP50": 7.085817,
-      "outputTokensTaskP50": 83.1,
-      "agentIndex": 1179,
-      "agentIndexCi": 19
-     }
-    },
-    {
-     "rank": 21,
      "rankSpread": "14 24",
      "model": "Claude Fable 5 (High)",
      "displayName": "Claude Fable 5 (High)",
      "vendor": "Anthropic",
      "license": "proprietary",
-     "score": 7.8,
-     "votes": 30365,
+     "score": 7.76,
+     "votes": 30762,
      "country": "US",
      "openrouterId": "anthropic/claude-fable-5",
      "huggingfaceId": null,
      "detailSlug": "anthropic--claude-fable-5",
-     "scoreCi": 1.67,
+     "scoreCi": 1.62,
      "priceIn": 10.0,
      "priceOut": 50.0,
      "extra": {
-      "confirmedSuccess": 6.62,
-      "confirmedSuccessCi": 2.69,
-      "praiseVsComplaint": 10.47,
-      "praiseVsComplaintCi": 4.02,
-      "steerability": 5.92,
-      "steerabilityCi": 1.57,
-      "bashRecovery": 8.63,
-      "bashRecoveryCi": 0.85,
-      "costTaskP50": 4.771145,
-      "outputTokensTaskP50": 28.5,
+      "confirmedSuccess": 7.59,
+      "confirmedSuccessCi": 2.68,
+      "praiseVsComplaint": 9.54,
+      "praiseVsComplaintCi": 3.93,
+      "steerability": 5.75,
+      "steerabilityCi": 1.53,
+      "bashRecovery": 8.55,
+      "bashRecoveryCi": 0.78,
+      "costTaskP50": 4.770048,
+      "outputTokensTaskP50": 28.6,
       "agentIndex": 1179,
-      "agentIndexCi": 17
+      "agentIndexCi": 16
+     }
+    },
+    {
+     "rank": 21,
+     "rankSpread": "13 27",
+     "model": "GPT-6.2 Sol (Max)",
+     "displayName": "GPT 6.2 Sol (Max)",
+     "vendor": "OpenAI",
+     "license": "proprietary",
+     "score": 7.75,
+     "votes": 9995,
+     "country": "US",
+     "openrouterId": "openai/gpt-6.2-sol",
+     "huggingfaceId": null,
+     "detailSlug": "openai--gpt-6.2-sol",
+     "scoreCi": 3.68,
+     "priceIn": 1.0,
+     "priceOut": 5.0,
+     "extra": {
+      "confirmedSuccess": 4.83,
+      "confirmedSuccessCi": 6.55,
+      "praiseVsComplaint": 14.15,
+      "praiseVsComplaintCi": 8.69,
+      "steerability": 7.62,
+      "steerabilityCi": 2.86,
+      "bashRecovery": 1.05,
+      "bashRecoveryCi": 1.81,
+      "costTaskP50": 1.173922,
+      "outputTokensTaskP50": 43.4,
+      "agentIndex": 1179,
+      "agentIndexCi": 37
      }
     },
     {
      "rank": 22,
-     "rankSpread": "14 27",
-     "model": "Qwen4-Max (xHigh)",
-     "displayName": "Qwen4 Max (xHigh)",
-     "vendor": "Alibaba",
-     "license": "proprietary",
-     "score": 7.34,
-     "votes": 10882,
-     "country": "CN",
-     "openrouterId": "qwen/qwen4-max",
-     "huggingfaceId": null,
-     "detailSlug": "qwen--qwen4-max",
-     "scoreCi": 2.02,
-     "priceIn": 1.5,
-     "priceOut": 4.5,
-     "extra": {
-      "confirmedSuccess": 8.65,
-      "confirmedSuccessCi": 3.35,
-      "praiseVsComplaint": 9.5,
-      "praiseVsComplaintCi": 4.89,
-      "steerability": 6.28,
-      "steerabilityCi": 2.16,
-      "bashRecovery": 2.56,
-      "bashRecoveryCi": 1.1,
-      "costTaskP50": 1.930179,
-      "outputTokensTaskP50": 54.6,
-      "agentIndex": 1174,
-      "agentIndexCi": 20
-     }
-    },
-    {
-     "rank": 23,
-     "rankSpread": "17 26",
+     "rankSpread": "18 27",
      "model": "Hy4",
      "displayName": "Hy4",
      "vendor": "Tencent",
      "license": "open",
-     "score": 6.78,
-     "votes": 25915,
+     "score": 5.97,
+     "votes": 34597,
      "country": "CN",
      "openrouterId": "tencent/hy4",
      "huggingfaceId": null,
      "detailSlug": "tencent--hy4",
-     "scoreCi": 1.34,
+     "scoreCi": 1.17,
      "extra": {
-      "confirmedSuccess": 6.25,
-      "confirmedSuccessCi": 2.14,
-      "praiseVsComplaint": 8.84,
-      "praiseVsComplaintCi": 3.51,
-      "steerability": 6.12,
-      "steerabilityCi": 1.21,
-      "bashRecovery": 5.01,
-      "bashRecoveryCi": 0.5,
-      "costTaskP50": 0.60375,
-      "outputTokensTaskP50": 68.7,
-      "agentIndex": 1168,
-      "agentIndexCi": 13
+      "confirmedSuccess": 5.53,
+      "confirmedSuccessCi": 1.89,
+      "praiseVsComplaint": 8.49,
+      "praiseVsComplaintCi": 3.05,
+      "steerability": 4.57,
+      "steerabilityCi": 1.07,
+      "bashRecovery": 4.58,
+      "bashRecoveryCi": 0.44,
+      "costTaskP50": 0.595405,
+      "outputTokensTaskP50": 68.4,
+      "agentIndex": 1161,
+      "agentIndexCi": 12
+     }
+    },
+    {
+     "rank": 23,
+     "rankSpread": "18 27",
+     "model": "Qwen4-Max (xHigh)",
+     "displayName": "Qwen4 Max (xHigh)",
+     "vendor": "Alibaba",
+     "license": "proprietary",
+     "score": 5.76,
+     "votes": 14934,
+     "country": "CN",
+     "openrouterId": "qwen/qwen4-max",
+     "huggingfaceId": null,
+     "detailSlug": "qwen--qwen4-max",
+     "scoreCi": 1.72,
+     "priceIn": 1.5,
+     "priceOut": 4.5,
+     "extra": {
+      "confirmedSuccess": 6.32,
+      "confirmedSuccessCi": 2.91,
+      "praiseVsComplaint": 8.12,
+      "praiseVsComplaintCi": 4.14,
+      "steerability": 4.52,
+      "steerabilityCi": 1.79,
+      "bashRecovery": 2.37,
+      "bashRecoveryCi": 0.91,
+      "costTaskP50": 1.913972,
+      "outputTokensTaskP50": 55.8,
+      "agentIndex": 1159,
+      "agentIndexCi": 17
      }
     },
     {
      "rank": 24,
-     "rankSpread": "22 28",
+     "rankSpread": "20 27",
      "model": "GPT-6.1 Terra (Medium)",
      "displayName": "GPT 6.1 Terra (Medium)",
      "vendor": "OpenAI",
      "license": "proprietary",
-     "score": 5.05,
-     "votes": 62864,
+     "score": 5.49,
+     "votes": 86213,
      "country": "US",
      "openrouterId": "openai/gpt-6.1-terra",
      "huggingfaceId": null,
      "detailSlug": "openai--gpt-6.1-terra",
-     "scoreCi": 0.69,
+     "scoreCi": 0.61,
      "priceIn": 1.0,
      "priceOut": 5.0,
      "extra": {
-      "confirmedSuccess": -1.65,
-      "confirmedSuccessCi": 1.32,
-      "praiseVsComplaint": 3.91,
-      "praiseVsComplaintCi": 1.68,
-      "steerability": 10.22,
-      "steerabilityCi": 0.57,
-      "bashRecovery": 10.43,
-      "bashRecoveryCi": 0.27,
-      "costTaskP50": 0.191788,
-      "outputTokensTaskP50": 8.3,
-      "agentIndex": 1151,
-      "agentIndexCi": 7
+      "confirmedSuccess": -1.04,
+      "confirmedSuccessCi": 1.14,
+      "praiseVsComplaint": 5.33,
+      "praiseVsComplaintCi": 1.5,
+      "steerability": 9.68,
+      "steerabilityCi": 0.5,
+      "bashRecovery": 10.52,
+      "bashRecoveryCi": 0.25,
+      "costTaskP50": 0.188941,
+      "outputTokensTaskP50": 8.2,
+      "agentIndex": 1156,
+      "agentIndexCi": 6
      }
     },
     {
      "rank": 25,
-     "rankSpread": "18 30",
+     "rankSpread": "18 28",
      "model": "Kimi K3.1 Pro (Max)",
      "displayName": "Kimi K3.1 Pro (Max)",
      "vendor": "Moonshot",
      "license": "open",
-     "score": 4.88,
-     "votes": 19120,
+     "score": 5.3,
+     "votes": 21693,
      "country": "CN",
      "openrouterId": "moonshotai/kimi-k3.1-pro",
      "huggingfaceId": null,
      "detailSlug": "moonshotai--kimi-k3.1-pro",
-     "scoreCi": 1.5,
+     "scoreCi": 1.39,
      "priceIn": 2.0,
      "priceOut": 10.0,
      "extra": {
-      "confirmedSuccess": 3.69,
-      "confirmedSuccessCi": 2.53,
-      "praiseVsComplaint": 7.1,
-      "praiseVsComplaintCi": 3.72,
-      "steerability": 4.06,
-      "steerabilityCi": 1.42,
-      "bashRecovery": 4.44,
-      "bashRecoveryCi": 0.58,
-      "costTaskP50": 1.509085,
-      "outputTokensTaskP50": 41,
-      "agentIndex": 1149,
-      "agentIndexCi": 15
+      "confirmedSuccess": 4.14,
+      "confirmedSuccessCi": 2.36,
+      "praiseVsComplaint": 8.22,
+      "praiseVsComplaintCi": 3.43,
+      "steerability": 4.01,
+      "steerabilityCi": 1.29,
+      "bashRecovery": 4.36,
+      "bashRecoveryCi": 0.54,
+      "costTaskP50": 1.514401,
+      "outputTokensTaskP50": 41.6,
+      "agentIndex": 1155,
+      "agentIndexCi": 14
      }
     },
     {
      "rank": 26,
-     "rankSpread": "22 31",
+     "rankSpread": "21 30",
      "model": "GPT-5.6 Sol (xHigh)",
      "displayName": "GPT 5.6 Sol (xHigh)",
      "vendor": "OpenAI",
      "license": "proprietary",
-     "score": 4.24,
-     "votes": 28305,
+     "score": 4.08,
+     "votes": 28774,
      "country": "US",
      "openrouterId": "openai/gpt-5.6-sol",
      "huggingfaceId": null,
      "detailSlug": "openai--gpt-5.6-sol",
-     "scoreCi": 1.54,
+     "scoreCi": 1.55,
      "priceIn": 5.0,
      "priceOut": 30.0,
      "extra": {
-      "confirmedSuccess": 3.65,
-      "confirmedSuccessCi": 2.66,
-      "praiseVsComplaint": 2.84,
-      "praiseVsComplaintCi": 3.82,
-      "steerability": 3.5,
-      "steerabilityCi": 1.53,
-      "bashRecovery": 9.69,
+      "confirmedSuccess": 4.97,
+      "confirmedSuccessCi": 2.61,
+      "praiseVsComplaint": 2.1,
+      "praiseVsComplaintCi": 3.74,
+      "steerability": 2.4,
+      "steerabilityCi": 1.64,
+      "bashRecovery": 9.63,
       "bashRecoveryCi": 0.64,
-      "costTaskP50": 2.089421,
-      "outputTokensTaskP50": 27.1,
-      "agentIndex": 1143,
+      "costTaskP50": 2.065872,
+      "outputTokensTaskP50": 27.2,
+      "agentIndex": 1142,
       "agentIndexCi": 15
      }
     },
     {
      "rank": 27,
-     "rankSpread": "24 47",
+     "rankSpread": "21 46",
      "model": "Muse Ember 1.1 (Max)",
      "displayName": "Muse Ember 1.1 (Max)",
      "vendor": "Meta",
      "license": "proprietary",
-     "score": 2.42,
-     "votes": 4265,
+     "score": 2.51,
+     "votes": 7456,
      "country": "US",
      "openrouterId": null,
      "huggingfaceId": null,
      "detailSlug": null,
-     "scoreCi": 2.87,
+     "scoreCi": 3.22,
      "extra": {
-      "confirmedSuccess": -0.73,
-      "confirmedSuccessCi": 4.79,
-      "praiseVsComplaint": 3.5,
-      "praiseVsComplaintCi": 7.04,
-      "steerability": 5.28,
-      "steerabilityCi": 2.9,
-      "bashRecovery": 0.85,
-      "bashRecoveryCi": 1.82,
-      "costTaskP50": 0.031593,
-      "outputTokensTaskP50": 26,
-      "agentIndex": 1125,
-      "agentIndexCi": 29
+      "confirmedSuccess": 1.24,
+      "confirmedSuccessCi": 5.08,
+      "praiseVsComplaint": 1.96,
+      "praiseVsComplaintCi": 8.03,
+      "steerability": 4.95,
+      "steerabilityCi": 2.99,
+      "bashRecovery": 1.23,
+      "bashRecoveryCi": 1.71,
+      "costTaskP50": 0.030743,
+      "outputTokensTaskP50": 25.5,
+      "agentIndex": 1127,
+      "agentIndexCi": 32
      }
     },
     {
      "rank": 28,
-     "rankSpread": "23 47",
-     "model": "GLM-5.4 (Max)",
-     "displayName": "GLM 5.4 (Max)",
-     "vendor": "Z.ai",
-     "license": "proprietary",
-     "score": 2.28,
-     "votes": 5419,
-     "country": "CN",
-     "openrouterId": "z-ai/glm-5.4",
-     "huggingfaceId": null,
-     "detailSlug": "z-ai--glm-5.4",
-     "scoreCi": 3.04,
-     "extra": {
-      "confirmedSuccess": 2.35,
-      "confirmedSuccessCi": 5.12,
-      "praiseVsComplaint": 7.29,
-      "praiseVsComplaintCi": 7.91,
-      "steerability": 6.32,
-      "steerabilityCi": 2.85,
-      "bashRecovery": -15.98,
-      "bashRecoveryCi": 2.51,
-      "costTaskP50": 0.987186,
-      "outputTokensTaskP50": 58.1,
-      "agentIndex": 1123,
-      "agentIndexCi": 30
-     }
-    },
-    {
-     "rank": 29,
-     "rankSpread": "25 38",
+     "rankSpread": "26 36",
      "model": "Gemini 3.8 Flash (High)",
      "displayName": "Gemini 3.8 Flash (High)",
      "vendor": "Google",
      "license": "proprietary",
-     "score": 2.18,
-     "votes": 36048,
+     "score": 2.25,
+     "votes": 36444,
      "country": "US",
      "openrouterId": "google/gemini-3.8-flash",
      "huggingfaceId": null,
      "detailSlug": "google--gemini-3.8-flash",
-     "scoreCi": 1.28,
+     "scoreCi": 1.31,
      "priceIn": 0.75,
      "priceOut": 3.75,
      "extra": {
-      "confirmedSuccess": 2.63,
-      "confirmedSuccessCi": 2.02,
-      "praiseVsComplaint": 4.16,
-      "praiseVsComplaintCi": 3.1,
-      "steerability": -3.15,
-      "steerabilityCi": 1.36,
-      "bashRecovery": 7.99,
-      "bashRecoveryCi": 0.45,
-      "costTaskP50": 0.869709,
-      "outputTokensTaskP50": 58.9,
-      "agentIndex": 1122,
+      "confirmedSuccess": 3.03,
+      "confirmedSuccessCi": 2.08,
+      "praiseVsComplaint": 4.12,
+      "praiseVsComplaintCi": 3.15,
+      "steerability": -3.38,
+      "steerabilityCi": 1.39,
+      "bashRecovery": 8.19,
+      "bashRecoveryCi": 0.44,
+      "costTaskP50": 0.873355,
+      "outputTokensTaskP50": 59.2,
+      "agentIndex": 1124,
       "agentIndexCi": 13
      }
     },
     {
-     "rank": 30,
-     "rankSpread": "25 47",
+     "rank": 29,
+     "rankSpread": "25 42",
      "model": "Grok 4.7 (xHigh)",
      "displayName": "Grok 4.7 (xHigh)",
      "vendor": "SpaceXAI",
      "license": "proprietary",
-     "score": 1.43,
-     "votes": 14048,
+     "score": 2,
+     "votes": 14440,
      "country": "US",
      "openrouterId": "x-ai/grok-4.7",
      "huggingfaceId": null,
@@ -919,18 +890,49 @@
      "priceIn": 2.0,
      "priceOut": 6.0,
      "extra": {
-      "confirmedSuccess": 4.39,
-      "confirmedSuccessCi": 3.51,
-      "praiseVsComplaint": 1.42,
-      "praiseVsComplaintCi": 4.86,
-      "steerability": -4.75,
-      "steerabilityCi": 2.22,
+      "confirmedSuccess": 5.01,
+      "confirmedSuccessCi": 3.53,
+      "praiseVsComplaint": 2.13,
+      "praiseVsComplaintCi": 4.87,
+      "steerability": -4.09,
+      "steerabilityCi": 2.17,
       "bashRecovery": 7.86,
       "bashRecoveryCi": 0.66,
-      "costTaskP50": 3.509642,
-      "outputTokensTaskP50": 85.7,
-      "agentIndex": 1115,
+      "costTaskP50": 3.569473,
+      "outputTokensTaskP50": 86.4,
+      "agentIndex": 1121,
       "agentIndexCi": 20
+     }
+    },
+    {
+     "rank": 30,
+     "rankSpread": "27 42",
+     "model": "Muse Spark 1.3 (Max)",
+     "displayName": "Muse Spark 1.3 (Max)",
+     "vendor": "Meta",
+     "license": "proprietary",
+     "score": 1.17,
+     "votes": 62665,
+     "country": "US",
+     "openrouterId": "meta/muse-spark-1.3",
+     "huggingfaceId": null,
+     "detailSlug": "meta--muse-spark-1.3",
+     "scoreCi": 1.32,
+     "priceIn": 1.25,
+     "priceOut": 4.25,
+     "extra": {
+      "confirmedSuccess": 2.76,
+      "confirmedSuccessCi": 2.31,
+      "praiseVsComplaint": 1.03,
+      "praiseVsComplaintCi": 3.13,
+      "steerability": 0.18,
+      "steerabilityCi": 1.34,
+      "bashRecovery": 0.27,
+      "bashRecoveryCi": 0.8,
+      "costTaskP50": 0.664741,
+      "outputTokensTaskP50": 31.8,
+      "agentIndex": 1113,
+      "agentIndexCi": 13
      }
     }
    ]
@@ -941,8 +943,8 @@
    "unit": "elo",
    "route": "/text/",
    "sourceUrl": "https://arena.ai/leaderboard/chat/text",
-   "sourceUpdated": "Dec 10, 2026",
-   "sourceFetchedAt": "2026-12-10T03:00:16.482Z",
+   "sourceUpdated": "Dec 12, 2026",
+   "sourceFetchedAt": "2026-12-12T15:00:22.034Z",
    "fullCount": 427,
    "rows": [
     {
@@ -962,7 +964,7 @@
      "priceIn": 4.0,
      "priceOut": 20.0,
      "extra": {
-      "costTaskP50": 0.093446
+      "costTaskP50": 0.093492
      }
     },
     {
@@ -983,7 +985,7 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.038356
+      "costTaskP50": 0.040115
      }
     },
     {
@@ -1004,7 +1006,7 @@
      "priceOut": 7.5,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.083481
+      "costTaskP50": 0.083442
      }
     },
     {
@@ -1025,7 +1027,7 @@
      "priceOut": 20.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.099266
+      "costTaskP50": 0.099192
      }
     },
     {
@@ -1046,7 +1048,7 @@
      "priceOut": 20.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.082581
+      "costTaskP50": 0.082436
      }
     },
     {
@@ -1067,7 +1069,7 @@
      "priceOut": 50.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.13962
+      "costTaskP50": 0.139551
      }
     },
     {
@@ -1088,7 +1090,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.072999
+      "costTaskP50": 0.072962
      }
     },
     {
@@ -1109,7 +1111,7 @@
      "priceOut": 40.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.249332
+      "costTaskP50": 0.250152
      }
     },
     {
@@ -1130,7 +1132,7 @@
      "priceOut": 50.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.456145
+      "costTaskP50": 0.455384
      }
     },
     {
@@ -1151,7 +1153,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.061594
+      "costTaskP50": 0.061575
      }
     },
     {
@@ -1172,7 +1174,7 @@
      "priceOut": 3.75,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.013399
+      "costTaskP50": 0.013371
      }
     },
     {
@@ -1193,7 +1195,7 @@
      "priceOut": 4.25,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.022649
+      "costTaskP50": 0.022647
      }
     },
     {
@@ -1214,7 +1216,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.0585
+      "costTaskP50": 0.058495
      }
     },
     {
@@ -1235,7 +1237,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.058192
+      "costTaskP50": 0.058145
      }
     },
     {
@@ -1255,7 +1257,7 @@
      "priceIn": 1.25,
      "priceOut": 4.25,
      "extra": {
-      "costTaskP50": 0.014454
+      "costTaskP50": 0.014433
      }
     },
     {
@@ -1295,7 +1297,7 @@
      "priceIn": 1.5,
      "priceOut": 7.5,
      "extra": {
-      "costTaskP50": 0.052178
+      "costTaskP50": 0.052299
      }
     },
     {
@@ -1316,7 +1318,7 @@
      "priceOut": 3.75,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.014809
+      "costTaskP50": 0.014807
      }
     },
     {
@@ -1337,7 +1339,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.124125
+      "costTaskP50": 0.124137
      }
     },
     {
@@ -1391,7 +1393,7 @@
      "detailSlug": "moonshotai--kimi-k3",
      "scoreCi": 4,
      "extra": {
-      "costTaskP50": 0.058014
+      "costTaskP50": 0.057951
      }
     },
     {
@@ -1412,7 +1414,7 @@
      "priceOut": 6.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.036986
+      "costTaskP50": 0.036984
      }
     },
     {
@@ -1450,7 +1452,7 @@
      "priceIn": 5.0,
      "priceOut": 30.0,
      "extra": {
-      "costTaskP50": 0.073468
+      "costTaskP50": 0.073498
      }
     },
     {
@@ -1471,7 +1473,7 @@
      "priceOut": 6.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.018855
+      "costTaskP50": 0.018824
      }
     },
     {
@@ -1492,7 +1494,7 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.031574
+      "costTaskP50": 0.032478
      }
     },
     {
@@ -1513,7 +1515,7 @@
      "priceOut": 3.75,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.018178
+      "costTaskP50": 0.018197
      }
     },
     {
@@ -1534,7 +1536,7 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.041849
+      "costTaskP50": 0.04174
      }
     },
     {
@@ -1555,7 +1557,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.065676
+      "costTaskP50": 0.06564
      }
     }
    ]
@@ -1566,8 +1568,8 @@
    "unit": "elo",
    "route": "/vision/",
    "sourceUrl": "https://arena.ai/leaderboard/chat/vision",
-   "sourceUpdated": "Dec 10, 2026",
-   "sourceFetchedAt": "2026-12-10T03:00:14.895Z",
+   "sourceUpdated": "Dec 12, 2026",
+   "sourceFetchedAt": "2026-12-12T15:00:16.100Z",
    "fullCount": 170,
    "rows": [
     {
@@ -1588,7 +1590,7 @@
      "priceOut": 50.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.207564
+      "costTaskP50": 0.207655
      }
     },
     {
@@ -1609,7 +1611,7 @@
      "priceOut": 40.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.389708
+      "costTaskP50": 0.377728
      }
     },
     {
@@ -1630,7 +1632,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.092074
+      "costTaskP50": 0.092036
      }
     },
     {
@@ -1651,7 +1653,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.103503
+      "costTaskP50": 0.103433
      }
     },
     {
@@ -1672,7 +1674,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.098345
+      "costTaskP50": 0.098265
      }
     },
     {
@@ -1693,7 +1695,7 @@
      "priceOut": 6.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.040346
+      "costTaskP50": 0.040356
      }
     },
     {
@@ -1750,7 +1752,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.088165
+      "costTaskP50": 0.08808
      }
     },
     {
@@ -1770,7 +1772,7 @@
      "priceIn": 1.25,
      "priceOut": 4.25,
      "extra": {
-      "costTaskP50": 0.026401
+      "costTaskP50": 0.026414
      }
     },
     {
@@ -1791,7 +1793,7 @@
      "priceOut": 20.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.096989
+      "costTaskP50": 0.097494
      }
     },
     {
@@ -1812,7 +1814,7 @@
      "priceOut": 3.75,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.016945
+      "costTaskP50": 0.016943
      }
     },
     {
@@ -1830,7 +1832,7 @@
      "detailSlug": "meta--muse-spark-1.3",
      "scoreCi": 7,
      "extra": {
-      "costTaskP50": 0.027463
+      "costTaskP50": 0.027472
      }
     },
     {
@@ -1851,7 +1853,7 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.060316
+      "costTaskP50": 0.06083
      }
     },
     {
@@ -1890,7 +1892,7 @@
      "priceOut": 50.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.451628
+      "costTaskP50": 0.452715
      }
     },
     {
@@ -1910,7 +1912,7 @@
      "priceIn": 5.0,
      "priceOut": 30.0,
      "extra": {
-      "costTaskP50": 0.11271
+      "costTaskP50": 0.11254
      }
     },
     {
@@ -1928,7 +1930,7 @@
      "detailSlug": "meta--muse-spark-1.3",
      "scoreCi": 7,
      "extra": {
-      "costTaskP50": 0.02883
+      "costTaskP50": 0.028902
      }
     },
     {
@@ -1949,7 +1951,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.112295
+      "costTaskP50": 0.112405
      }
     },
     {
@@ -1970,7 +1972,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.130755
+      "costTaskP50": 0.130717
      }
     },
     {
@@ -1991,7 +1993,7 @@
      "priceOut": 30.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.108622
+      "costTaskP50": 0.108582
      }
     },
     {
@@ -2012,7 +2014,7 @@
      "priceOut": 30.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.133755
+      "costTaskP50": 0.133675
      }
     },
     {
@@ -2033,7 +2035,7 @@
      "priceOut": 4.5,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.0355
+      "costTaskP50": 0.035483
      }
     },
     {
@@ -2054,7 +2056,7 @@
      "priceOut": 15.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.070102
+      "costTaskP50": 0.070034
      }
     },
     {
@@ -2075,7 +2077,7 @@
      "priceOut": 4.5,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.039168
+      "costTaskP50": 0.039129
      }
     },
     {
@@ -2096,7 +2098,7 @@
      "priceOut": 6.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.049697
+      "costTaskP50": 0.049642
      }
     },
     {
@@ -2117,7 +2119,7 @@
      "priceOut": 6.0,
      "context": "500K",
      "extra": {
-      "costTaskP50": 0.012388
+      "costTaskP50": 0.01241
      }
     },
     {
@@ -2135,7 +2137,7 @@
      "detailSlug": "openai--gpt-6-astra",
      "scoreCi": 8,
      "extra": {
-      "costTaskP50": 0.3333
+      "costTaskP50": 0.333185
      }
     },
     {
@@ -2156,7 +2158,7 @@
      "priceOut": 3.75,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.019662
+      "costTaskP50": 0.019645
      }
     },
     {
@@ -2188,8 +2190,8 @@
    "unit": "elo",
    "route": "/search/",
    "sourceUrl": "https://arena.ai/leaderboard/chat/search",
-   "sourceUpdated": "Dec 10, 2026",
-   "sourceFetchedAt": "2026-12-10T03:00:15.769Z",
+   "sourceUpdated": "Dec 12, 2026",
+   "sourceFetchedAt": "2026-12-12T15:00:27.800Z",
    "fullCount": 45,
    "rows": [
     {
@@ -2243,7 +2245,7 @@
      "priceOut": 30.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.419557
+      "costTaskP50": 0.418263
      }
     },
     {
@@ -2264,7 +2266,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.29464
+      "costTaskP50": 0.29454
      }
     },
     {
@@ -2285,7 +2287,7 @@
      "priceOut": 30.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.382982
+      "costTaskP50": 0.383002
      }
     },
     {
@@ -2306,7 +2308,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.34607
+      "costTaskP50": 0.345975
      }
     },
     {
@@ -2327,7 +2329,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.529585
+      "costTaskP50": 0.529162
      }
     },
     {
@@ -2348,7 +2350,7 @@
      "priceOut": 50.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.96975
+      "costTaskP50": 0.96143
      }
     },
     {
@@ -2369,7 +2371,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.20624
+      "costTaskP50": 0.20591
      }
     },
     {
@@ -2390,7 +2392,7 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.167162
+      "costTaskP50": 0.166866
      }
     },
     {
@@ -2411,7 +2413,7 @@
      "priceOut": 50.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.467809
+      "costTaskP50": 0.46726
      }
     },
     {
@@ -2432,7 +2434,7 @@
      "priceOut": 2.54,
      "context": "119K",
      "extra": {
-      "costTaskP50": 0.021149
+      "costTaskP50": 0.02113
      }
     },
     {
@@ -2453,7 +2455,7 @@
      "priceOut": 7.5,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.125784
+      "costTaskP50": 0.125766
      }
     },
     {
@@ -2474,7 +2476,7 @@
      "priceOut": 6.0,
      "context": "500K",
      "extra": {
-      "costTaskP50": 0.119591
+      "costTaskP50": 0.11956
      }
     },
     {
@@ -2495,7 +2497,7 @@
      "priceOut": 20.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.204604
+      "costTaskP50": 0.204546
      }
     },
     {
@@ -2516,7 +2518,7 @@
      "priceOut": 16.2,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.047034
+      "costTaskP50": 0.04698
      }
     },
     {
@@ -2572,7 +2574,7 @@
      "priceOut": 2.5,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.230889
+      "costTaskP50": 0.230921
      }
     },
     {
@@ -2593,7 +2595,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.203085
+      "costTaskP50": 0.20303
      }
     },
     {
@@ -2632,7 +2634,7 @@
      "priceOut": 15.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.220627
+      "costTaskP50": 0.220545
      }
     },
     {
@@ -2653,7 +2655,7 @@
      "priceOut": 4.05,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.008414
+      "costTaskP50": 0.008409
      }
     },
     {
@@ -2674,7 +2676,7 @@
      "priceOut": 40.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.613018
+      "costTaskP50": 0.608286
      }
     },
     {
@@ -2710,7 +2712,7 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.09609
+      "costTaskP50": 0.096002
      }
     },
     {
@@ -2749,7 +2751,7 @@
      "priceOut": 5.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.198357
+      "costTaskP50": 0.197754
      }
     },
     {
@@ -2770,7 +2772,7 @@
      "priceOut": 5.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.213776
+      "costTaskP50": 0.213236
      }
     },
     {
@@ -2799,8 +2801,8 @@
    "unit": "elo",
    "route": "/document/",
    "sourceUrl": "https://arena.ai/leaderboard/chat/document",
-   "sourceUpdated": "Dec 10, 2026",
-   "sourceFetchedAt": "2026-12-10T03:00:13.323Z",
+   "sourceUpdated": "Dec 12, 2026",
+   "sourceFetchedAt": "2026-12-12T15:00:25.298Z",
    "fullCount": 48,
    "rows": [
     {
@@ -2842,7 +2844,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.629295
+      "costTaskP50": 0.629147
      }
     },
     {
@@ -2863,7 +2865,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.540778
+      "costTaskP50": 0.540815
      }
     },
     {
@@ -2884,7 +2886,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.498985
+      "costTaskP50": 0.499109
      }
     },
     {
@@ -2905,7 +2907,7 @@
      "priceOut": 50.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 1.06425
+      "costTaskP50": 1.064665
      }
     },
     {
@@ -2926,7 +2928,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.721515
+      "costTaskP50": 0.721348
      }
     },
     {
@@ -2947,7 +2949,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.71338
+      "costTaskP50": 0.71334
      }
     },
     {
@@ -2968,7 +2970,7 @@
      "priceOut": 30.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.349923
+      "costTaskP50": 0.34997
      }
     },
     {
@@ -2989,7 +2991,7 @@
      "priceOut": 3.75,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.045855
+      "costTaskP50": 0.045781
      }
     },
     {
@@ -3031,7 +3033,7 @@
      "priceOut": 30.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.282598
+      "costTaskP50": 0.282695
      }
     },
     {
@@ -3051,7 +3053,7 @@
      "priceIn": 5.0,
      "priceOut": 30.0,
      "extra": {
-      "costTaskP50": 0.414664
+      "costTaskP50": 0.416224
      }
     },
     {
@@ -3072,7 +3074,7 @@
      "priceOut": 3.75,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.044097
+      "costTaskP50": 0.044004
      }
     },
     {
@@ -3093,7 +3095,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.724575
+      "costTaskP50": 0.72528
      }
     },
     {
@@ -3114,7 +3116,7 @@
      "priceOut": 15.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.119663
+      "costTaskP50": 0.119655
      }
     },
     {
@@ -3132,7 +3134,7 @@
      "detailSlug": "meta--muse-spark-1.3",
      "scoreCi": 7,
      "extra": {
-      "costTaskP50": 0.118453
+      "costTaskP50": 0.118467
      }
     },
     {
@@ -3152,7 +3154,7 @@
      "priceIn": 2.0,
      "priceOut": 12.0,
      "extra": {
-      "costTaskP50": 0.189056
+      "costTaskP50": 0.189127
      }
     },
     {
@@ -3170,7 +3172,7 @@
      "detailSlug": "openai--gpt-6-astra",
      "scoreCi": 8,
      "extra": {
-      "costTaskP50": 1.05059
+      "costTaskP50": 1.052058
      }
     },
     {
@@ -3209,7 +3211,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.59855
+      "costTaskP50": 0.598665
      }
     },
     {
@@ -3230,7 +3232,7 @@
      "priceOut": 4.25,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.077873
+      "costTaskP50": 0.077804
      }
     },
     {
@@ -3251,7 +3253,7 @@
      "priceOut": 4.5,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.088148
+      "costTaskP50": 0.088228
      }
     },
     {
@@ -3272,7 +3274,7 @@
      "priceOut": 4.5,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.0753
+      "costTaskP50": 0.075302
      }
     },
     {
@@ -3293,7 +3295,7 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.228119
+      "costTaskP50": 0.227888
      }
     },
     {
@@ -3314,7 +3316,7 @@
      "priceOut": 3.75,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.057458
+      "costTaskP50": 0.057496
      }
     },
     {
@@ -3355,7 +3357,7 @@
      "priceOut": 6.0,
      "context": "500K",
      "extra": {
-      "costTaskP50": 0.041637
+      "costTaskP50": 0.041634
      }
     },
     {
@@ -3376,7 +3378,7 @@
      "priceOut": 4.0,
      "context": "262K",
      "extra": {
-      "costTaskP50": 0.057721
+      "costTaskP50": 0.057722
      }
     },
     {
@@ -3397,7 +3399,7 @@
      "priceOut": 15.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.208078
+      "costTaskP50": 0.208086
      }
     },
     {
@@ -3423,40 +3425,40 @@
    "unit": "elo",
    "route": "/code/",
    "sourceUrl": "https://arena.ai/leaderboard/code/webdev",
-   "sourceUpdated": "Dec 10, 2026",
-   "sourceFetchedAt": "2026-12-10T03:01:14.879Z",
-   "fullCount": 169,
+   "sourceUpdated": "Dec 12, 2026",
+   "sourceFetchedAt": "2026-12-12T15:01:18.703Z",
+   "fullCount": 170,
    "rows": [
     {
-     "rank": 1,
-     "rankSpread": "1 2",
-     "model": "Claude Fable 5.2 (xHigh)",
-     "displayName": "Claude Fable 5.2 (xHigh)",
-     "vendor": "Anthropic",
+     "rank": null,
+     "rankSpread": "1 3",
+     "model": "GPT-6.3 Astra (Max)",
+     "displayName": "GPT 6.3 Astra (Max)",
+     "vendor": "OpenAI",
      "license": "proprietary",
-     "score": 1817,
-     "votes": 2856,
+     "score": 1829,
+     "votes": 0,
      "country": "US",
-     "openrouterId": "anthropic/claude-fable-5.2",
+     "openrouterId": null,
      "huggingfaceId": null,
-     "detailSlug": "anthropic--claude-fable-5.2",
-     "scoreCi": 13,
+     "detailSlug": "openai--gpt-6.3-astra",
+     "scoreCi": 18,
      "priceIn": 8.0,
      "priceOut": 40.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 11.984953
+      "costTaskP50": 9.042139
      }
     },
     {
-     "rank": 2,
+     "rank": 1,
      "rankSpread": "1 2",
      "model": "Claude Opus 5.5 (Max)",
      "displayName": "Claude Opus 5.5 (Max)",
      "vendor": "Anthropic",
      "license": "proprietary",
      "score": 1817,
-     "votes": 5914,
+     "votes": 6167,
      "country": "US",
      "openrouterId": "anthropic/claude-opus-5.5",
      "huggingfaceId": null,
@@ -3466,60 +3468,81 @@
      "priceOut": 20.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 8.913822
+      "costTaskP50": 8.937043
+     }
+    },
+    {
+     "rank": 2,
+     "rankSpread": "1 2",
+     "model": "Claude Fable 5.2 (xHigh)",
+     "displayName": "Claude Fable 5.2 (xHigh)",
+     "vendor": "Anthropic",
+     "license": "proprietary",
+     "score": 1815,
+     "votes": 3113,
+     "country": "US",
+     "openrouterId": "anthropic/claude-fable-5.2",
+     "huggingfaceId": null,
+     "detailSlug": "anthropic--claude-fable-5.2",
+     "scoreCi": 13,
+     "priceIn": 8.0,
+     "priceOut": 40.0,
+     "context": "1M",
+     "extra": {
+      "costTaskP50": 12.082316
      }
     },
     {
      "rank": 3,
+     "rankSpread": "3 8",
+     "model": "GPT-6.2 Astra (Max)",
+     "displayName": "GPT 6.2 Astra (Max)",
+     "vendor": "OpenAI",
+     "license": "proprietary",
+     "score": 1772,
+     "votes": 3787,
+     "country": "US",
+     "openrouterId": "openai/gpt-6.2-astra",
+     "huggingfaceId": null,
+     "detailSlug": "openai--gpt-6.2-astra",
+     "scoreCi": 11,
+     "priceIn": 8.0,
+     "priceOut": 40.0,
+     "context": "1M",
+     "extra": {
+      "costTaskP50": 5.419604
+     }
+    },
+    {
+     "rank": 4,
      "rankSpread": "3 8",
      "model": "Claude Sonnet 5.5 (xHigh)",
      "displayName": "Claude Sonnet 5.5 (xHigh)",
      "vendor": "Anthropic",
      "license": "proprietary",
      "score": 1772,
-     "votes": 7945,
+     "votes": 8278,
      "country": "US",
      "openrouterId": "anthropic/claude-sonnet-5.5",
      "huggingfaceId": null,
      "detailSlug": "anthropic--claude-sonnet-5.5",
-     "scoreCi": 9,
+     "scoreCi": 8,
      "priceIn": 2.0,
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 3.069111
-     }
-    },
-    {
-     "rank": 4,
-     "rankSpread": "3 9",
-     "model": "GPT-6.2 Astra (Max)",
-     "displayName": "GPT 6.2 Astra (Max)",
-     "vendor": "OpenAI",
-     "license": "proprietary",
-     "score": 1769,
-     "votes": 3447,
-     "country": "US",
-     "openrouterId": "openai/gpt-6.2-astra",
-     "huggingfaceId": null,
-     "detailSlug": "openai--gpt-6.2-astra",
-     "scoreCi": 12,
-     "priceIn": 8.0,
-     "priceOut": 40.0,
-     "context": "1M",
-     "extra": {
-      "costTaskP50": 5.440519
+      "costTaskP50": 3.063
      }
     },
     {
      "rank": 5,
-     "rankSpread": "3 9",
+     "rankSpread": "3 8",
      "model": "GPT-6 Astra (Max)",
      "displayName": "GPT 6 Astra (Max)",
      "vendor": "OpenAI",
      "license": "proprietary",
-     "score": 1764,
-     "votes": 10559,
+     "score": 1765,
+     "votes": 10857,
      "country": "US",
      "openrouterId": "openai/gpt-6-astra",
      "huggingfaceId": null,
@@ -3529,7 +3552,7 @@
      "priceOut": 50.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 9.528681
+      "costTaskP50": 9.545856
      }
     },
     {
@@ -3539,111 +3562,91 @@
      "displayName": "Gemini 4 Neon (xHigh)",
      "vendor": "Google",
      "license": "proprietary",
-     "score": 1759,
-     "votes": 3933,
+     "score": 1761,
+     "votes": 4311,
      "country": "US",
      "openrouterId": "google/gemini-4-neon",
      "huggingfaceId": null,
      "detailSlug": "google--gemini-4-neon",
-     "scoreCi": 11,
+     "scoreCi": 10,
      "priceIn": 1.5,
      "priceOut": 7.5,
      "context": "1M",
      "extra": {
-      "costTaskP50": 2.444098
+      "costTaskP50": 2.436454
      }
     },
     {
      "rank": 7,
-     "rankSpread": "3 11",
+     "rankSpread": "3 12",
      "model": "Gemini 4 Carbon (High)",
      "displayName": "Gemini 4 Carbon (High)",
      "vendor": "Google",
      "license": "proprietary",
      "score": 1758,
-     "votes": 4255,
+     "votes": 4592,
      "country": "US",
      "openrouterId": "google/gemini-4-carbon",
      "huggingfaceId": null,
      "detailSlug": "google--gemini-4-carbon",
-     "scoreCi": 11,
+     "scoreCi": 10,
      "priceIn": 4.0,
      "priceOut": 20.0,
      "extra": {
-      "costTaskP50": 3.095121
+      "costTaskP50": 3.102867
      }
     },
     {
      "rank": 8,
-     "rankSpread": "3 11",
+     "rankSpread": "3 13",
      "model": "GPT-6.2 Sol (Max)",
      "displayName": "GPT 6.2 Sol (Max)",
      "vendor": "OpenAI",
      "license": "proprietary",
      "score": 1753,
-     "votes": 3481,
+     "votes": 3830,
      "country": "US",
      "openrouterId": "openai/gpt-6.2-sol",
      "huggingfaceId": null,
      "detailSlug": "openai--gpt-6.2-sol",
-     "scoreCi": 12,
+     "scoreCi": 11,
      "priceIn": 2.0,
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 1.481309
+      "costTaskP50": 1.482072
      }
     },
     {
      "rank": 9,
-     "rankSpread": "6 11",
+     "rankSpread": "6 13",
      "model": "GPT-6.1 Sol (Max)",
      "displayName": "GPT 6.1 Sol (Max)",
      "vendor": "OpenAI",
      "license": "proprietary",
-     "score": 1747,
-     "votes": 7556,
+     "score": 1748,
+     "votes": 7897,
      "country": "US",
      "openrouterId": "openai/gpt-6.1-sol",
      "huggingfaceId": null,
      "detailSlug": "openai--gpt-6.1-sol",
-     "scoreCi": 9,
+     "scoreCi": 8,
      "priceIn": 2.0,
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 1.80598
+      "costTaskP50": 1.802669
      }
     },
     {
      "rank": 10,
-     "rankSpread": "4 12",
-     "model": "Qwen4-Max (xHigh)",
-     "displayName": "Qwen4 Max (xHigh)",
-     "vendor": "Alibaba",
-     "license": "proprietary",
-     "score": 1744,
-     "votes": 2188,
-     "country": "CN",
-     "openrouterId": "qwen/qwen4-max",
-     "huggingfaceId": null,
-     "detailSlug": "qwen--qwen4-max",
-     "scoreCi": 14,
-     "priceIn": 1.5,
-     "priceOut": 4.5,
-     "extra": {
-      "costTaskP50": 1.929697
-     }
-    },
-    {
-     "rank": 11,
-     "rankSpread": "6 12",
+     "rankSpread": "7 14",
      "model": "Claude Fable 5.1 (Max)",
      "displayName": "Claude Fable 5.1 (Max)",
      "vendor": "Anthropic",
      "license": "proprietary",
-     "score": 1741,
-     "votes": 11594,
+     "score": 1742,
+     "votes": 11903,
      "country": "US",
      "openrouterId": "anthropic/claude-fable-5.1",
      "huggingfaceId": null,
@@ -3653,54 +3656,74 @@
      "priceOut": 50.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 11.596839
+      "costTaskP50": 11.597683
      }
     },
     {
-     "rank": null,
-     "rankSpread": "6 15",
+     "rank": 11,
+     "rankSpread": "6 14",
+     "model": "Qwen4-Max (xHigh)",
+     "displayName": "Qwen4 Max (xHigh)",
+     "vendor": "Alibaba",
+     "license": "proprietary",
+     "score": 1741,
+     "votes": 2481,
+     "country": "CN",
+     "openrouterId": "qwen/qwen4-max",
+     "huggingfaceId": null,
+     "detailSlug": "qwen--qwen4-max",
+     "scoreCi": 13,
+     "priceIn": 1.5,
+     "priceOut": 4.5,
+     "extra": {
+      "costTaskP50": 1.760147
+     }
+    },
+    {
+     "rank": 12,
+     "rankSpread": "8 14",
      "model": "MiniMax-M4",
      "displayName": "MiniMax M4",
      "vendor": "MiniMax",
      "license": "open",
-     "score": 1731,
-     "votes": 697,
+     "score": 1732,
+     "votes": 2459,
      "country": "CN",
      "openrouterId": "minimax/minimax-m4",
      "huggingfaceId": null,
      "detailSlug": "minimax--minimax-m4",
-     "scoreCi": 17,
-     "priceIn": 0.8,
-     "priceOut": 3.1,
-     "context": "1M",
+     "scoreCi": 13,
      "extra": {
-      "costTaskP50": 1.04467
+      "costTaskP50": 1.048487
      }
     },
     {
-     "rank": null,
-     "rankSpread": "8 16",
+     "rank": 13,
+     "rankSpread": "6 16",
      "model": "MAI-Code-2.1",
      "displayName": "Mai Code 2.1",
      "vendor": "Microsoft AI",
      "license": "proprietary",
-     "score": 1726,
-     "votes": 633,
+     "score": 1727,
+     "votes": 646,
      "country": "US",
      "openrouterId": null,
      "huggingfaceId": null,
      "detailSlug": null,
-     "scoreCi": 17
+     "scoreCi": 25,
+     "extra": {
+      "costTaskP50": 0.344597
+     }
     },
     {
-     "rank": 12,
-     "rankSpread": "10 14",
+     "rank": 14,
+     "rankSpread": "10 16",
      "model": "Muse Wonder Full (Max)",
      "displayName": "Muse Wonder Full (Max)",
      "vendor": "Meta",
      "license": "proprietary",
      "score": 1723,
-     "votes": 2030,
+     "votes": 2031,
      "country": "US",
      "openrouterId": "meta/muse-wonder",
      "huggingfaceId": null,
@@ -3708,55 +3731,55 @@
      "scoreCi": 14
     },
     {
-     "rank": 13,
-     "rankSpread": "12 14",
+     "rank": 15,
+     "rankSpread": "13 16",
      "model": "Claude Sonnet 5.5 (High)",
      "displayName": "Claude Sonnet 5.5 (High)",
      "vendor": "Anthropic",
      "license": "proprietary",
-     "score": 1714,
-     "votes": 10043,
+     "score": 1711,
+     "votes": 10366,
      "country": "US",
      "openrouterId": "anthropic/claude-sonnet-5.5",
      "huggingfaceId": null,
      "detailSlug": "anthropic--claude-sonnet-5.5",
-     "scoreCi": 8,
+     "scoreCi": 7,
      "priceIn": 2.0,
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 1.296837
+      "costTaskP50": 1.296716
      }
     },
     {
-     "rank": 14,
-     "rankSpread": "12 18",
+     "rank": 16,
+     "rankSpread": "13 20",
      "model": "Gemini 4 Hydrogen (xHigh)",
      "displayName": "Gemini 4 Hydrogen (xHigh)",
      "vendor": "Google",
      "license": "proprietary",
      "score": 1700,
-     "votes": 3611,
+     "votes": 3982,
      "country": "US",
      "openrouterId": "google/gemini-4-hydrogen",
      "huggingfaceId": null,
      "detailSlug": "google--gemini-4-hydrogen",
-     "scoreCi": 11,
+     "scoreCi": 10,
      "priceIn": 1.5,
      "priceOut": 7.5,
      "extra": {
-      "costTaskP50": 1.209921
+      "costTaskP50": 1.210815
      }
     },
     {
-     "rank": 15,
-     "rankSpread": "14 19",
+     "rank": 17,
+     "rankSpread": "16 21",
      "model": "Claude Opus 5 (Max)",
      "displayName": "Claude Opus 5 (Max)",
      "vendor": "Anthropic",
      "license": "proprietary",
      "score": 1692,
-     "votes": 19341,
+     "votes": 19384,
      "country": "US",
      "openrouterId": "anthropic/claude-opus-5",
      "huggingfaceId": null,
@@ -3766,18 +3789,18 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 4.774644
+      "costTaskP50": 4.773897
      }
     },
     {
-     "rank": 16,
-     "rankSpread": "14 20",
+     "rank": 18,
+     "rankSpread": "16 21",
      "model": "GPT-6.1 Terra (Max)",
      "displayName": "GPT 6.1 Terra (Max)",
      "vendor": "OpenAI",
      "license": "proprietary",
-     "score": 1690,
-     "votes": 6553,
+     "score": 1692,
+     "votes": 6923,
      "country": "US",
      "openrouterId": "openai/gpt-6.1-terra",
      "huggingfaceId": null,
@@ -3787,36 +3810,36 @@
      "priceOut": 5.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.716807
+      "costTaskP50": 0.719247
      }
     },
     {
-     "rank": 17,
-     "rankSpread": "14 21",
+     "rank": 19,
+     "rankSpread": "16 23",
      "model": "GLM-5.4 (Max)",
      "displayName": "GLM 5.4 (Max)",
      "vendor": "Z.ai",
      "license": "proprietary",
-     "score": 1688,
-     "votes": 2871,
+     "score": 1691,
+     "votes": 3213,
      "country": "CN",
      "openrouterId": "z-ai/glm-5.4",
      "huggingfaceId": null,
      "detailSlug": "z-ai--glm-5.4",
-     "scoreCi": 12,
+     "scoreCi": 11,
      "extra": {
-      "costTaskP50": 1.632372
+      "costTaskP50": 1.63023
      }
     },
     {
-     "rank": 18,
-     "rankSpread": "14 22",
+     "rank": 20,
+     "rankSpread": "16 23",
      "model": "Gemini 4 Argon (High)",
      "displayName": "Gemini 4 Argon (High)",
      "vendor": "Google",
      "license": "proprietary",
-     "score": 1682,
-     "votes": 7345,
+     "score": 1685,
+     "votes": 7736,
      "country": "US",
      "openrouterId": "google/gemini-4-argon",
      "huggingfaceId": null,
@@ -3826,18 +3849,18 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 1.213438
+      "costTaskP50": 1.230355
      }
     },
     {
-     "rank": 19,
-     "rankSpread": "15 22",
+     "rank": 21,
+     "rankSpread": "17 24",
      "model": "Kimi K3.1 Pro (Max)",
      "displayName": "Kimi K3.1 Pro (Max)",
      "vendor": "Moonshot",
      "license": "open",
-     "score": 1680,
-     "votes": 7164,
+     "score": 1681,
+     "votes": 7509,
      "country": "CN",
      "openrouterId": "moonshotai/kimi-k3.1-pro",
      "huggingfaceId": null,
@@ -3847,18 +3870,18 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 1.115661
+      "costTaskP50": 1.121248
      }
     },
     {
-     "rank": 20,
-     "rankSpread": "17 22",
+     "rank": 22,
+     "rankSpread": "19 24",
      "model": "GPT-6 Sol (Max)",
      "displayName": "GPT 6 Sol (Max)",
      "vendor": "OpenAI",
      "license": "proprietary",
      "score": 1674,
-     "votes": 9508,
+     "votes": 9875,
      "country": "US",
      "openrouterId": "openai/gpt-6-sol",
      "huggingfaceId": null,
@@ -3868,18 +3891,18 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 1.867545
+      "costTaskP50": 1.867949
      }
     },
     {
-     "rank": 21,
-     "rankSpread": "16 26",
+     "rank": 23,
+     "rankSpread": "19 29",
      "model": "Qwen3.8-Max",
      "displayName": "Qwen 3.8 Max",
      "vendor": "Alibaba",
      "license": "proprietary",
      "score": 1671,
-     "votes": 3332,
+     "votes": 3341,
      "country": "CN",
      "openrouterId": null,
      "huggingfaceId": null,
@@ -3889,38 +3912,38 @@
      "priceOut": 6.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 2.300044
+      "costTaskP50": 2.30028
      }
     },
     {
-     "rank": 22,
-     "rankSpread": "18 25",
+     "rank": 24,
+     "rankSpread": "21 25",
      "model": "Qwen3.8-Max (0902)",
      "displayName": "Qwen 3.8 (Max 0902)",
      "vendor": "Alibaba",
      "license": "proprietary",
-     "score": 1669,
-     "votes": 29162,
+     "score": 1670,
+     "votes": 30218,
      "country": "CN",
      "openrouterId": "qwen/qwen3.8-max-0902",
      "huggingfaceId": null,
      "detailSlug": "qwen--qwen3.8-max-0902",
-     "scoreCi": 6,
+     "scoreCi": 5,
      "priceIn": 2.0,
      "priceOut": 6.0,
      "extra": {
-      "costTaskP50": 1.82009
+      "costTaskP50": 1.80205
      }
     },
     {
-     "rank": 23,
-     "rankSpread": "21 29",
+     "rank": 25,
+     "rankSpread": "23 31",
      "model": "Kimi K3 (Max)",
      "displayName": "Kimi K3 (Max)",
      "vendor": "Moonshot",
      "license": "open",
      "score": 1660,
-     "votes": 24345,
+     "votes": 24685,
      "country": "CN",
      "openrouterId": "moonshotai/kimi-k3",
      "huggingfaceId": null,
@@ -3930,18 +3953,18 @@
      "priceOut": 15.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 1.757894
+      "costTaskP50": 1.761674
      }
     },
     {
-     "rank": 24,
-     "rankSpread": "21 29",
+     "rank": 26,
+     "rankSpread": "24 31",
      "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
      "displayName": "DeepSeek V4.1 Flash (Max) (1017)",
      "vendor": "DeepSeek",
      "license": "open",
-     "score": 1659,
-     "votes": 22094,
+     "score": 1657,
+     "votes": 23114,
      "country": "CN",
      "openrouterId": "deepseek/deepseek-v4.1-flash-1017",
      "huggingfaceId": null,
@@ -3955,14 +3978,14 @@
      }
     },
     {
-     "rank": 25,
-     "rankSpread": "22 30",
+     "rank": 27,
+     "rankSpread": "24 31",
      "model": "Claude Opus 5 (High)",
      "displayName": "Claude Opus 5 (High)",
      "vendor": "Anthropic",
      "license": "proprietary",
-     "score": 1656,
-     "votes": 26577,
+     "score": 1657,
+     "votes": 26637,
      "country": "US",
      "openrouterId": "anthropic/claude-opus-5",
      "huggingfaceId": null,
@@ -3972,36 +3995,36 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 2.934999
+      "costTaskP50": 2.933346
      }
     },
     {
-     "rank": 26,
-     "rankSpread": "21 31",
+     "rank": 28,
+     "rankSpread": "24 33",
      "model": "Hy4",
      "displayName": "Hy4",
      "vendor": "Tencent",
      "license": "open",
      "score": 1655,
-     "votes": 5264,
+     "votes": 5611,
      "country": "CN",
      "openrouterId": "tencent/hy4",
      "huggingfaceId": null,
      "detailSlug": "tencent--hy4",
      "scoreCi": 9,
      "extra": {
-      "costTaskP50": 0.326319
+      "costTaskP50": 0.321679
      }
     },
     {
-     "rank": 27,
-     "rankSpread": "23 31",
+     "rank": 29,
+     "rankSpread": "25 33",
      "model": "Muse Spark 1.3 (Max)",
      "displayName": "Muse Spark 1.3 (Max)",
      "vendor": "Meta",
      "license": "proprietary",
-     "score": 1651,
-     "votes": 14713,
+     "score": 1652,
+     "votes": 15138,
      "country": "US",
      "openrouterId": "meta/muse-spark-1.3",
      "huggingfaceId": null,
@@ -4011,28 +4034,7 @@
      "priceOut": 4.25,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.75575
-     }
-    },
-    {
-     "rank": 28,
-     "rankSpread": "25 33",
-     "model": "Muse Wonder (Max)",
-     "displayName": "Muse Wonder (Max)",
-     "vendor": "Meta",
-     "license": "proprietary",
-     "score": 1644,
-     "votes": 7917,
-     "country": "US",
-     "openrouterId": "meta/muse-wonder",
-     "huggingfaceId": null,
-     "detailSlug": "meta--muse-wonder",
-     "scoreCi": 8,
-     "priceIn": 4.0,
-     "priceOut": 20.0,
-     "context": "1M",
-     "extra": {
-      "costTaskP50": 1.603363
+      "costTaskP50": 0.755779
      }
     }
    ]
@@ -4043,8 +4045,8 @@
    "unit": "elo",
    "route": "/image-to-webdev/",
    "sourceUrl": "https://arena.ai/leaderboard/code/image-to-webdev",
-   "sourceUpdated": "Dec 10, 2026",
-   "sourceFetchedAt": "2026-12-10T03:01:15.280Z",
+   "sourceUpdated": "Dec 12, 2026",
+   "sourceFetchedAt": "2026-12-12T15:01:21.809Z",
    "fullCount": 72,
    "rows": [
     {
@@ -4065,7 +4067,7 @@
      "priceOut": 20.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 7.779574
+      "costTaskP50": 7.78223
      }
     },
     {
@@ -4086,7 +4088,7 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 2.521334
+      "costTaskP50": 2.516678
      }
     },
     {
@@ -4107,7 +4109,7 @@
      "priceOut": 50.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 9.883799
+      "costTaskP50": 9.875481
      }
     },
     {
@@ -4128,7 +4130,7 @@
      "priceOut": 50.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 9.736758
+      "costTaskP50": 9.746289
      }
     },
     {
@@ -4149,7 +4151,7 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 2.325474
+      "costTaskP50": 2.312053
      }
     },
     {
@@ -4170,7 +4172,7 @@
      "priceOut": 5.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.984627
+      "costTaskP50": 0.983542
      }
     },
     {
@@ -4190,7 +4192,7 @@
      "priceIn": 1.5,
      "priceOut": 4.5,
      "extra": {
-      "costTaskP50": 5.619746
+      "costTaskP50": 5.256852
      }
     },
     {
@@ -4211,7 +4213,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 4.857903
+      "costTaskP50": 4.858464
      }
     },
     {
@@ -4232,7 +4234,7 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 2.066722
+      "costTaskP50": 2.070975
      }
     },
     {
@@ -4271,7 +4273,7 @@
      "priceOut": 4.25,
      "context": "1M",
      "extra": {
-      "costTaskP50": 1.161864
+      "costTaskP50": 1.16259
      }
     },
     {
@@ -4292,7 +4294,7 @@
      "priceOut": 10.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 1.186781
+      "costTaskP50": 1.193934
      }
     },
     {
@@ -4310,7 +4312,7 @@
      "detailSlug": "tencent--hy4",
      "scoreCi": 14,
      "extra": {
-      "costTaskP50": 0.406908
+      "costTaskP50": 0.40409
      }
     },
     {
@@ -4331,7 +4333,7 @@
      "priceOut": 50.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 4.20056
+      "costTaskP50": 4.21078
      }
     },
     {
@@ -4352,7 +4354,7 @@
      "priceOut": 6.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 2.773084
+      "costTaskP50": 2.774254
      }
     },
     {
@@ -4373,7 +4375,7 @@
      "priceOut": 0.6,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.097479
+      "costTaskP50": 0.097253
      }
     },
     {
@@ -4394,7 +4396,7 @@
      "priceOut": 4.8,
      "context": "500K",
      "extra": {
-      "costTaskP50": 1.756822
+      "costTaskP50": 1.752916
      }
     },
     {
@@ -4415,7 +4417,7 @@
      "priceOut": 20.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 2.35421
+      "costTaskP50": 2.350453
      }
     },
     {
@@ -4436,7 +4438,7 @@
      "priceOut": 3.75,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.781912
+      "costTaskP50": 0.78153
      }
     },
     {
@@ -4457,7 +4459,7 @@
      "priceOut": 4.25,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.696232
+      "costTaskP50": 0.691594
      }
     },
     {
@@ -4478,7 +4480,7 @@
      "priceOut": 0.87,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.116546
+      "costTaskP50": 0.116983
      }
     },
     {
@@ -4499,7 +4501,7 @@
      "priceOut": 6.0,
      "context": "500K",
      "extra": {
-      "costTaskP50": 3.800585
+      "costTaskP50": 3.807587
      }
     },
     {
@@ -4520,7 +4522,7 @@
      "priceOut": 0.28,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.047463
+      "costTaskP50": 0.047723
      }
     },
     {
@@ -4541,7 +4543,7 @@
      "priceOut": 3.75,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.812512
+      "costTaskP50": 0.814577
      }
     },
     {
@@ -4562,7 +4564,7 @@
      "priceOut": 15.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 1.767367
+      "costTaskP50": 1.776396
      }
     },
     {
@@ -4580,7 +4582,7 @@
      "detailSlug": "thinkingmachines--inkling-2-small",
      "scoreCi": 17,
      "extra": {
-      "costTaskP50": 0.308196
+      "costTaskP50": 0.308235
      }
     },
     {
@@ -4601,7 +4603,7 @@
      "priceOut": 0.5,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.182255
+      "costTaskP50": 0.184489
      }
     },
     {
@@ -4622,7 +4624,7 @@
      "priceOut": 25.0,
      "context": "1M",
      "extra": {
-      "costTaskP50": 1.986979
+      "costTaskP50": 1.986652
      }
     },
     {
@@ -4642,7 +4644,7 @@
      "priceIn": 0.5,
      "priceOut": 3.0,
      "extra": {
-      "costTaskP50": 0.417655
+      "costTaskP50": 0.417573
      }
     },
     {
@@ -4663,7 +4665,7 @@
      "priceOut": 0.5,
      "context": "1M",
      "extra": {
-      "costTaskP50": 0.089645
+      "costTaskP50": 0.090506
      }
     }
    ]
@@ -4674,8 +4676,8 @@
    "unit": "elo",
    "route": "/text-to-image/",
    "sourceUrl": "https://arena.ai/leaderboard/image/text-to-image",
-   "sourceUpdated": "Dec 10, 2026",
-   "sourceFetchedAt": "2026-12-10T03:01:15.873Z",
+   "sourceUpdated": "Dec 12, 2026",
+   "sourceFetchedAt": "2026-12-12T15:01:27.913Z",
    "fullCount": 89,
    "rows": [
     {
@@ -4693,7 +4695,7 @@
      "detailSlug": "openai--gpt-image-2.5-sunburst",
      "scoreCi": 4,
      "extra": {
-      "costTaskP50": 0.042145
+      "costTaskP50": 0.042135
      }
     },
     {
@@ -4711,7 +4713,7 @@
      "detailSlug": "openai--gpt-image-2.6-sunburst",
      "scoreCi": 6,
      "extra": {
-      "costTaskP50": 0.046533
+      "costTaskP50": 0.046515
      }
     },
     {
@@ -4798,10 +4800,13 @@
      "score": 1356,
      "votes": 2341,
      "country": "US",
-     "openrouterId": null,
+     "openrouterId": "google/gemini-nano-banana-3",
      "huggingfaceId": null,
-     "detailSlug": null,
-     "scoreCi": 13
+     "detailSlug": "google--gemini-nano-banana-3",
+     "scoreCi": 13,
+     "extra": {
+      "costTaskP50": 0.050619
+     }
     },
     {
      "rank": 8,
@@ -4854,7 +4859,7 @@
      "detailSlug": "google--gemini-nano-banana-2.1",
      "scoreCi": 4,
      "extra": {
-      "costTaskP50": 0.050688
+      "costTaskP50": 0.050721
      }
     },
     {
@@ -5224,8 +5229,8 @@
    "unit": "elo",
    "route": "/image-edit/",
    "sourceUrl": "https://arena.ai/leaderboard/image/image-edit/single-image",
-   "sourceUpdated": "Dec 10, 2026",
-   "sourceFetchedAt": "2026-12-10T03:01:16.383Z",
+   "sourceUpdated": "Dec 12, 2026",
+   "sourceFetchedAt": "2026-12-12T15:01:35.206Z",
    "fullCount": 66,
    "rows": [
     {
@@ -5243,7 +5248,7 @@
      "detailSlug": "openai--gpt-image-2.5-sunburst",
      "scoreCi": 4,
      "extra": {
-      "costTaskP50": 0.051765
+      "costTaskP50": 0.05177
      }
     },
     {
@@ -5261,7 +5266,7 @@
      "detailSlug": "openai--gpt-image-2.5-flare",
      "scoreCi": 4,
      "extra": {
-      "costTaskP50": 0.05173
+      "costTaskP50": 0.05174
      }
     },
     {
@@ -5279,7 +5284,7 @@
      "detailSlug": "openai--gpt-image-2.6-sunburst",
      "scoreCi": 5,
      "extra": {
-      "costTaskP50": 0.045655
+      "costTaskP50": 0.04565
      }
     },
     {
@@ -5292,10 +5297,13 @@
      "score": 1480,
      "votes": 3471,
      "country": "US",
-     "openrouterId": null,
+     "openrouterId": "google/gemini-nano-banana-3",
      "huggingfaceId": null,
-     "detailSlug": null,
-     "scoreCi": 10
+     "detailSlug": "google--gemini-nano-banana-3",
+     "scoreCi": 10,
+     "extra": {
+      "costTaskP50": 0.052325
+     }
     },
     {
      "rank": 5,
@@ -5332,7 +5340,7 @@
      "priceIn": 8.0,
      "priceOut": 30.0,
      "extra": {
-      "costTaskP50": 0.055064
+      "costTaskP50": 0.055072
      }
     },
     {
@@ -5350,7 +5358,7 @@
      "detailSlug": "openai--gpt-image-2.6-flare",
      "scoreCi": 5,
      "extra": {
-      "costTaskP50": 0.028625
+      "costTaskP50": 0.028665
      }
     },
     {
@@ -5386,7 +5394,7 @@
      "detailSlug": "microsoft--mai-image-2.6",
      "scoreCi": 5,
      "extra": {
-      "costTaskP50": 0.0876
+      "costTaskP50": 0.039
      }
     },
     {
@@ -5440,7 +5448,7 @@
      "detailSlug": "google--gemini-nano-banana-2.1",
      "scoreCi": 4,
      "extra": {
-      "costTaskP50": 0.052511
+      "costTaskP50": 0.052545
      }
     },
     {
@@ -5772,8 +5780,8 @@
    "unit": "elo",
    "route": "/text-to-video/",
    "sourceUrl": "https://arena.ai/leaderboard/video/text-to-video",
-   "sourceUpdated": "Dec 10, 2026",
-   "sourceFetchedAt": "2026-12-10T03:01:18.073Z",
+   "sourceUpdated": "Dec 12, 2026",
+   "sourceFetchedAt": "2026-12-12T15:01:38.418Z",
    "fullCount": 51,
    "rows": [
     {
@@ -6327,8 +6335,8 @@
    "unit": "elo",
    "route": "/image-to-video/",
    "sourceUrl": "https://arena.ai/leaderboard/video/image-to-video",
-   "sourceUpdated": "Dec 10, 2026",
-   "sourceFetchedAt": "2026-12-10T03:01:17.576Z",
+   "sourceUpdated": "Dec 12, 2026",
+   "sourceFetchedAt": "2026-12-12T15:01:39.611Z",
    "fullCount": 51,
    "rows": [
     {
@@ -6480,7 +6488,7 @@
     {
      "rank": 9,
      "rankSpread": "8 10",
-     "model": "gemini-omni-flash",
+     "model": "Gemini Omni Flash",
      "displayName": "Gemini Omni Flash",
      "vendor": "Google",
      "license": "proprietary",
@@ -6874,8 +6882,8 @@
    "unit": "elo",
    "route": "/video-edit/",
    "sourceUrl": "https://arena.ai/leaderboard/video/video-edit",
-   "sourceUpdated": "Dec 10, 2026",
-   "sourceFetchedAt": "2026-12-10T03:01:18.375Z",
+   "sourceUpdated": "Dec 12, 2026",
+   "sourceFetchedAt": "2026-12-12T15:01:42.011Z",
    "fullCount": 12,
    "rows": [
     {
@@ -7103,6 +7111,6 @@
  "stats": {
   "boardCount": 12,
   "totalRows": 342,
-  "unrankedRows": 2
+  "unrankedRows": 1
  }
 }

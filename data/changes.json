@@ -1,96 +1,224 @@
 {
- "generatedAt": "2026-12-10T12:38:45+08:00",
- "current": "2026-12-10",
- "previous": "2026-12-09",
+ "generatedAt": "2026-12-13T01:42:12+08:00",
+ "current": "2026-12-13",
+ "previous": "2026-12-10",
  "hasBaseline": true,
  "sources": {
   "lmarena": {
    "boards": {
-    "code": {
+    "agent": {
      "added": [
-      "MAI-Code-2.1",
-      "MiniMax-M4"
+      "Muse Spark 1.3 (Max)"
      ],
      "removed": [
-      "Grok 4.7 (xHigh)",
-      "Inkling 2 Small"
+      "GLM-5.4 (Max)"
      ],
      "moved": [
       {
-       "model": "Kimi K3 (Max)",
-       "from": 24,
-       "to": 23,
-       "delta": -1
+       "model": "GPT-6.2 Sol (Max)",
+       "from": 15,
+       "to": 21,
+       "delta": 6
       },
       {
-       "model": "Claude Opus 5.5 (Max)",
-       "from": 1,
-       "to": 2,
+       "model": "Claude Sonnet 5.5 (High)",
+       "from": 18,
+       "to": 15,
+       "delta": -3
+      },
+      {
+       "model": "Claude Opus 5 (Max)",
+       "from": 20,
+       "to": 18,
+       "delta": -2
+      },
+      {
+       "model": "GPT-6 Astra (Max)",
+       "from": 7,
+       "to": 8,
        "delta": 1
       },
       {
        "model": "Hy4",
-       "from": 25,
-       "to": 26,
-       "delta": 1
-      },
-      {
-       "model": "GPT-6.1 Terra (Max)",
-       "from": 17,
-       "to": 16,
+       "from": 23,
+       "to": 22,
        "delta": -1
       },
       {
-       "model": "Gemini 4 Neon (xHigh)",
-       "from": 7,
-       "to": 6,
+       "model": "Claude Fable 5 (High)",
+       "from": 21,
+       "to": 20,
        "delta": -1
       },
       {
-       "model": "Claude Opus 5 (High)",
-       "from": 26,
-       "to": 25,
+       "model": "Gemini 3.8 Flash (High)",
+       "from": 29,
+       "to": 28,
        "delta": -1
       },
       {
-       "model": "GLM-5.4 (Max)",
+       "model": "Claude Fable 5.1 (Max)",
+       "from": 8,
+       "to": 7,
+       "delta": -1
+      },
+      {
+       "model": "GPT-6.2 Astra (Max)",
+       "from": 13,
+       "to": 12,
+       "delta": -1
+      },
+      {
+       "model": "GPT-6.1 Sol (Medium)",
        "from": 16,
        "to": 17,
        "delta": 1
       },
       {
-       "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
-       "from": 23,
-       "to": 24,
-       "delta": 1
-      },
-      {
-       "model": "Claude Fable 5.2 (xHigh)",
-       "from": 2,
-       "to": 1,
+       "model": "Muse Wonder Full (Max)",
+       "from": 17,
+       "to": 16,
        "delta": -1
       },
       {
-       "model": "GPT-6.1 Sol (Max)",
-       "from": 10,
-       "to": 9,
-       "delta": -1
+       "model": "Gemini 4 Argon (High)",
+       "from": 12,
+       "to": 13,
+       "delta": 1
       },
       {
-       "model": "Gemini 4 Carbon (High)",
-       "from": 6,
-       "to": 7,
-       "delta": 1
+       "model": "Grok 4.7 (xHigh)",
+       "from": 30,
+       "to": 29,
+       "delta": -1
       },
       {
        "model": "Qwen4-Max (xHigh)",
-       "from": 9,
-       "to": 10,
+       "from": 22,
+       "to": 23,
+       "delta": 1
+      },
+      {
+       "model": "Gemini 4 Neon (xHigh)",
+       "from": 3,
+       "to": 4,
        "delta": 1
       }
      ]
     },
-    "video-edit": {
+    "code": {
+     "added": [
+      "GPT-6.3 Astra (Max)"
+     ],
+     "removed": [
+      "Muse Wonder (Max)"
+     ],
+     "moved": [
+      {
+       "model": "Hy4",
+       "from": 26,
+       "to": 28,
+       "delta": 2
+      },
+      {
+       "model": "Claude Opus 5 (High)",
+       "from": 25,
+       "to": 27,
+       "delta": 2
+      },
+      {
+       "model": "Gemini 4 Hydrogen (xHigh)",
+       "from": 14,
+       "to": 16,
+       "delta": 2
+      },
+      {
+       "model": "Qwen3.8-Max (0902)",
+       "from": 22,
+       "to": 24,
+       "delta": 2
+      },
+      {
+       "model": "Claude Sonnet 5.5 (High)",
+       "from": 13,
+       "to": 15,
+       "delta": 2
+      },
+      {
+       "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
+       "from": 24,
+       "to": 26,
+       "delta": 2
+      },
+      {
+       "model": "GLM-5.4 (Max)",
+       "from": 17,
+       "to": 19,
+       "delta": 2
+      },
+      {
+       "model": "GPT-6.1 Terra (Max)",
+       "from": 16,
+       "to": 18,
+       "delta": 2
+      },
+      {
+       "model": "Qwen3.8-Max",
+       "from": 21,
+       "to": 23,
+       "delta": 2
+      },
+      {
+       "model": "Claude Opus 5 (Max)",
+       "from": 15,
+       "to": 17,
+       "delta": 2
+      },
+      {
+       "model": "Muse Wonder Full (Max)",
+       "from": 12,
+       "to": 14,
+       "delta": 2
+      },
+      {
+       "model": "Gemini 4 Argon (High)",
+       "from": 18,
+       "to": 20,
+       "delta": 2
+      },
+      {
+       "model": "Kimi K3 (Max)",
+       "from": 23,
+       "to": 25,
+       "delta": 2
+      },
+      {
+       "model": "Kimi K3.1 Pro (Max)",
+       "from": 19,
+       "to": 21,
+       "delta": 2
+      },
+      {
+       "model": "Muse Spark 1.3 (Max)",
+       "from": 27,
+       "to": 29,
+       "delta": 2
+      }
+     ],
+     "unranked": [
+      {
+       "model": "MAI-Code-2.1",
+       "from": null,
+       "to": 13
+      },
+      {
+       "model": "MiniMax-M4",
+       "from": null,
+       "to": 12
+      }
+     ]
+    },
+    "image-to-video": {
      "added": [
       "Gemini Omni Flash"
      ],
@@ -103,32 +231,41 @@
   },
   "aa": {
    "added": [],
-   "removed": [
-    "nanbeige4.1.3b"
-   ],
-   "shifted": [
-    {
-     "model": "minimax-m4",
-     "from": 46.698,
-     "to": 40.159,
-     "pct": -14.0
-    }
-   ]
+   "removed": [],
+   "shifted": []
   },
   "llmstats": {
-   "added": [],
+   "added": [
+    "daisyrose-27b",
+    "ergo-1.0",
+    "flint-1.1",
+    "glm-5.4",
+    "gpt-6.2-astra-law",
+    "gpt-6.3-astra",
+    "mai-code-2",
+    "mai-code-2-flash",
+    "medgemma-2-26b-a4b-it",
+    "medgemma-2-e4b-it",
+    "minimax-m4",
+    "muse-ember-1.1",
+    "qwen4-35b-a3b",
+    "solar-mini-4-5",
+    "step-5"
+   ],
    "removed": [],
    "shifted": []
   },
   "livebench": {
-   "added": [],
+   "added": [
+    "gpt-6.3-astra"
+   ],
    "removed": [],
    "shifted": []
   }
  },
  "summary": {
-  "added": 3,
-  "removed": 4,
-  "moved": 12
+  "added": 19,
+  "removed": 3,
+  "moved": 30
  }
 }
