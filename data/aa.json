@@ -2,16 +2,16 @@
  "source": {
   "name": "artificialanalysis.ai",
   "url": "https://artificialanalysis.ai/leaderboards/models",
-  "note": "解析自页面内嵌 RSC payload，未使用官方 API（免 key）。Intelligence Index 版本请以站方标注为准。本次经浏览器应急通道抓取（本机代理 502），解析口径相同。",
+  "note": "解析自页面内嵌 RSC payload，未使用官方 API（免 key）。Intelligence Index 版本请以站方标注为准。",
   "licenseNote": "isOpenWeights 字段区分开放权重与闭源；官方另有 Openness Index。"
  },
- "fetchedAt": "2026-12-10T12:38:36+08:00",
- "count": 294,
+ "fetchedAt": "2026-12-15T12:53:08+08:00",
+ "count": 301,
  "coverage": {
-  "intelligenceIndex": 134,
-  "omniscience": 142,
+  "intelligenceIndex": 141,
+  "omniscience": 147,
   "gdpval": 0,
-  "price": 180,
+  "price": 182,
   "speed": 0
  },
  "models": [
@@ -197,6 +197,20 @@
    "cacheHitPrice": 0.028
   },
   {
+   "name": "GPT-6.3 Astra (Low)",
+   "shortName": "GPT-6.3 Astra (low)",
+   "modelCreatorName": "OpenAI",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 43.2449427404596,
+   "omniscience": 37.5,
+   "price1mInputTokens": 8,
+   "price1mOutputTokens": 40,
+   "cacheHitPrice": 0.4,
+   "cacheWritePrice": 10
+  },
+  {
    "name": "GPT-6.1 Terra (Non-reasoning)",
    "shortName": "GPT-6.1 Terra (non-reasoning)",
    "modelCreatorName": "OpenAI",
@@ -331,10 +345,7 @@
    "modelCreatorName": "OpenAI",
    "isReasoning": true,
    "isOpenWeights": false,
-   "contextWindowTokens": 200000,
-   "price1mInputTokens": 2,
-   "price1mOutputTokens": 8,
-   "cacheHitPrice": 0.5
+   "contextWindowTokens": 200000
   },
   {
    "name": "Step 5",
@@ -361,6 +372,14 @@
    "price1mInputTokens": 0.11,
    "price1mOutputTokens": 0.33,
    "cacheHitPrice": 0.006
+  },
+  {
+   "name": "MAI Code 2",
+   "shortName": "MAI Code 2",
+   "modelCreatorName": "Microsoft",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 922000
   },
   {
    "name": "K-EXAONE 2.0",
@@ -398,6 +417,33 @@
    "price1mOutputTokens": 0.5,
    "cacheHitPrice": 0.01,
    "cacheWritePrice": 0.125
+  },
+  {
+   "name": "Qwen4 35B A3B (High)",
+   "shortName": "Qwen4 35B A3B (high)",
+   "modelCreatorName": "Alibaba",
+   "isReasoning": true,
+   "isOpenWeights": true,
+   "contextWindowTokens": 983616,
+   "intelligenceIndex": 22.9378512379603,
+   "omniscience": 3.1666666666666665,
+   "price1mInputTokens": 0.06,
+   "price1mOutputTokens": 0.36,
+   "cacheHitPrice": 0.003
+  },
+  {
+   "name": "GPT-6.3 Astra (Max)",
+   "shortName": "GPT-6.3 Astra (max)",
+   "modelCreatorName": "OpenAI",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 64.0301395661311,
+   "omniscience": 43.2,
+   "price1mInputTokens": 8,
+   "price1mOutputTokens": 40,
+   "cacheHitPrice": 0.4,
+   "cacheWritePrice": 10
   },
   {
    "name": "North Mini Code",
@@ -505,6 +551,20 @@
    "price1mInputTokens": 0.435,
    "price1mOutputTokens": 0.87,
    "cacheHitPrice": 0.0036
+  },
+  {
+   "name": "GPT-6.3 Astra (Xhigh)",
+   "shortName": "GPT-6.3 Astra (xhigh)",
+   "modelCreatorName": "OpenAI",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 62.1655488842943,
+   "omniscience": 44.9,
+   "price1mInputTokens": 8,
+   "price1mOutputTokens": 40,
+   "cacheHitPrice": 0.4,
+   "cacheWritePrice": 10
   },
   {
    "name": "Claude Sonnet 5.5 (High, Default Fallback)",
@@ -838,7 +898,7 @@
   {
    "name": "Nex-N2-Pro (Based on Qwen3.5-397B-A17B)",
    "shortName": "Nex-N2-Pro",
-   "modelCreatorName": "Nex AGI",
+   "modelCreatorName": "Shanghai Innovation Institute",
    "isReasoning": true,
    "isOpenWeights": true,
    "contextWindowTokens": 262000
@@ -850,6 +910,16 @@
    "isReasoning": false,
    "isOpenWeights": true,
    "contextWindowTokens": 32000
+  },
+  {
+   "name": "Nex N3-Flash-Preview (max)",
+   "shortName": "Nex N3-Flash-Preview (max)",
+   "modelCreatorName": "Shanghai Innovation Institute",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1048576,
+   "intelligenceIndex": 30.3212922123245,
+   "omniscience": 29.5
   },
   {
    "name": "JT-MINI",
@@ -881,6 +951,20 @@
    "cacheHitPrice": 0.05
   },
   {
+   "name": "GPT-6.3 Astra (Persistent)",
+   "shortName": "GPT-6.3 Astra (persistent)",
+   "modelCreatorName": "OpenAI",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 62.9643205480681,
+   "omniscience": 43.833333333333336,
+   "price1mInputTokens": 8,
+   "price1mOutputTokens": 40,
+   "cacheHitPrice": 0.4,
+   "cacheWritePrice": 10
+  },
+  {
    "name": "Mistral Small 4 (Reasoning)",
    "shortName": "Mistral Small 4",
    "modelCreatorName": "Mistral",
@@ -900,6 +984,19 @@
    "isReasoning": false,
    "isOpenWeights": true,
    "contextWindowTokens": 262144
+  },
+  {
+   "name": "Qwen4 35B A3B (Low)",
+   "shortName": "Qwen4 35B A3B (low)",
+   "modelCreatorName": "Alibaba",
+   "isReasoning": true,
+   "isOpenWeights": true,
+   "contextWindowTokens": 983616,
+   "intelligenceIndex": 22.8259662233738,
+   "omniscience": 1.7,
+   "price1mInputTokens": 0.06,
+   "price1mOutputTokens": 0.36,
+   "cacheHitPrice": 0.003
   },
   {
    "name": "Claude Haiku 5.5 (Xhigh)",
@@ -1098,20 +1195,6 @@
    "cacheHitPrice": 0.04
   },
   {
-   "name": "GPT-6.2 Astra (Xhigh)",
-   "shortName": "GPT-6.2 Astra (xhigh)",
-   "modelCreatorName": "OpenAI",
-   "isReasoning": true,
-   "isOpenWeights": false,
-   "contextWindowTokens": 1000000,
-   "intelligenceIndex": 61.762252739159,
-   "omniscience": 48.266666666666666,
-   "price1mInputTokens": 8,
-   "price1mOutputTokens": 40,
-   "cacheHitPrice": 0.4,
-   "cacheWritePrice": 10
-  },
-  {
    "name": "Claude Fable 5.2 (Max, Default Fallback)",
    "shortName": "Claude Fable 5.2 (max)",
    "modelCreatorName": "Anthropic",
@@ -1274,18 +1357,6 @@
    "contextWindowTokens": 1000000,
    "price1mInputTokens": 0.3,
    "price1mOutputTokens": 2.5
-  },
-  {
-   "name": "Solar Mini 4",
-   "shortName": "Solar Mini 4",
-   "modelCreatorName": "Upstage",
-   "isReasoning": true,
-   "isOpenWeights": false,
-   "contextWindowTokens": 1048576,
-   "omniscience": -11.633333333333333,
-   "price1mInputTokens": 0.1,
-   "price1mOutputTokens": 0.4,
-   "cacheHitPrice": 0.01
   },
   {
    "name": "GPT-6 Luna (Non-reasoning)",
@@ -1487,14 +1558,14 @@
    "contextWindowTokens": 128000
   },
   {
-   "name": "GPT-6.2 Astra (Max)",
-   "shortName": "GPT-6.2 Astra (max)",
+   "name": "GPT-6.3 Astra (High)",
+   "shortName": "GPT-6.3 Astra (high)",
    "modelCreatorName": "OpenAI",
    "isReasoning": true,
    "isOpenWeights": false,
    "contextWindowTokens": 1000000,
-   "intelligenceIndex": 62.189304109902,
-   "omniscience": 50,
+   "intelligenceIndex": 61.0519718589323,
+   "omniscience": 43.1,
    "price1mInputTokens": 8,
    "price1mOutputTokens": 40,
    "cacheHitPrice": 0.4,
@@ -1792,26 +1863,34 @@
    "contextWindowTokens": 65536
   },
   {
+   "name": "MAI Code 2.1 (Max)",
+   "shortName": "MAI Code 2.1 (max)",
+   "modelCreatorName": "Microsoft",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 922000
+  },
+  {
+   "name": "GPT-6.3 Astra (Medium)",
+   "shortName": "GPT-6.3 Astra (medium)",
+   "modelCreatorName": "OpenAI",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 57.2415063948594,
+   "omniscience": 40.63333333333333,
+   "price1mInputTokens": 8,
+   "price1mOutputTokens": 40,
+   "cacheHitPrice": 0.4,
+   "cacheWritePrice": 10
+  },
+  {
    "name": "Nemotron 3 Nano Omni 30B A3B Reasoning",
    "shortName": "Nemotron 3 Nano Omni 30B A3B",
    "modelCreatorName": "NVIDIA",
    "isReasoning": true,
    "isOpenWeights": true,
    "contextWindowTokens": 256000
-  },
-  {
-   "name": "GPT-6.2 Astra (Medium)",
-   "shortName": "GPT-6.2 Astra (medium)",
-   "modelCreatorName": "OpenAI",
-   "isReasoning": true,
-   "isOpenWeights": false,
-   "contextWindowTokens": 1000000,
-   "intelligenceIndex": 57.0491302643707,
-   "omniscience": 44.766666666666666,
-   "price1mInputTokens": 8,
-   "price1mOutputTokens": 40,
-   "cacheHitPrice": 0.4,
-   "cacheWritePrice": 10
   },
   {
    "name": "Kimi K2.7 Code",
@@ -2512,23 +2591,9 @@
    "isReasoning": true,
    "isOpenWeights": true,
    "contextWindowTokens": 131072,
-   "price1mInputTokens": 0.15,
-   "price1mOutputTokens": 0.6,
-   "cacheHitPrice": 0.15
-  },
-  {
-   "name": "GPT-6.2 Astra (Low)",
-   "shortName": "GPT-6.2 Astra (low)",
-   "modelCreatorName": "OpenAI",
-   "isReasoning": true,
-   "isOpenWeights": false,
-   "contextWindowTokens": 1000000,
-   "intelligenceIndex": 45.6504174923967,
-   "omniscience": 38.666666666666664,
-   "price1mInputTokens": 8,
-   "price1mOutputTokens": 40,
-   "cacheHitPrice": 0.4,
-   "cacheWritePrice": 10
+   "price1mInputTokens": 0.125,
+   "price1mOutputTokens": 0.595,
+   "cacheHitPrice": 0.125
   },
   {
    "name": "Gemma 4 31B (Reasoning)",
@@ -2623,6 +2688,19 @@
    "isReasoning": false,
    "isOpenWeights": true,
    "contextWindowTokens": 128000
+  },
+  {
+   "name": "Qwen4 35B A3B (Non-reasoning)",
+   "shortName": "Qwen4 35B A3B (non-reasoning)",
+   "modelCreatorName": "Alibaba",
+   "isReasoning": false,
+   "isOpenWeights": true,
+   "contextWindowTokens": 983616,
+   "intelligenceIndex": 13.6945690761147,
+   "omniscience": -24.633333333333333,
+   "price1mInputTokens": 0.06,
+   "price1mOutputTokens": 0.36,
+   "cacheHitPrice": 0.003
   },
   {
    "name": "Gemini 4 Argon (High)",
@@ -2956,6 +3034,16 @@
    "omniscience": -36.03333333333333
   },
   {
+   "name": "Beam 2.0 (Pre-RL Checkpoint)",
+   "shortName": "Beam 2.0 (Pre-RL Checkpoint)",
+   "modelCreatorName": "Reflection",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1048576,
+   "intelligenceIndex": 31.4192550100397,
+   "omniscience": -14.866666666666667
+  },
+  {
    "name": "Phi-4",
    "shortName": "Phi-4",
    "modelCreatorName": "Microsoft",
@@ -3155,26 +3243,13 @@
    "cacheWritePrice": 10
   },
   {
-   "name": "GPT-6.2 Astra (High)",
-   "shortName": "GPT-6.2 Astra (high)",
-   "modelCreatorName": "OpenAI",
-   "isReasoning": true,
-   "isOpenWeights": false,
-   "contextWindowTokens": 1000000,
-   "intelligenceIndex": 60.2902482358449,
-   "omniscience": 46.766666666666666,
-   "price1mInputTokens": 8,
-   "price1mOutputTokens": 40,
-   "cacheHitPrice": 0.4,
-   "cacheWritePrice": 10
-  },
-  {
    "name": "Gemma 4 12B (Reasoning)",
    "shortName": "Gemma 4 12B",
    "modelCreatorName": "Google",
    "isReasoning": true,
    "isOpenWeights": true,
    "contextWindowTokens": 262144,
+   "intelligenceIndex": 3.43327730055662,
    "omniscience": -52.266666666666666
   },
   {
