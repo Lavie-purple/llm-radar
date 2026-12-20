@@ -1,252 +1,56 @@
 {
- "generatedAt": "2026-12-15T12:53:27+08:00",
- "current": "2026-12-15",
- "previous": "2026-12-13",
+ "generatedAt": "2026-12-20T13:33:24+08:00",
+ "current": "2026-12-20",
+ "previous": "2026-12-15",
  "hasBaseline": true,
  "sources": {
   "lmarena": {
-   "boards": {
-    "agent": {
-     "added": [
-      "GPT-6.3 Astra (Max)"
-     ],
-     "removed": [
-      "Muse Spark 1.3 (Max)"
-     ],
-     "moved": [
-      {
-       "model": "MiniMax-M4",
-       "from": 14,
-       "to": 19,
-       "delta": 5
-      },
-      {
-       "model": "Claude Sonnet 5.5 (Max)",
-       "from": 5,
-       "to": 8,
-       "delta": 3
-      },
-      {
-       "model": "Muse Ember 1.1 (Max)",
-       "from": 27,
-       "to": 30,
-       "delta": 3
-      },
-      {
-       "model": "GPT-6 Astra (Max)",
-       "from": 8,
-       "to": 10,
-       "delta": 2
-      },
-      {
-       "model": "Qwen4-Max (xHigh)",
-       "from": 23,
-       "to": 25,
-       "delta": 2
-      },
-      {
-       "model": "GPT-6.1 Sol (Max)",
-       "from": 10,
-       "to": 12,
-       "delta": 2
-      },
-      {
-       "model": "Gemini 4 Carbon (High)",
-       "from": 3,
-       "to": 5,
-       "delta": 2
-      },
-      {
-       "model": "Hy4",
-       "from": 22,
-       "to": 24,
-       "delta": 2
-      },
-      {
-       "model": "GPT-6 Sol (Max)",
-       "from": 19,
-       "to": 20,
-       "delta": 1
-      },
-      {
-       "model": "GPT-5.6 Sol (xHigh)",
-       "from": 26,
-       "to": 27,
-       "delta": 1
-      },
-      {
-       "model": "Kimi K3.1 Pro (Max)",
-       "from": 25,
-       "to": 26,
-       "delta": 1
-      },
-      {
-       "model": "Claude Opus 5.5 (Max)",
-       "from": 2,
-       "to": 3,
-       "delta": 1
-      },
-      {
-       "model": "Gemini 4 Argon (High)",
-       "from": 13,
-       "to": 14,
-       "delta": 1
-      },
-      {
-       "model": "GPT-6.2 Astra (Max)",
-       "from": 12,
-       "to": 13,
-       "delta": 1
-      },
-      {
-       "model": "GPT-6.1 Sol (Medium)",
-       "from": 17,
-       "to": 18,
-       "delta": 1
-      }
-     ]
-    },
-    "code": {
-     "added": [
-      "DeepSeek-V4.1-Flash-20261214 (Max)"
-     ],
-     "removed": [
-      "Muse Spark 1.3 (Max)"
-     ],
-     "moved": [
-      {
-       "model": "Claude Opus 5 (Max)",
-       "from": 17,
-       "to": 20,
-       "delta": 3
-      },
-      {
-       "model": "Gemini 4 Neon (xHigh)",
-       "from": 6,
-       "to": 8,
-       "delta": 2
-      },
-      {
-       "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
-       "from": 26,
-       "to": 28,
-       "delta": 2
-      },
-      {
-       "model": "GPT-6 Sol (Max)",
-       "from": 22,
-       "to": 23,
-       "delta": 1
-      },
-      {
-       "model": "GPT-6 Astra (Max)",
-       "from": 5,
-       "to": 6,
-       "delta": 1
-      },
-      {
-       "model": "Qwen4-Max (xHigh)",
-       "from": 11,
-       "to": 12,
-       "delta": 1
-      },
-      {
-       "model": "Qwen3.8-Max (0902)",
-       "from": 24,
-       "to": 25,
-       "delta": 1
-      },
-      {
-       "model": "Kimi K3 (Max)",
-       "from": 25,
-       "to": 26,
-       "delta": 1
-      },
-      {
-       "model": "Gemini 4 Hydrogen (xHigh)",
-       "from": 16,
-       "to": 17,
-       "delta": 1
-      },
-      {
-       "model": "Kimi K3.1 Pro (Max)",
-       "from": 21,
-       "to": 22,
-       "delta": 1
-      },
-      {
-       "model": "Claude Opus 5.5 (Max)",
-       "from": 1,
-       "to": 2,
-       "delta": 1
-      },
-      {
-       "model": "Claude Fable 5.1 (Max)",
-       "from": 10,
-       "to": 11,
-       "delta": 1
-      },
-      {
-       "model": "Claude Sonnet 5.5 (High)",
-       "from": 15,
-       "to": 16,
-       "delta": 1
-      },
-      {
-       "model": "Qwen3.8-Max",
-       "from": 23,
-       "to": 24,
-       "delta": 1
-      },
-      {
-       "model": "Claude Sonnet 5.5 (xHigh)",
-       "from": 4,
-       "to": 5,
-       "delta": 1
-      }
-     ],
-     "unranked": [
-      {
-       "model": "GPT-6.3 Astra (Max)",
-       "from": null,
-       "to": 1
-      }
-     ]
-    }
-   }
+   "boards": {}
   },
   "aa": {
-   "added": [
-    "beam-2.0",
-    "gpt-6.3-astra",
-    "mai-code-2",
-    "mai-code-2.1",
-    "nex-n3-flash-preview"
-   ],
-   "removed": [
-    "gpt-6.2-astra",
-    "solar-mini-4"
-   ],
+   "added": [],
+   "removed": [],
    "shifted": []
   },
   "llmstats": {
    "added": [
-    "deepseek-v4.1-flash-1214"
+    "ampersand-v0.1",
+    "ernie-5.5-flash-base"
    ],
    "removed": [],
    "shifted": []
   },
   "livebench": {
    "added": [
-    "deepseek-v4.1-flash-1214"
+    "gemini-helium",
+    "mistral-5-flash",
+    "mistral-5-nano"
    ],
-   "removed": [],
+   "removed": [
+    "claude-fable-5.1",
+    "gemini-3.8-flash",
+    "gemini-4-argon",
+    "gemma-4-31b",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "gpt-6.1-sol",
+    "gpt-6.2-astra",
+    "grok-4.6",
+    "inkling",
+    "kimi-k3",
+    "mistral-large-4",
+    "muse-spark-open",
+    "qwen3.8-27b",
+    "qwen3.8-max",
+    "smaug-nemotron-3.5-nvfp4",
+    "step-5-preview"
+   ],
    "shifted": []
   }
  },
  "summary": {
-  "added": 9,
-  "removed": 4,
-  "moved": 30
+  "added": 5,
+  "removed": 17,
+  "moved": 0
  }
 }

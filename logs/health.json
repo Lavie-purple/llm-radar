@@ -272,7 +272,28 @@
      "rows": 342
     }
    }
+  },
+  {
+   "at": "2026-12-20T13:33:18+08:00",
+   "sources": {
+    "aa": {
+     "groups": 5,
+     "rows": 301
+    },
+    "livebench": {
+     "groups": 7,
+     "rows": 34
+    },
+    "llmstats": {
+     "groups": 46,
+     "rows": 1782
+    },
+    "lmarena": {
+     "groups": 12,
+     "rows": 342
+    }
+   }
   }
  ],
- "updatedAt": "2026-12-15T12:53:23+08:00"
+ "updatedAt": "2026-12-20T13:33:18+08:00"
 }

@@ -1,0 +1,879 @@
+{
+ "source": {
+  "name": "livebench.ai",
+  "url": "https://livebench.ai",
+  "note": "无官方 API。LiveBench 2.0 数据取自站点静态文件 data/<release>/{table.csv,categories.json,cost.csv}，release 列表解自站点 JS bundle；旧版（v1）release 只能从 GitHub 仓库 raw 获取（主站已下架旧文件）。",
+  "metricNote": "Cost per successful task = (Σcost ÷ Σquestions ÷ score) × 100；Overall = 各类别分的加权平均（权重见 categories.json 的 _overall_weights，缺省 ×1）。"
+ },
+ "fetchedAt": "2026-12-20T13:33:17+08:00",
+ "release": "20261216",
+ "format": "v2",
+ "availableReleases": [
+  "20261216",
+  "20261106",
+  "20261025",
+  "20261014",
+  "2026_06_25",
+  "2026_01_08",
+  "2025_12_23",
+  "2025_11_25",
+  "2025_05_30",
+  "2025_04_25",
+  "2025_04_02",
+  "2024_11_25",
+  "2024_08_31",
+  "2024_07_26",
+  "2024_06_24"
+ ],
+ "overallWeights": {
+  "Long Agentic": 2.0,
+  "Coding": 1.5,
+  "Design": 1.5
+ },
+ "categoryMap": {
+  "Long Agentic": [
+   "long_agentic"
+  ],
+  "Reasoning": [
+   "reasoning"
+  ],
+  "Coding": [
+   "coding"
+  ],
+  "Browser": [
+   "browser"
+  ],
+  "Data Analysis": [
+   "data_analysis"
+  ],
+  "Research": [
+   "research"
+  ],
+  "Design": [
+   "design"
+  ]
+ },
+ "models": [
+  {
+   "model": "claude-fable-5.2",
+   "overall": 85.117,
+   "categories": {
+    "Long Agentic": 82.9,
+    "Reasoning": 88.8,
+    "Coding": 79.2,
+    "Browser": 86.9,
+    "Data Analysis": 81.5,
+    "Research": 94.5,
+    "Design": 86.5
+   },
+   "tasks": {
+    "coding": 79.2,
+    "research": 94.5,
+    "design": 86.5,
+    "long_agentic": 82.9,
+    "browser": 86.9,
+    "reasoning": 88.8,
+    "data_analysis": 81.5
+   },
+   "costPerTask": 8.832504,
+   "costPerSuccessfulTask": 10.3769
+  },
+  {
+   "model": "claude-haiku-5.5",
+   "overall": 67.539,
+   "categories": {
+    "Long Agentic": 47.9,
+    "Reasoning": 82.4,
+    "Coding": 68.8,
+    "Browser": 69.5,
+    "Data Analysis": 53.1,
+    "Research": 84.3,
+    "Design": 79.7
+   },
+   "tasks": {
+    "coding": 68.8,
+    "research": 84.3,
+    "design": 79.7,
+    "long_agentic": 47.9,
+    "browser": 69.5,
+    "reasoning": 82.4,
+    "data_analysis": 53.1
+   },
+   "costPerTask": 0.923271,
+   "costPerSuccessfulTask": 1.367
+  },
+  {
+   "model": "claude-opus-5.5",
+   "overall": 82.344,
+   "categories": {
+    "Long Agentic": 72.8,
+    "Reasoning": 92.2,
+    "Coding": 79.3,
+    "Browser": 88.4,
+    "Data Analysis": 80.3,
+    "Research": 88.9,
+    "Design": 84.5
+   },
+   "tasks": {
+    "coding": 79.3,
+    "research": 88.9,
+    "design": 84.5,
+    "long_agentic": 72.8,
+    "browser": 88.4,
+    "reasoning": 92.2,
+    "data_analysis": 80.3
+   },
+   "costPerTask": 5.759112,
+   "costPerSuccessfulTask": 6.994
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "overall": 75.378,
+   "categories": {
+    "Long Agentic": 62.5,
+    "Reasoning": 91.6,
+    "Coding": 68.7,
+    "Browser": 89.3,
+    "Data Analysis": 59.5,
+    "Research": 88.0,
+    "Design": 81.3
+   },
+   "tasks": {
+    "coding": 68.7,
+    "research": 88.0,
+    "design": 81.3,
+    "long_agentic": 62.5,
+    "browser": 89.3,
+    "reasoning": 91.6,
+    "data_analysis": 59.5
+   },
+   "costPerTask": 4.617705,
+   "costPerSuccessfulTask": 6.1261
+  },
+  {
+   "model": "deepseek-v4.1-flash-1017",
+   "overall": 67.606,
+   "categories": {
+    "Long Agentic": 38.8,
+    "Reasoning": 89.1,
+    "Coding": 64.1,
+    "Browser": 67.2,
+    "Data Analysis": 79.5,
+    "Research": 78.6,
+    "Design": 80.2
+   },
+   "tasks": {
+    "coding": 64.1,
+    "research": 78.6,
+    "design": 80.2,
+    "long_agentic": 38.8,
+    "browser": 67.2,
+    "reasoning": 89.1,
+    "data_analysis": 79.5
+   },
+   "costPerTask": 0.142353,
+   "costPerSuccessfulTask": 0.2106
+  },
+  {
+   "model": "deepseek-v4.1-flash-1214",
+   "overall": 70.244,
+   "categories": {
+    "Long Agentic": 45.8,
+    "Reasoning": 91.1,
+    "Coding": 67.3,
+    "Browser": 70.8,
+    "Data Analysis": 79.4,
+    "Research": 82.4,
+    "Design": 77.3
+   },
+   "tasks": {
+    "coding": 67.3,
+    "research": 82.4,
+    "design": 77.3,
+    "long_agentic": 45.8,
+    "browser": 70.8,
+    "reasoning": 91.1,
+    "data_analysis": 79.4
+   },
+   "costPerTask": 0.113403,
+   "costPerSuccessfulTask": 0.1614
+  },
+  {
+   "model": "ergo-1.0",
+   "overall": 60.45,
+   "categories": {
+    "Long Agentic": 43.9,
+    "Reasoning": 87.7,
+    "Coding": 65.6,
+    "Browser": 0.0,
+    "Data Analysis": 79.1,
+    "Research": 81.7,
+    "Design": 72.9
+   },
+   "tasks": {
+    "coding": 65.6,
+    "research": 81.7,
+    "design": 72.9,
+    "long_agentic": 43.9,
+    "browser": 0.0,
+    "reasoning": 87.7,
+    "data_analysis": 79.1
+   },
+   "costPerTask": 0.444604,
+   "costPerSuccessfulTask": 0.7355
+  },
+  {
+   "model": "gemini-4-carbon",
+   "overall": 82.15,
+   "categories": {
+    "Long Agentic": 71.8,
+    "Reasoning": 90.6,
+    "Coding": 83.3,
+    "Browser": 80.0,
+    "Data Analysis": 86.5,
+    "Research": 92.5,
+    "Design": 80.8
+   },
+   "tasks": {
+    "coding": 83.3,
+    "research": 92.5,
+    "design": 80.8,
+    "long_agentic": 71.8,
+    "browser": 80.0,
+    "reasoning": 90.6,
+    "data_analysis": 86.5
+   },
+   "costPerTask": 3.540812,
+   "costPerSuccessfulTask": 4.3102
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "overall": 75.433,
+   "categories": {
+    "Long Agentic": 61.8,
+    "Reasoning": 88.6,
+    "Coding": 68.6,
+    "Browser": 77.1,
+    "Data Analysis": 83.2,
+    "Research": 86.8,
+    "Design": 77.8
+   },
+   "tasks": {
+    "coding": 68.6,
+    "research": 86.8,
+    "design": 77.8,
+    "long_agentic": 61.8,
+    "browser": 77.1,
+    "reasoning": 88.6,
+    "data_analysis": 83.2
+   },
+   "costPerTask": 1.701897,
+   "costPerSuccessfulTask": 2.2562
+  },
+  {
+   "model": "gemini-4-neon",
+   "overall": 85.694,
+   "categories": {
+    "Long Agentic": 82.6,
+    "Reasoning": 89.6,
+    "Coding": 79.0,
+    "Browser": 95.6,
+    "Data Analysis": 85.3,
+    "Research": 94.5,
+    "Design": 81.7
+   },
+   "tasks": {
+    "coding": 79.0,
+    "research": 94.5,
+    "design": 81.7,
+    "long_agentic": 82.6,
+    "browser": 95.6,
+    "reasoning": 89.6,
+    "data_analysis": 85.3
+   },
+   "costPerTask": 2.45903,
+   "costPerSuccessfulTask": 2.8695
+  },
+  {
+   "model": "gemini-helium",
+   "overall": 80.922,
+   "categories": {
+    "Long Agentic": 72.0,
+    "Reasoning": 90.2,
+    "Coding": 73.8,
+    "Browser": 96.1,
+    "Data Analysis": 81.9,
+    "Research": 91.4,
+    "Design": 76.0
+   },
+   "tasks": {
+    "coding": 73.8,
+    "research": 91.4,
+    "design": 76.0,
+    "long_agentic": 72.0,
+    "browser": 96.1,
+    "reasoning": 90.2,
+    "data_analysis": 81.9
+   },
+   "costPerTask": 0.885021,
+   "costPerSuccessfulTask": 1.0937
+  },
+  {
+   "model": "glm-5.3-flash",
+   "overall": 59.417,
+   "categories": {
+    "Long Agentic": 20.7,
+    "Reasoning": 77.6,
+    "Coding": 63.4,
+    "Browser": 59.8,
+    "Data Analysis": 76.4,
+    "Research": 73.9,
+    "Design": 73.7
+   },
+   "tasks": {
+    "coding": 63.4,
+    "research": 73.9,
+    "design": 73.7,
+    "long_agentic": 20.7,
+    "browser": 59.8,
+    "reasoning": 77.6,
+    "data_analysis": 76.4
+   },
+   "costPerTask": 0.112532,
+   "costPerSuccessfulTask": 0.1894
+  },
+  {
+   "model": "glm-5.4",
+   "overall": 66.089,
+   "categories": {
+    "Long Agentic": 41.3,
+    "Reasoning": 85.2,
+    "Coding": 60.4,
+    "Browser": 64.5,
+    "Data Analysis": 72.2,
+    "Research": 86.0,
+    "Design": 75.8
+   },
+   "tasks": {
+    "coding": 60.4,
+    "research": 86.0,
+    "design": 75.8,
+    "long_agentic": 41.3,
+    "browser": 64.5,
+    "reasoning": 85.2,
+    "data_analysis": 72.2
+   },
+   "costPerTask": 1.24606,
+   "costPerSuccessfulTask": 1.8854
+  },
+  {
+   "model": "gpt-6-luna",
+   "overall": 58.3,
+   "categories": {
+    "Long Agentic": 24.7,
+    "Reasoning": 81.8,
+    "Coding": 58.1,
+    "Browser": 70.3,
+    "Data Analysis": 73.4,
+    "Research": 48.5,
+    "Design": 76.1
+   },
+   "tasks": {
+    "coding": 58.1,
+    "research": 48.5,
+    "design": 76.1,
+    "long_agentic": 24.7,
+    "browser": 70.3,
+    "reasoning": 81.8,
+    "data_analysis": 73.4
+   },
+   "costPerTask": 0.079547,
+   "costPerSuccessfulTask": 0.1364
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "overall": 76.872,
+   "categories": {
+    "Long Agentic": 55.3,
+    "Reasoning": 88.7,
+    "Coding": 77.7,
+    "Browser": 93.1,
+    "Data Analysis": 82.3,
+    "Research": 79.1,
+    "Design": 81.0
+   },
+   "tasks": {
+    "coding": 77.7,
+    "research": 79.1,
+    "design": 81.0,
+    "long_agentic": 55.3,
+    "browser": 93.1,
+    "reasoning": 88.7,
+    "data_analysis": 82.3
+   },
+   "costPerTask": 0.54499,
+   "costPerSuccessfulTask": 0.709
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "overall": 79.956,
+   "categories": {
+    "Long Agentic": 63.6,
+    "Reasoning": 90.6,
+    "Coding": 77.8,
+    "Browser": 88.2,
+    "Data Analysis": 81.1,
+    "Research": 90.1,
+    "Design": 83.8
+   },
+   "tasks": {
+    "coding": 77.8,
+    "research": 90.1,
+    "design": 83.8,
+    "long_agentic": 63.6,
+    "browser": 88.2,
+    "reasoning": 90.6,
+    "data_analysis": 81.1
+   },
+   "costPerTask": 0.455895,
+   "costPerSuccessfulTask": 0.5702
+  },
+  {
+   "model": "gpt-6.3-astra",
+   "overall": 85.033,
+   "categories": {
+    "Long Agentic": 74.4,
+    "Reasoning": 90.1,
+    "Coding": 88.6,
+    "Browser": 96.6,
+    "Data Analysis": 82.9,
+    "Research": 86.8,
+    "Design": 84.8
+   },
+   "tasks": {
+    "coding": 88.6,
+    "research": 86.8,
+    "design": 84.8,
+    "long_agentic": 74.4,
+    "browser": 96.6,
+    "reasoning": 90.1,
+    "data_analysis": 82.9
+   },
+   "costPerTask": 2.727625,
+   "costPerSuccessfulTask": 3.2077
+  },
+  {
+   "model": "grok-4.7",
+   "overall": 64.172,
+   "categories": {
+    "Long Agentic": 45.3,
+    "Reasoning": 82.7,
+    "Coding": 50.3,
+    "Browser": 49.3,
+    "Data Analysis": 76.9,
+    "Research": 89.5,
+    "Design": 75.4
+   },
+   "tasks": {
+    "coding": 50.3,
+    "research": 89.5,
+    "design": 75.4,
+    "long_agentic": 45.3,
+    "browser": 49.3,
+    "reasoning": 82.7,
+    "data_analysis": 76.9
+   },
+   "costPerTask": 3.057702,
+   "costPerSuccessfulTask": 4.7649
+  },
+  {
+   "model": "inkling-2-mini",
+   "overall": 52.9,
+   "categories": {
+    "Long Agentic": 18.9,
+    "Reasoning": 78.9,
+    "Coding": 46.4,
+    "Browser": 35.7,
+    "Data Analysis": 71.6,
+    "Research": 71.8,
+    "Design": 73.8
+   },
+   "tasks": {
+    "coding": 46.4,
+    "research": 71.8,
+    "design": 73.8,
+    "long_agentic": 18.9,
+    "browser": 35.7,
+    "reasoning": 78.9,
+    "data_analysis": 71.6
+   },
+   "costPerTask": 0.089951,
+   "costPerSuccessfulTask": 0.17
+  },
+  {
+   "model": "inkling-2-small",
+   "overall": 61.339,
+   "categories": {
+    "Long Agentic": 28.8,
+    "Reasoning": 87.1,
+    "Coding": 69.8,
+    "Browser": 37.1,
+    "Data Analysis": 78.2,
+    "Research": 88.5,
+    "Design": 65.9
+   },
+   "tasks": {
+    "coding": 69.8,
+    "research": 88.5,
+    "design": 65.9,
+    "long_agentic": 28.8,
+    "browser": 37.1,
+    "reasoning": 87.1,
+    "data_analysis": 78.2
+   },
+   "costPerTask": 0.197207,
+   "costPerSuccessfulTask": 0.3215
+  },
+  {
+   "model": "kimi-k3.1-pro",
+   "overall": 66.283,
+   "categories": {
+    "Long Agentic": 38.7,
+    "Reasoning": 91.1,
+    "Coding": 51.0,
+    "Browser": 75.9,
+    "Data Analysis": 79.1,
+    "Research": 82.1,
+    "Design": 76.3
+   },
+   "tasks": {
+    "coding": 51.0,
+    "research": 82.1,
+    "design": 76.3,
+    "long_agentic": 38.7,
+    "browser": 75.9,
+    "reasoning": 91.1,
+    "data_analysis": 79.1
+   },
+   "costPerTask": 0.747488,
+   "costPerSuccessfulTask": 1.1277
+  },
+  {
+   "model": "mimo-v2.6-pro",
+   "overall": 62.228,
+   "categories": {
+    "Long Agentic": 36.4,
+    "Reasoning": 79.6,
+    "Coding": 42.0,
+    "Browser": 77.3,
+    "Data Analysis": 72.3,
+    "Research": 84.8,
+    "Design": 73.5
+   },
+   "tasks": {
+    "coding": 42.0,
+    "research": 84.8,
+    "design": 73.5,
+    "long_agentic": 36.4,
+    "browser": 77.3,
+    "reasoning": 79.6,
+    "data_analysis": 72.3
+   },
+   "costPerTask": 0.118635,
+   "costPerSuccessfulTask": 0.1906
+  },
+  {
+   "model": "minimax-m3.1-flash",
+   "overall": 61.217,
+   "categories": {
+    "Long Agentic": 25.7,
+    "Reasoning": 82.9,
+    "Coding": 53.7,
+    "Browser": 80.6,
+    "Data Analysis": 71.4,
+    "Research": 76.7,
+    "Design": 71.6
+   },
+   "tasks": {
+    "coding": 53.7,
+    "research": 76.7,
+    "design": 71.6,
+    "long_agentic": 25.7,
+    "browser": 80.6,
+    "reasoning": 82.9,
+    "data_analysis": 71.4
+   },
+   "costPerTask": 0.114889,
+   "costPerSuccessfulTask": 0.1877
+  },
+  {
+   "model": "minimax-m4",
+   "overall": 69.889,
+   "categories": {
+    "Long Agentic": 50.9,
+    "Reasoning": 85.8,
+    "Coding": 60.2,
+    "Browser": 68.5,
+    "Data Analysis": 78.8,
+    "Research": 86.8,
+    "Design": 78.0
+   },
+   "tasks": {
+    "coding": 60.2,
+    "research": 86.8,
+    "design": 78.0,
+    "long_agentic": 50.9,
+    "browser": 68.5,
+    "reasoning": 85.8,
+    "data_analysis": 78.8
+   },
+   "costPerTask": 0.408859,
+   "costPerSuccessfulTask": 0.585
+  },
+  {
+   "model": "mistral-5-flash",
+   "overall": 69.967,
+   "categories": {
+    "Long Agentic": 46.3,
+    "Reasoning": 91.6,
+    "Coding": 66.3,
+    "Browser": 69.6,
+    "Data Analysis": 81.6,
+    "Research": 76.5,
+    "Design": 78.9
+   },
+   "tasks": {
+    "coding": 66.3,
+    "research": 76.5,
+    "design": 78.9,
+    "long_agentic": 46.3,
+    "browser": 69.6,
+    "reasoning": 91.6,
+    "data_analysis": 81.6
+   },
+   "costPerTask": 0.138081,
+   "costPerSuccessfulTask": 0.1974
+  },
+  {
+   "model": "mistral-5-nano",
+   "overall": 64.55,
+   "categories": {
+    "Long Agentic": 39.5,
+    "Reasoning": 90.1,
+    "Coding": 61.5,
+    "Browser": 58.0,
+    "Data Analysis": 78.6,
+    "Research": 68.4,
+    "Design": 76.4
+   },
+   "tasks": {
+    "coding": 61.5,
+    "research": 68.4,
+    "design": 76.4,
+    "long_agentic": 39.5,
+    "browser": 58.0,
+    "reasoning": 90.1,
+    "data_analysis": 78.6
+   },
+   "costPerTask": 0.078529,
+   "costPerSuccessfulTask": 0.1217
+  },
+  {
+   "model": "mistral-large-4-0",
+   "overall": 57.006,
+   "categories": {
+    "Long Agentic": 24.7,
+    "Reasoning": 85.2,
+    "Coding": 56.0,
+    "Browser": 17.4,
+    "Data Analysis": 76.6,
+    "Research": 80.3,
+    "Design": 80.1
+   },
+   "tasks": {
+    "coding": 56.0,
+    "research": 80.3,
+    "design": 80.1,
+    "long_agentic": 24.7,
+    "browser": 17.4,
+    "reasoning": 85.2,
+    "data_analysis": 76.6
+   },
+   "costPerTask": 0.371971,
+   "costPerSuccessfulTask": 0.6525
+  },
+  {
+   "model": "muse-ember-1.1",
+   "overall": 66.294,
+   "categories": {
+    "Long Agentic": 40.1,
+    "Reasoning": 90.6,
+    "Coding": 56.8,
+    "Browser": 63.7,
+    "Data Analysis": 80.0,
+    "Research": 90.9,
+    "Design": 70.7
+   },
+   "tasks": {
+    "coding": 56.8,
+    "research": 90.9,
+    "design": 70.7,
+    "long_agentic": 40.1,
+    "browser": 63.7,
+    "reasoning": 90.6,
+    "data_analysis": 80.0
+   },
+   "costPerTask": 0.025884,
+   "costPerSuccessfulTask": 0.039
+  },
+  {
+   "model": "muse-spark-1.3",
+   "overall": 65.322,
+   "categories": {
+    "Long Agentic": 47.9,
+    "Reasoning": 89.7,
+    "Coding": 64.0,
+    "Browser": 30.9,
+    "Data Analysis": 79.6,
+    "Research": 82.5,
+    "Design": 75.6
+   },
+   "tasks": {
+    "coding": 64.0,
+    "research": 82.5,
+    "design": 75.6,
+    "long_agentic": 47.9,
+    "browser": 30.9,
+    "reasoning": 89.7,
+    "data_analysis": 79.6
+   },
+   "costPerTask": 1.115975,
+   "costPerSuccessfulTask": 1.7084
+  },
+  {
+   "model": "muse-wonder-1.0",
+   "overall": 67.767,
+   "categories": {
+    "Long Agentic": 46.2,
+    "Reasoning": 90.6,
+    "Coding": 56.9,
+    "Browser": 60.0,
+    "Data Analysis": 81.6,
+    "Research": 93.0,
+    "Design": 71.3
+   },
+   "tasks": {
+    "coding": 56.9,
+    "research": 93.0,
+    "design": 71.3,
+    "long_agentic": 46.2,
+    "browser": 60.0,
+    "reasoning": 90.6,
+    "data_analysis": 81.6
+   },
+   "costPerTask": 1.789313,
+   "costPerSuccessfulTask": 2.6404
+  },
+  {
+   "model": "nemotron-super-vl-3.5-nvfp4",
+   "overall": 39.283,
+   "categories": {
+    "Long Agentic": 11.0,
+    "Reasoning": 71.7,
+    "Coding": 16.7,
+    "Browser": 18.0,
+    "Data Analysis": 65.7,
+    "Research": 67.4,
+    "Design": 55.8
+   },
+   "tasks": {
+    "coding": 16.7,
+    "research": 67.4,
+    "design": 55.8,
+    "long_agentic": 11.0,
+    "browser": 18.0,
+    "reasoning": 71.7,
+    "data_analysis": 65.7
+   },
+   "costPerTask": 0.076234,
+   "costPerSuccessfulTask": 0.1941
+  },
+  {
+   "model": "nemotron-super-vl-3.5",
+   "overall": 43.672,
+   "categories": {
+    "Long Agentic": 12.0,
+    "Reasoning": 74.6,
+    "Coding": 33.7,
+    "Browser": 21.6,
+    "Data Analysis": 64.6,
+    "Research": 67.1,
+    "Design": 60.4
+   },
+   "tasks": {
+    "coding": 33.7,
+    "research": 67.1,
+    "design": 60.4,
+    "long_agentic": 12.0,
+    "browser": 21.6,
+    "reasoning": 74.6,
+    "data_analysis": 64.6
+   },
+   "costPerTask": 0.144966,
+   "costPerSuccessfulTask": 0.3319
+  },
+  {
+   "model": "qwen4-35b-a3b",
+   "overall": 57.361,
+   "categories": {
+    "Long Agentic": 24.7,
+    "Reasoning": 75.8,
+    "Coding": 53.1,
+    "Browser": 49.9,
+    "Data Analysis": 74.2,
+    "Research": 77.5,
+    "Design": 73.2
+   },
+   "tasks": {
+    "coding": 53.1,
+    "research": 77.5,
+    "design": 73.2,
+    "long_agentic": 24.7,
+    "browser": 49.9,
+    "reasoning": 75.8,
+    "data_analysis": 74.2
+   },
+   "costPerTask": 0.032676,
+   "costPerSuccessfulTask": 0.057
+  },
+  {
+   "model": "qwen4-max",
+   "overall": 69.328,
+   "categories": {
+    "Long Agentic": 46.6,
+    "Reasoning": 92.2,
+    "Coding": 47.1,
+    "Browser": 80.7,
+    "Data Analysis": 83.4,
+    "Research": 84.7,
+    "Design": 79.4
+   },
+   "tasks": {
+    "coding": 47.1,
+    "research": 84.7,
+    "design": 79.4,
+    "long_agentic": 46.6,
+    "browser": 80.7,
+    "reasoning": 92.2,
+    "data_analysis": 83.4
+   },
+   "costPerTask": 0.518064,
+   "costPerSuccessfulTask": 0.7473
+  }
+ ],
+ "stats": {
+  "modelCount": 34,
+  "withCost": 34,
+  "withOverall": 34
+ }
+}
