@@ -1,70 +1,49 @@
 {
- "generatedAt": "2026-12-21T18:13:07+08:00",
- "current": "2026-12-21",
- "previous": "2026-12-20",
+ "generatedAt": "2026-12-27T22:26:12+08:00",
+ "current": "2026-12-27",
+ "previous": "2026-12-21",
  "hasBaseline": true,
  "sources": {
   "lmarena": {
    "boards": {}
   },
   "aa": {
-   "added": [
-    "gemini-helium",
-    "inkling-interaction",
-    "mistral-5-flash",
-    "mistral-5-nano",
-    "muse-glimmer-1.5"
-   ],
-   "removed": [
-    "muse-glimmer"
-   ],
-   "shifted": [
-    {
-     "model": "beam-1.0",
-     "from": 17.663,
-     "to": 15.399,
-     "pct": -12.8
-    },
-    {
-     "model": "gemini-4-hydrogen",
-     "from": 41.132,
-     "to": 35.98,
-     "pct": -12.5
-    },
-    {
-     "model": "gpt-6.1-terra",
-     "from": 42.535,
-     "to": 37.931,
-     "pct": -10.8
-    },
-    {
-     "model": "glm-5.4",
-     "from": 41.682,
-     "to": 37.173,
-     "pct": -10.8
-    },
-    {
-     "model": "claude-haiku-5.5",
-     "from": 24.601,
-     "to": 22.105,
-     "pct": -10.1
-    }
-   ]
-  },
-  "llmstats": {
    "added": [],
    "removed": [],
    "shifted": []
   },
+  "llmstats": {
+   "added": [
+    "claude-opus-5-6",
+    "claude-sonnet-5-6",
+    "gemini-helium",
+    "gpt-6.2-cyber",
+    "gpt-6.3-astra-law",
+    "gpt-ada",
+    "intellect-4",
+    "mistral-5-flash",
+    "mistral-5-nano",
+    "muse-glimmer-1.5-30b",
+    "nemotron-labs-cascade-3-30b-a3b",
+    "parse-v5.1",
+    "subq-savant-1.5"
+   ],
+   "removed": [],
+   "shifted": []
+  },
   "livebench": {
-   "added": [],
+   "added": [
+    "claude-opus-5.6",
+    "claude-sonnet-5.6",
+    "muse-glimmer-1.5"
+   ],
    "removed": [],
    "shifted": []
   }
  },
  "summary": {
-  "added": 5,
-  "removed": 1,
+  "added": 16,
+  "removed": 0,
   "moved": 0
  }
 }
