@@ -5,7 +5,7 @@
   "note": "2026-12-09 起取自页面 JS 调用的后端 API（api.zeroeval.com，免 key）；旧版内嵌 RSC 通道保留兼容。TrueSkill 发布分 S = μ − 3σ，字段名 conservative。",
   "licenseNote": "is_open_source 为布尔字段，可直接用于开源筛选。"
  },
- "fetchedAt": "2026-12-27T22:25:55+08:00",
+ "fetchedAt": "2026-12-27T22:36:40+08:00",
  "indexTop": 50,
  "models": [
   {

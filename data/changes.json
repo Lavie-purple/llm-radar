@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T22:26:12+08:00",
+ "generatedAt": "2026-12-27T22:37:06+08:00",
  "current": "2026-12-27",
  "previous": "2026-12-21",
  "hasBaseline": true,
@@ -8,8 +8,18 @@
    "boards": {}
   },
   "aa": {
-   "added": [],
-   "removed": [],
+   "added": [
+    "claude-opus-5.6",
+    "claude-sonnet-5.6",
+    "dfs-flash1",
+    "kimi-k3.2-flash",
+    "ling-3.3-flash",
+    "subq-savant-1.5"
+   ],
+   "removed": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5"
+   ],
    "shifted": []
   },
   "llmstats": {
@@ -42,8 +52,8 @@
   }
  },
  "summary": {
-  "added": 16,
-  "removed": 0,
+  "added": 22,
+  "removed": 2,
   "moved": 0
  }
 }
