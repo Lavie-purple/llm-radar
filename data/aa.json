@@ -2,16 +2,16 @@
  "source": {
   "name": "artificialanalysis.ai",
   "url": "https://artificialanalysis.ai/leaderboards/models",
-  "note": "解析自页面内嵌 RSC payload，未使用官方 API（免 key）。Intelligence Index 版本请以站方标注为准。本次经浏览器应急通道抓取（本机代理 502），解析口径相同。",
+  "note": "解析自页面内嵌 RSC payload，未使用官方 API（免 key）。Intelligence Index 版本请以站方标注为准。",
   "licenseNote": "isOpenWeights 字段区分开放权重与闭源；官方另有 Openness Index。"
  },
- "fetchedAt": "2026-12-27T22:36:22+08:00",
- "count": 315,
+ "fetchedAt": "2026-12-30T18:29:09+08:00",
+ "count": 320,
  "coverage": {
-  "intelligenceIndex": 100,
-  "omniscience": 158,
+  "intelligenceIndex": 105,
+  "omniscience": 163,
   "gdpval": 0,
-  "price": 192,
+  "price": 196,
   "speed": 0
  },
  "models": [
@@ -84,6 +84,20 @@
    "isReasoning": false,
    "isOpenWeights": true,
    "contextWindowTokens": 262144
+  },
+  {
+   "name": "Kimi K3.2 Flash (Low)",
+   "shortName": "Kimi K3.2 Flash (low)",
+   "modelCreatorName": "Kimi",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1048576,
+   "intelligenceIndex": 27.8695220225942,
+   "omniscience": -18.533333333333335,
+   "price1mInputTokens": 0.3,
+   "price1mOutputTokens": 1.2,
+   "cacheHitPrice": 0.006,
+   "cacheWritePrice": 0.6
   },
   {
    "name": "Gemma 3 270M",
@@ -558,6 +572,19 @@
    "cacheHitPrice": 0.03
   },
   {
+   "name": "DeepSeek V4.1 Flash 1214 (Non-reasoning)",
+   "shortName": "DeepSeek V4.1 Flash 1214 (non-reasoning)",
+   "modelCreatorName": "DeepSeek",
+   "isReasoning": false,
+   "isOpenWeights": true,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 25.3196878258885,
+   "omniscience": -4.966666666666667,
+   "price1mInputTokens": 0.3,
+   "price1mOutputTokens": 1.2,
+   "cacheHitPrice": 0.006
+  },
+  {
    "name": "MiMo-V2.6-Pro",
    "shortName": "MiMo-V2.6-Pro",
    "modelCreatorName": "Xiaomi",
@@ -794,6 +821,19 @@
    "isOpenWeights": true,
    "contextWindowTokens": 524288,
    "omniscience": -22.833333333333332
+  },
+  {
+   "name": "DeepSeek V4.1 Flash 1214 (Low)",
+   "shortName": "DeepSeek V4.1 Flash 1214 (low)",
+   "modelCreatorName": "DeepSeek",
+   "isReasoning": true,
+   "isOpenWeights": true,
+   "contextWindowTokens": 1000000,
+   "intelligenceIndex": 35.3711080448534,
+   "omniscience": 3.3666666666666667,
+   "price1mInputTokens": 0.3,
+   "price1mOutputTokens": 1.2,
+   "cacheHitPrice": 0.006
   },
   {
    "name": "Olmo 3 7B Think",
@@ -1321,9 +1361,9 @@
    "isOpenWeights": true,
    "contextWindowTokens": 262144,
    "omniscience": 3.433333333333333,
-   "price1mInputTokens": 0.6,
-   "price1mOutputTokens": 2.4,
-   "cacheHitPrice": 0.12
+   "price1mInputTokens": 0.55,
+   "price1mOutputTokens": 2.3,
+   "cacheHitPrice": 0.11
   },
   {
    "name": "LongCat 2.0",
@@ -1483,7 +1523,7 @@
    "contextWindowTokens": 1048576,
    "intelligenceIndex": 15.3987763518086,
    "omniscience": 2.3333333333333335,
-   "price1mInputTokens": 0.35,
+   "price1mInputTokens": 0.33,
    "price1mOutputTokens": 1.1,
    "cacheHitPrice": 0.04
   },
@@ -1645,19 +1685,6 @@
    "contextWindowTokens": 65536
   },
   {
-   "name": "Ling 3.2 Flash",
-   "shortName": "Ling 3.2 Flash",
-   "modelCreatorName": "InclusionAI",
-   "isReasoning": true,
-   "isOpenWeights": true,
-   "contextWindowTokens": 1048576,
-   "intelligenceIndex": 29.5380824027701,
-   "omniscience": 8.166666666666666,
-   "price1mInputTokens": 0.3,
-   "price1mOutputTokens": 0.9,
-   "cacheHitPrice": 0.06
-  },
-  {
    "name": "Mercury 2.5",
    "shortName": "Mercury 2.5",
    "modelCreatorName": "Inception",
@@ -1699,9 +1726,9 @@
    "isReasoning": true,
    "isOpenWeights": true,
    "contextWindowTokens": 1000000,
-   "price1mInputTokens": 0.055,
-   "price1mOutputTokens": 0.22,
-   "cacheHitPrice": 0.045
+   "price1mInputTokens": 0.05,
+   "price1mOutputTokens": 0.2,
+   "cacheHitPrice": 0.03
   },
   {
    "name": "DeepSeek V4 Flash Vision (Max)",
@@ -1755,6 +1782,20 @@
    "price1mInputTokens": 0.3,
    "price1mOutputTokens": 1.2,
    "cacheHitPrice": 0.04
+  },
+  {
+   "name": "Kimi K3.2 Flash (Medium)",
+   "shortName": "Kimi K3.2 Flash (medium)",
+   "modelCreatorName": "Kimi",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1048576,
+   "intelligenceIndex": 33.1057371338584,
+   "omniscience": -14.566666666666666,
+   "price1mInputTokens": 0.3,
+   "price1mOutputTokens": 1.2,
+   "cacheHitPrice": 0.006,
+   "cacheWritePrice": 0.6
   },
   {
    "name": "dfs-flash1",
@@ -1890,9 +1931,7 @@
    "modelCreatorName": "Nous Research",
    "isReasoning": true,
    "isOpenWeights": true,
-   "contextWindowTokens": 128000,
-   "price1mInputTokens": 1,
-   "price1mOutputTokens": 3
+   "contextWindowTokens": 128000
   },
   {
    "name": "GPT-6.2 Sol (Medium)",
@@ -1953,7 +1992,11 @@
    "isOpenWeights": true,
    "contextWindowTokens": 1048576,
    "intelligenceIndex": 41.1036552121003,
-   "omniscience": 20.333333333333332
+   "omniscience": 20.333333333333332,
+   "price1mInputTokens": 0.35,
+   "price1mOutputTokens": 1.4,
+   "cacheHitPrice": 0.035,
+   "cacheWritePrice": 0.35
   },
   {
    "name": "Gemini 4 Hydrogen (Low)",
@@ -1997,6 +2040,20 @@
    "price1mOutputTokens": 40,
    "cacheHitPrice": 0.4,
    "cacheWritePrice": 10
+  },
+  {
+   "name": "Kimi K3.2 Flash (High)",
+   "shortName": "Kimi K3.2 Flash (high)",
+   "modelCreatorName": "Kimi",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1048576,
+   "intelligenceIndex": 39.4676788231214,
+   "omniscience": -3.966666666666667,
+   "price1mInputTokens": 0.3,
+   "price1mOutputTokens": 1.2,
+   "cacheHitPrice": 0.006,
+   "cacheWritePrice": 0.6
   },
   {
    "name": "Nemotron 3 Nano Omni 30B A3B Reasoning",
@@ -2504,6 +2561,20 @@
    "omniscience": 1.9666666666666666
   },
   {
+   "name": "Kimi K3.2 Flash (Xhigh)",
+   "shortName": "Kimi K3.2 Flash (xhigh)",
+   "modelCreatorName": "Kimi",
+   "isReasoning": true,
+   "isOpenWeights": false,
+   "contextWindowTokens": 1048576,
+   "intelligenceIndex": 40.6808312612742,
+   "omniscience": 0.2,
+   "price1mInputTokens": 0.3,
+   "price1mOutputTokens": 1.2,
+   "cacheHitPrice": 0.006,
+   "cacheWritePrice": 0.6
+  },
+  {
    "name": "Nova 2.0 Omni (Low)",
    "shortName": "Nova 2.0 Omni (low)",
    "modelCreatorName": "Amazon",
@@ -2861,9 +2932,7 @@
    "modelCreatorName": "Nous Research",
    "isReasoning": false,
    "isOpenWeights": true,
-   "contextWindowTokens": 128000,
-   "price1mInputTokens": 1,
-   "price1mOutputTokens": 3
+   "contextWindowTokens": 128000
   },
   {
    "name": "MiniMax-M3.1-Flash",

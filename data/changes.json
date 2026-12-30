@@ -1,59 +1,40 @@
 {
- "generatedAt": "2026-12-27T22:37:06+08:00",
- "current": "2026-12-27",
- "previous": "2026-12-21",
+ "generatedAt": "2026-12-30T18:29:23+08:00",
+ "current": "2026-12-30",
+ "previous": "2026-12-27",
  "hasBaseline": true,
  "sources": {
   "lmarena": {
    "boards": {}
   },
   "aa": {
-   "added": [
-    "claude-opus-5.6",
-    "claude-sonnet-5.6",
-    "dfs-flash1",
-    "kimi-k3.2-flash",
-    "ling-3.3-flash",
-    "subq-savant-1.5"
-   ],
+   "added": [],
    "removed": [
-    "claude-opus-5.5",
-    "claude-sonnet-5.5"
+    "ling-3.2-flash"
    ],
    "shifted": []
   },
   "llmstats": {
    "added": [
-    "claude-opus-5-6",
-    "claude-sonnet-5-6",
-    "gemini-helium",
-    "gpt-6.2-cyber",
-    "gpt-6.3-astra-law",
-    "gpt-ada",
-    "intellect-4",
-    "mistral-5-flash",
-    "mistral-5-nano",
-    "muse-glimmer-1.5-30b",
-    "nemotron-labs-cascade-3-30b-a3b",
-    "parse-v5.1",
-    "subq-savant-1.5"
+    "hy4.1-flash",
+    "kimi-k3.2-flash",
+    "ling-3.3-flash",
+    "nemotron-labs-dory-2.0-4b"
    ],
    "removed": [],
    "shifted": []
   },
   "livebench": {
    "added": [
-    "claude-opus-5.6",
-    "claude-sonnet-5.6",
-    "muse-glimmer-1.5"
+    "kimi-k3.2-flash"
    ],
    "removed": [],
    "shifted": []
   }
  },
  "summary": {
-  "added": 22,
-  "removed": 2,
+  "added": 5,
+  "removed": 1,
   "moved": 0
  }
 }
