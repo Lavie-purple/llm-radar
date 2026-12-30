@@ -1,11 +1,1144 @@
 {
- "generatedAt": "2026-12-30T18:29:23+08:00",
+ "generatedAt": "2026-12-30T19:58:24+08:00",
  "current": "2026-12-30",
  "previous": "2026-12-27",
  "hasBaseline": true,
  "sources": {
   "lmarena": {
-   "boards": {}
+   "boards": {
+    "agent": {
+     "added": [
+      "Claude Opus 5.6 (High)",
+      "Claude Sonnet 5.6 (Max)",
+      "DeepSeek-V4.1-Flash-20261214 (Max)",
+      "GPT-6.3 Astra (Medium)",
+      "Gemini Helium (xHigh)",
+      "Kimi K3.2 Flash (Max)"
+     ],
+     "removed": [
+      "GPT-5.6 Sol (xHigh)",
+      "Gemini 3.8 Flash (High)",
+      "Grok 4.7 (xHigh)",
+      "Hy4",
+      "Muse Ember 1.1 (Max)",
+      "Muse Wonder Full (Max)"
+     ],
+     "moved": [
+      {
+       "model": "Claude Fable 5.1 (Max)",
+       "from": 7,
+       "to": 14,
+       "delta": 7
+      },
+      {
+       "model": "Claude Sonnet 5.5 (High)",
+       "from": 15,
+       "to": 22,
+       "delta": 7
+      },
+      {
+       "model": "Claude Opus 5 (Max)",
+       "from": 17,
+       "to": 24,
+       "delta": 7
+      },
+      {
+       "model": "GPT-6.1 Terra (Max)",
+       "from": 11,
+       "to": 17,
+       "delta": 6
+      },
+      {
+       "model": "GPT-6 Sol (Max)",
+       "from": 20,
+       "to": 26,
+       "delta": 6
+      },
+      {
+       "model": "Claude Opus 5.5 (High)",
+       "from": 6,
+       "to": 11,
+       "delta": 5
+      },
+      {
+       "model": "GPT-6.1 Sol (Medium)",
+       "from": 18,
+       "to": 23,
+       "delta": 5
+      },
+      {
+       "model": "GPT-6.1 Terra (Medium)",
+       "from": 23,
+       "to": 27,
+       "delta": 4
+      },
+      {
+       "model": "Gemini 4 Argon (High)",
+       "from": 14,
+       "to": 18,
+       "delta": 4
+      },
+      {
+       "model": "GPT-6.1 Sol (Max)",
+       "from": 12,
+       "to": 16,
+       "delta": 4
+      },
+      {
+       "model": "Claude Fable 5 (High)",
+       "from": 21,
+       "to": 25,
+       "delta": 4
+      },
+      {
+       "model": "Kimi K3.1 Pro (Max)",
+       "from": 26,
+       "to": 29,
+       "delta": 3
+      },
+      {
+       "model": "Gemini 4 Hydrogen (xHigh)",
+       "from": 9,
+       "to": 12,
+       "delta": 3
+      },
+      {
+       "model": "GPT-6 Astra (Max)",
+       "from": 10,
+       "to": 13,
+       "delta": 3
+      },
+      {
+       "model": "Qwen4-Max (xHigh)",
+       "from": 25,
+       "to": 28,
+       "delta": 3
+      }
+     ]
+    },
+    "code": {
+     "added": [
+      "Claude Opus 5.6 (High)",
+      "Claude Opus 5.6 (Max)",
+      "Gemini Helium (xHigh)",
+      "Kimi K3.2 Flash (Max)",
+      "Seed-2.2-turbo"
+     ],
+     "removed": [
+      "Claude Opus 5 (High)",
+      "DeepSeek-V4.1-Flash-20261017 (Max)",
+      "Hy4",
+      "Kimi K3 (Max)",
+      "Qwen3.8-Max (0902)"
+     ],
+     "moved": [
+      {
+       "model": "GLM-5.4 (Max)",
+       "from": 18,
+       "to": 24,
+       "delta": 6
+      },
+      {
+       "model": "Qwen3.8-Max",
+       "from": 24,
+       "to": 30,
+       "delta": 6
+      },
+      {
+       "model": "Qwen4-Max (xHigh)",
+       "from": 12,
+       "to": 18,
+       "delta": 6
+      },
+      {
+       "model": "Claude Fable 5.1 (Max)",
+       "from": 11,
+       "to": 16,
+       "delta": 5
+      },
+      {
+       "model": "Gemini 4 Argon (High)",
+       "from": 21,
+       "to": 26,
+       "delta": 5
+      },
+      {
+       "model": "Kimi K3.1 Pro (Max)",
+       "from": 22,
+       "to": 27,
+       "delta": 5
+      },
+      {
+       "model": "GPT-6 Sol (Max)",
+       "from": 23,
+       "to": 28,
+       "delta": 5
+      },
+      {
+       "model": "Claude Opus 5 (Max)",
+       "from": 20,
+       "to": 25,
+       "delta": 5
+      },
+      {
+       "model": "MiniMax-M4",
+       "from": 13,
+       "to": 17,
+       "delta": 4
+      },
+      {
+       "model": "Muse Wonder Full (Max)",
+       "from": 15,
+       "to": 19,
+       "delta": 4
+      },
+      {
+       "model": "Claude Sonnet 5.5 (High)",
+       "from": 16,
+       "to": 20,
+       "delta": 4
+      },
+      {
+       "model": "Gemini 4 Carbon (High)",
+       "from": 7,
+       "to": 11,
+       "delta": 4
+      },
+      {
+       "model": "GPT-6.1 Sol (Max)",
+       "from": 10,
+       "to": 14,
+       "delta": 4
+      },
+      {
+       "model": "Gemini 4 Hydrogen (xHigh)",
+       "from": 17,
+       "to": 21,
+       "delta": 4
+      },
+      {
+       "model": "GPT-6.1 Terra (Max)",
+       "from": 19,
+       "to": 23,
+       "delta": 4
+      }
+     ],
+     "unranked": [
+      {
+       "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
+       "from": null,
+       "to": 22
+      }
+     ]
+    },
+    "document": {
+     "added": [
+      "Claude Fable 5.2 (Max)",
+      "GPT-6.3 Astra (Max)",
+      "Kimi K3 (Max)"
+     ],
+     "removed": [
+      "Claude Sonnet 4.5 (20250929)",
+      "Kimi K2.6",
+      "Muse Spark"
+     ],
+     "moved": [
+      {
+       "model": "Gemini 3.6 Flash (High)",
+       "from": 25,
+       "to": 28,
+       "delta": 3
+      },
+      {
+       "model": "Grok 4.5",
+       "from": 27,
+       "to": 30,
+       "delta": 3
+      },
+      {
+       "model": "GPT-5.6 Terra (xHigh)",
+       "from": 17,
+       "to": 20,
+       "delta": 3
+      },
+      {
+       "model": "Gemini 3.5 Flash (High)",
+       "from": 22,
+       "to": 25,
+       "delta": 3
+      },
+      {
+       "model": "Gemini 3.5 Flash (Medium)",
+       "from": 23,
+       "to": 26,
+       "delta": 3
+      },
+      {
+       "model": "Gemini 3.8 Flash (High)",
+       "from": 9,
+       "to": 12,
+       "delta": 3
+      },
+      {
+       "model": "Gemini 3.7 Flash (High)",
+       "from": 13,
+       "to": 10,
+       "delta": -3
+      },
+      {
+       "model": "Muse Spark 1.1",
+       "from": 21,
+       "to": 24,
+       "delta": 3
+      },
+      {
+       "model": "Claude Sonnet 5 (High)",
+       "from": 24,
+       "to": 27,
+       "delta": 3
+      },
+      {
+       "model": "GPT-5.6 Luna (xHigh)",
+       "from": 26,
+       "to": 29,
+       "delta": 3
+      },
+      {
+       "model": "Claude Opus 4.7 (High)",
+       "from": 6,
+       "to": 8,
+       "delta": 2
+      },
+      {
+       "model": "Claude Opus 4.5 (20251101)",
+       "from": 19,
+       "to": 21,
+       "delta": 2
+      },
+      {
+       "model": "Muse Spark 1.3 (Max)",
+       "from": 16,
+       "to": 18,
+       "delta": 2
+      },
+      {
+       "model": "GPT-5.6 Sol (xHigh)",
+       "from": 12,
+       "to": 14,
+       "delta": 2
+      },
+      {
+       "model": "Claude Opus 4.8",
+       "from": 20,
+       "to": 22,
+       "delta": 2
+      }
+     ]
+    },
+    "image-edit": {
+     "added": [
+      "Muse Image 2",
+      "Qwen-Image-3.5"
+     ],
+     "removed": [
+      "Grok Imagine Image",
+      "UNI-1.1"
+     ],
+     "moved": [
+      {
+       "model": "Grok Imagine Image 2.0 (20260801)",
+       "from": 10,
+       "to": 13,
+       "delta": 3
+      },
+      {
+       "model": "ChatGPT Image Latest (High Fidelity, 20251216)",
+       "from": 19,
+       "to": 21,
+       "delta": 2
+      },
+      {
+       "model": "MAI-Image-2.5",
+       "from": 14,
+       "to": 16,
+       "delta": 2
+      },
+      {
+       "model": "MAI-Image-2.6",
+       "from": 9,
+       "to": 11,
+       "delta": 2
+      },
+      {
+       "model": "Qwen-Image-2.1",
+       "from": 24,
+       "to": 26,
+       "delta": 2
+      },
+      {
+       "model": "Reve 2.0",
+       "from": 25,
+       "to": 27,
+       "delta": 2
+      },
+      {
+       "model": "Seedream 5.0 Pro",
+       "from": 16,
+       "to": 18,
+       "delta": 2
+      },
+      {
+       "model": "Gemini 3 Pro Image Preview (nano-banana-pro)",
+       "from": 21,
+       "to": 23,
+       "delta": 2
+      },
+      {
+       "model": "Gemini Nano Banana 2.1",
+       "from": 12,
+       "to": 14,
+       "delta": 2
+      },
+      {
+       "model": "Gemini 3 Pro Image (nano-banana-pro, 2K)",
+       "from": 18,
+       "to": 20,
+       "delta": 2
+      },
+      {
+       "model": "Grok Imagine Image (Quality, 20260519)",
+       "from": 17,
+       "to": 19,
+       "delta": 2
+      },
+      {
+       "model": "Ideogram 4.5",
+       "from": 27,
+       "to": 29,
+       "delta": 2
+      },
+      {
+       "model": "Reve 2.1",
+       "from": 22,
+       "to": 24,
+       "delta": 2
+      },
+      {
+       "model": "Muse Image",
+       "from": 15,
+       "to": 17,
+       "delta": 2
+      },
+      {
+       "model": "MiniMax H3-Image",
+       "from": 26,
+       "to": 28,
+       "delta": 2
+      }
+     ]
+    },
+    "image-to-video": {
+     "added": [
+      "Dreamina Seedance 2.6 (720p)",
+      "Muse Video 2"
+     ],
+     "removed": [
+      "Kling 2.5 Turbo (1080p)",
+      "Kling 2.6 Pro"
+     ],
+     "moved": [
+      {
+       "model": "Grok Imagine Video 1.5 (720p)",
+       "from": 11,
+       "to": 14,
+       "delta": 3
+      },
+      {
+       "model": "kling-4.0-20261103",
+       "from": 2,
+       "to": 5,
+       "delta": 3
+      },
+      {
+       "model": "Veo 3.1 Fast (Audio, 1080p)",
+       "from": 20,
+       "to": 22,
+       "delta": 2
+      },
+      {
+       "model": "Veo 3.1 (Audio)",
+       "from": 16,
+       "to": 18,
+       "delta": 2
+      },
+      {
+       "model": "Wan 2.6",
+       "from": 26,
+       "to": 28,
+       "delta": 2
+      },
+      {
+       "model": "Gemini Omni 1.1 Flash",
+       "from": 5,
+       "to": 7,
+       "delta": 2
+      },
+      {
+       "model": "Seedance 1.5 Pro",
+       "from": 27,
+       "to": 29,
+       "delta": 2
+      },
+      {
+       "model": "Grok Imagine Video (720p)",
+       "from": 15,
+       "to": 17,
+       "delta": 2
+      },
+      {
+       "model": "HiDream-O1-Video-1.0",
+       "from": 10,
+       "to": 12,
+       "delta": 2
+      },
+      {
+       "model": "SkyReels V4",
+       "from": 8,
+       "to": 10,
+       "delta": 2
+      },
+      {
+       "model": "Wan 2.7",
+       "from": 14,
+       "to": 16,
+       "delta": 2
+      },
+      {
+       "model": "Veo 3.1 (Audio, 1080p)",
+       "from": 17,
+       "to": 19,
+       "delta": 2
+      },
+      {
+       "model": "Wan 3.0",
+       "from": 6,
+       "to": 8,
+       "delta": 2
+      },
+      {
+       "model": "HappyHorse 1.0",
+       "from": 13,
+       "to": 15,
+       "delta": 2
+      },
+      {
+       "model": "Veo 3 (Audio)",
+       "from": 23,
+       "to": 25,
+       "delta": 2
+      }
+     ]
+    },
+    "image-to-webdev": {
+     "added": [
+      "GLM-5.4 (Max)",
+      "GPT-6.2 Astra (Max)",
+      "GPT-6.2 Sol (Max)",
+      "GPT-6.3 Astra (Max)",
+      "Kimi K3.2 Flash (Max)",
+      "MiniMax-M4"
+     ],
+     "removed": [
+      "Claude Opus 4.7 (High)",
+      "GLM-5.3-Flash",
+      "GPT-6 Luna (Max)",
+      "Inkling 2 Small",
+      "Kimi K3 (Max)",
+      "Qwen3.8-27B"
+     ],
+     "moved": [
+      {
+       "model": "Grok 4.7 (xHigh)",
+       "from": 22,
+       "to": 30,
+       "delta": 8
+      },
+      {
+       "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
+       "from": 16,
+       "to": 24,
+       "delta": 8
+      },
+      {
+       "model": "Muse Spark 1.3 (Max)",
+       "from": 11,
+       "to": 18,
+       "delta": 7
+      },
+      {
+       "model": "MiMo-V2.6-Pro",
+       "from": 21,
+       "to": 27,
+       "delta": 6
+      },
+      {
+       "model": "Hy4",
+       "from": 13,
+       "to": 19,
+       "delta": 6
+      },
+      {
+       "model": "Gemini 3.7 Flash (High)",
+       "from": 19,
+       "to": 25,
+       "delta": 6
+      },
+      {
+       "model": "Grok 4.6 (High)",
+       "from": 17,
+       "to": 23,
+       "delta": 6
+      },
+      {
+       "model": "Claude Fable 5 (High)",
+       "from": 14,
+       "to": 20,
+       "delta": 6
+      },
+      {
+       "model": "Muse Spark 1.3 (xHigh)",
+       "from": 20,
+       "to": 26,
+       "delta": 6
+      },
+      {
+       "model": "GPT-6.1 Terra (Max)",
+       "from": 6,
+       "to": 12,
+       "delta": 6
+      },
+      {
+       "model": "Claude Opus 5 (Max)",
+       "from": 8,
+       "to": 14,
+       "delta": 6
+      },
+      {
+       "model": "Qwen3.8-Max",
+       "from": 15,
+       "to": 21,
+       "delta": 6
+      },
+      {
+       "model": "Gemini 3.8 Flash (High)",
+       "from": 24,
+       "to": 29,
+       "delta": 5
+      },
+      {
+       "model": "GPT-6.1 Sol (Max)",
+       "from": 5,
+       "to": 10,
+       "delta": 5
+      },
+      {
+       "model": "Qwen3.8-Max (0902)",
+       "from": 10,
+       "to": 15,
+       "delta": 5
+      }
+     ]
+    },
+    "text": {
+     "added": [
+      "Claude Opus 5.6 (Medium)",
+      "Claude Sonnet 5.6 (Medium)",
+      "GPT-6.3 Astra (Max)",
+      "Gemini Helium (xHigh)"
+     ],
+     "removed": [
+      "Claude Opus 4.8 (High)",
+      "GPT-6.1 Sol (Max)",
+      "Gemini 3.6 Flash (High)",
+      "Kimi K3.1 Pro (Max)"
+     ],
+     "moved": [
+      {
+       "model": "Claude Opus 4.7",
+       "from": 14,
+       "to": 19,
+       "delta": 5
+      },
+      {
+       "model": "Muse Spark 1.1",
+       "from": 16,
+       "to": 21,
+       "delta": 5
+      },
+      {
+       "model": "Gemini 4 Hydrogen (xHigh)",
+       "from": 17,
+       "to": 12,
+       "delta": -5
+      },
+      {
+       "model": "Gemini 3.1 Pro Preview",
+       "from": 23,
+       "to": 27,
+       "delta": 4
+      },
+      {
+       "model": "Kimi K3 (Max)",
+       "from": 22,
+       "to": 26,
+       "delta": 4
+      },
+      {
+       "model": "Claude Opus 5 (High)",
+       "from": 19,
+       "to": 23,
+       "delta": 4
+      },
+      {
+       "model": "Gemini 3.7 Flash (High)",
+       "from": 18,
+       "to": 22,
+       "delta": 4
+      },
+      {
+       "model": "Gemini 3 Pro",
+       "from": 24,
+       "to": 28,
+       "delta": 4
+      },
+      {
+       "model": "GPT-5.6 Sol (xHigh)",
+       "from": 25,
+       "to": 29,
+       "delta": 4
+      },
+      {
+       "model": "Muse Spark",
+       "from": 20,
+       "to": 24,
+       "delta": 4
+      },
+      {
+       "model": "Claude Opus 5 (Max)",
+       "from": 21,
+       "to": 25,
+       "delta": 4
+      },
+      {
+       "model": "Qwen3.8-Max",
+       "from": 26,
+       "to": 30,
+       "delta": 4
+      },
+      {
+       "model": "Claude Opus 4.6",
+       "from": 13,
+       "to": 16,
+       "delta": 3
+      },
+      {
+       "model": "Muse Spark 1.2 (xHigh)",
+       "from": 15,
+       "to": 18,
+       "delta": 3
+      },
+      {
+       "model": "Claude Opus 5.5 (High)",
+       "from": 5,
+       "to": 8,
+       "delta": 3
+      }
+     ]
+    },
+    "text-to-image": {
+     "added": [
+      "Muse Image 2",
+      "Qwen-Image-3.5"
+     ],
+     "removed": [
+      "MAI-Image-2",
+      "UNI-1.1"
+     ],
+     "moved": [
+      {
+       "model": "MAI-Image-2.5",
+       "from": 18,
+       "to": 20,
+       "delta": 2
+      },
+      {
+       "model": "MAI-Image-2.6",
+       "from": 8,
+       "to": 10,
+       "delta": 2
+      },
+      {
+       "model": "Qwen-Image-2.1",
+       "from": 24,
+       "to": 26,
+       "delta": 2
+      },
+      {
+       "model": "Reve 2.0",
+       "from": 14,
+       "to": 16,
+       "delta": 2
+      },
+      {
+       "model": "Qwen-Image-3.0-Pro",
+       "from": 17,
+       "to": 19,
+       "delta": 2
+      },
+      {
+       "model": "Seedream 5.0 Pro",
+       "from": 20,
+       "to": 22,
+       "delta": 2
+      },
+      {
+       "model": "Ideogram 4.0 (Quality)",
+       "from": 26,
+       "to": 28,
+       "delta": 2
+      },
+      {
+       "model": "Gemini 3 Pro Image Preview (nano-banana-pro)",
+       "from": 23,
+       "to": 25,
+       "delta": 2
+      },
+      {
+       "model": "Seedream 5.5",
+       "from": 12,
+       "to": 14,
+       "delta": 2
+      },
+      {
+       "model": "Qwen-Image-2.0-Pro (2026-06-22)",
+       "from": 27,
+       "to": 29,
+       "delta": 2
+      },
+      {
+       "model": "Gemini Nano Banana 2.1",
+       "from": 10,
+       "to": 12,
+       "delta": 2
+      },
+      {
+       "model": "Gemini 3 Pro Image (nano-banana-pro, 2K)",
+       "from": 21,
+       "to": 23,
+       "delta": 2
+      },
+      {
+       "model": "Reve 2.1",
+       "from": 11,
+       "to": 13,
+       "delta": 2
+      },
+      {
+       "model": "Muse Image",
+       "from": 15,
+       "to": 17,
+       "delta": 2
+      },
+      {
+       "model": "MiniMax H3-Image",
+       "from": 25,
+       "to": 27,
+       "delta": 2
+      }
+     ]
+    },
+    "text-to-video": {
+     "added": [
+      "Dreamina Seedance 2.6 (720p)",
+      "Muse Video 2"
+     ],
+     "removed": [
+      "PixVerse V5.6",
+      "Runway Gen-4.5"
+     ],
+     "moved": [
+      {
+       "model": "Muse Video",
+       "from": 9,
+       "to": 13,
+       "delta": 4
+      },
+      {
+       "model": "MiniMax H3",
+       "from": 11,
+       "to": 14,
+       "delta": 3
+      },
+      {
+       "model": "Veo 3.1 Fast (Audio, 1080p)",
+       "from": 18,
+       "to": 20,
+       "delta": 2
+      },
+      {
+       "model": "Veo 3.1 (Audio)",
+       "from": 15,
+       "to": 17,
+       "delta": 2
+      },
+      {
+       "model": "Wan 2.6",
+       "from": 24,
+       "to": 26,
+       "delta": 2
+      },
+      {
+       "model": "Gemini Omni 1.1 Flash",
+       "from": 2,
+       "to": 4,
+       "delta": 2
+      },
+      {
+       "model": "Seedance 1.5 Pro",
+       "from": 25,
+       "to": 27,
+       "delta": 2
+      },
+      {
+       "model": "Grok Imagine Video (720p)",
+       "from": 21,
+       "to": 23,
+       "delta": 2
+      },
+      {
+       "model": "SkyReels V4",
+       "from": 10,
+       "to": 12,
+       "delta": 2
+      },
+      {
+       "model": "Veo 3",
+       "from": 26,
+       "to": 28,
+       "delta": 2
+      },
+      {
+       "model": "Wan 2.7",
+       "from": 23,
+       "to": 25,
+       "delta": 2
+      },
+      {
+       "model": "Veo 3.1 (Audio, 1080p)",
+       "from": 16,
+       "to": 18,
+       "delta": 2
+      },
+      {
+       "model": "Wan 3.0",
+       "from": 8,
+       "to": 10,
+       "delta": 2
+      },
+      {
+       "model": "HappyHorse 1.0",
+       "from": 13,
+       "to": 15,
+       "delta": 2
+      },
+      {
+       "model": "Veo 3 (Audio)",
+       "from": 22,
+       "to": 24,
+       "delta": 2
+      }
+     ]
+    },
+    "video-edit": {
+     "added": [
+      "Dreamina Seedance 2.6 (720p)",
+      "Muse Video 2"
+     ],
+     "removed": [],
+     "moved": [
+      {
+       "model": "Gemini Omni Flash",
+       "from": 4,
+       "to": 7,
+       "delta": 3
+      },
+      {
+       "model": "Dreamina Seedance 2.0 (720p)",
+       "from": 6,
+       "to": 9,
+       "delta": 3
+      },
+      {
+       "model": "Gemini Omni 1.2 Flash",
+       "from": 3,
+       "to": 6,
+       "delta": 3
+      },
+      {
+       "model": "Dreamina Seedance 2.5 (720p)",
+       "from": 2,
+       "to": 4,
+       "delta": 2
+      },
+      {
+       "model": "Grok Imagine Video",
+       "from": 10,
+       "to": 12,
+       "delta": 2
+      },
+      {
+       "model": "Kling O1 Pro",
+       "from": 11,
+       "to": 13,
+       "delta": 2
+      },
+      {
+       "model": "Wan 3.0",
+       "from": 1,
+       "to": 3,
+       "delta": 2
+      },
+      {
+       "model": "HappyHorse 1.0",
+       "from": 8,
+       "to": 10,
+       "delta": 2
+      },
+      {
+       "model": "Runway Gen-4 Aleph",
+       "from": 12,
+       "to": 14,
+       "delta": 2
+      },
+      {
+       "model": "Kling O3 Pro",
+       "from": 9,
+       "to": 11,
+       "delta": 2
+      },
+      {
+       "model": "SkyReels V4",
+       "from": 7,
+       "to": 8,
+       "delta": 1
+      }
+     ]
+    },
+    "vision": {
+     "added": [
+      "GPT-6.3 Astra (Max)",
+      "Kimi K3 (Max)",
+      "Muse Wonder (Max)"
+     ],
+     "removed": [
+      "Gemini 3.6 Flash (High)",
+      "Grok 4.5",
+      "Muse Spark 1.1"
+     ],
+     "moved": [
+      {
+       "model": "GPT-6 Astra (Max)",
+       "from": 28,
+       "to": 21,
+       "delta": -7
+      },
+      {
+       "model": "Muse Spark 1.3 (xHigh)",
+       "from": 13,
+       "to": 19,
+       "delta": 6
+      },
+      {
+       "model": "Gemini 3.5 Flash (High)",
+       "from": 25,
+       "to": 30,
+       "delta": 5
+      },
+      {
+       "model": "Muse Spark 1.2 (xHigh)",
+       "from": 10,
+       "to": 14,
+       "delta": 4
+      },
+      {
+       "model": "Claude Opus 4.8 (High)",
+       "from": 19,
+       "to": 23,
+       "delta": 4
+      },
+      {
+       "model": "Claude Opus 4.7",
+       "from": 3,
+       "to": 7,
+       "delta": 4
+      },
+      {
+       "model": "Gemini 3.7 Flash (High)",
+       "from": 7,
+       "to": 11,
+       "delta": 4
+      },
+      {
+       "model": "Qwen3.8-Max",
+       "from": 6,
+       "to": 10,
+       "delta": 4
+      },
+      {
+       "model": "Claude Opus 4.6",
+       "from": 9,
+       "to": 12,
+       "delta": 3
+      },
+      {
+       "model": "Gemini 3.1 Pro Preview",
+       "from": 26,
+       "to": 29,
+       "delta": 3
+      },
+      {
+       "model": "Gemini 3.5 Flash (Medium)",
+       "from": 23,
+       "to": 26,
+       "delta": 3
+      },
+      {
+       "model": "Gemini 3.8 Flash (High)",
+       "from": 12,
+       "to": 9,
+       "delta": -3
+      },
+      {
+       "model": "GPT-6.1 Sol (Max)",
+       "from": 14,
+       "to": 17,
+       "delta": 3
+      },
+      {
+       "model": "Gemini 3 Pro",
+       "from": 15,
+       "to": 18,
+       "delta": 3
+      },
+      {
+       "model": "Muse Spark 1.3 (Max)",
+       "from": 18,
+       "to": 15,
+       "delta": -3
+      }
+     ]
+    }
+   }
   },
   "aa": {
    "added": [],
@@ -33,8 +1166,8 @@
   }
  },
  "summary": {
-  "added": 5,
-  "removed": 1,
-  "moved": 0
+  "added": 42,
+  "removed": 36,
+  "moved": 161
  }
 }

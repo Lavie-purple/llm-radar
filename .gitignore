@@ -19,6 +19,9 @@ node_modules/
 Thumbs.db
 desktop.ini
 
+# ── LMArena 官方页 HTML（grab_lmarena.js 每轮重抓的中间产物，约 10MB）──
+data/_lmarena_pages/
+
 # ── 临时文件 ───────────────────────────────────────────
 *.tmp
 *.bak

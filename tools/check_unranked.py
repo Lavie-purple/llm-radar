@@ -223,42 +223,72 @@ def main():
     check('if not any(m.get("model_id") for m in models):' in ls_src,
           'llm-stats 保留 model_id 闸门（空数据不覆盖旧文件）')
 
-    # ⑨ LMArena 2026-12-10 改版：agent 主指标换 Agent Index、openrouter_id 下线。
-    # 用注入夹具直接测 build_row 的语义，不依赖当天源站恰好有这些字段。
+    # ⑨ LMArena 2026-12-30 起改用官方站 arena.ai（镜像 IP 被封 + 官方改版）：
+    # * Elo 榜映射 rating / ratingUpper·Lower / rankUpper·Lower / 价格 / 许可证
+    # * agent 榜官方只给 Agent Arena Index（积分），不再有净改善度；两块数据按
+    #   contenderName 对齐（snapshot.rows 有名字/厂牌/价格，entries 有 indexScore）
     fm_spec = importlib.util.spec_from_file_location(
         'fetch_lmarena_probe', os.path.join(TOOLS, 'fetch_lmarena.py'))
     fm = importlib.util.module_from_spec(fm_spec)
     fm_spec.loader.exec_module(fm)
-    fixture_agent = {
-        'rank': 1, 'model': 'X', 'score_val': 1432, 'score_ci': 37,
-        'netImprovement_val': 33.17, 'netImprovement_ci': 3.67,
-        'detail_slug': 'anthropic--claude-fable-5.2', 'openrouter_id': None,
+
+    fixture_elo = {
+        'rank': 1, 'rankUpper': 1, 'rankLower': 4,
+        'modelDisplayName': 'GPT X (Max)', 'modelKey': 'gpt-x-max-abcd',
+        'rating': 1550.81, 'ratingUpper': 1560.64, 'ratingLower': 1540.98,
+        'votes': 5000, 'modelOrganization': 'OpenAI', 'license': 'Proprietary',
+        'inputPricePerMillion': 8, 'outputPricePerMillion': 40, 'contextLength': 1000000,
     }
-    row = fm.build_row(fixture_agent, 'agent', {'anthropic/claude-fable-5.2'})
-    check(row['score'] == 33.17 and row['scoreCi'] == 3.67,
-          'agent 榜主指标取净改善度（不是被放大成三位数的 Agent Index）',
-          'score=%s' % row['score'])
-    check(row.get('extra', {}).get('agentIndex') == 1432,
-          'agent 榜把 Agent Index 存进 extra（信息不丢）')
-    check(row.get('openrouterId') == 'anthropic/claude-fable-5.2',
-          'openrouterId 由 detailSlug 精确推导（只认 id 白名单）')
-    # 只补空位：源站哪天恢复 openrouter_id，不能被推导值覆盖
-    fixture_keep = dict(fixture_agent, openrouter_id='vendor/original-id')
-    row_keep = fm.build_row(fixture_keep, 'agent', {'anthropic/claude-fable-5.2'})
-    check(row_keep['openrouterId'] == 'vendor/original-id',
-          '推导不覆盖源站已有的 openrouterId（只补空位）')
-    # 白名单外的 slug 不能凭空造链接（防模糊匹配）
-    row_miss = fm.build_row(
-        dict(fixture_agent, detail_slug='foo--not-in-or'), 'agent',
-        {'anthropic/claude-fable-5.2'})
-    check(not row_miss.get('openrouterId'),
-          'OpenRouter 白名单外的模型不造链接（精确 id 对齐，非模糊匹配）')
-    # 其它榜仍是 Elo，不能被 agent 逻辑污染
-    row_text = fm.build_row(
-        {'rank': 1, 'model': 'Y', 'score_val': 1527, 'detail_slug': 'x--y'},
-        'text', set())
-    check(row_text['score'] == 1527,
-          '非 agent 榜仍取 score_val（Elo 未被改版逻辑误伤）')
+    row = fm.build_row(fixture_elo, 'text')
+    check(row['score'] == 1551 and row['scoreCi'] == 10 and row['rankSpread'] == '1 4',
+          'Elo 榜映射 rating / 置信区间 / 名次区间（rankUpper 在前）',
+          'score=%s ci=%s spread=%s' % (row['score'], row.get('scoreCi'), row.get('rankSpread')))
+    check(row['license'] == 'proprietary' and fm.build_row(dict(fixture_elo, license='MIT'), 'text')['license'] == 'open',
+          '许可证二值化：Proprietary→proprietary，MIT→open')
+    check(row.get('extra', {}).get('licenseText') == 'Proprietary',
+          '原始许可证名保留在 extra.licenseText（信息不丢）')
+    check(row['detailSlug'] == 'gpt-x-max-abcd' and row.get('context') == 1000000
+          and row.get('priceIn') == 8,
+          'modelKey / contextLength / 价格都进入统一行结构')
+
+    fixture_agent = {
+        'model': 'Claude X (Max)', 'contenderName': 'claude-x-max-1234',
+        'modelOrganization': 'Anthropic', 'license': 'Proprietary',
+        'indexScore': 1440.94, 'indexScoreCiLower': 1415.0, 'indexScoreCiUpper': 1466.0,
+        'rank': 1, 'rankSpread': {'min': 1, 'max': 2}, 'sessions': 15000,
+        'inputPricePerMillion': 8, 'outputPricePerMillion': 40,
+        '_signals': {'task_outcome_explicit': {'rawScore': 0.3431}},
+    }
+    row_a = fm.build_row(fixture_agent, 'agent')
+    check(abs(row_a['score'] - 1440.94) < 0.005 and row_a.get('scoreCi') == 25.5,
+          'agent 榜主指标取 Agent Arena Index（积分）与半宽 CI',
+          'score=%s ci=%s' % (row_a['score'], row_a.get('scoreCi')))
+    check(row_a['rankSpread'] == '1 2' and row_a['detailSlug'] == 'claude-x-max-1234',
+          'agent 榜名次区间与 modelKey 映射正确')
+    check(row_a.get('extra', {}).get('signals', {}).get('task_outcome_explicit') == 0.3431,
+          'agent 榜子信号原始分存进 extra.signals（不丢信息）')
+
+    # 两块数据对齐：给 parse_agent 喂合成 payload，snapshot.rows 与 index entries 必须合并
+    _rows = [{'rank': 1, 'contenderName': 'm1', 'model': 'M One (Max)',
+              'modelOrganization': 'Org', 'license': 'MIT',
+              'rankSpread': {'min': 1, 'max': 1}, 'sessions': 10,
+              'inputPricePerMillion': 1, 'outputPricePerMillion': 2}]
+    _entries = [{'rank': 1, 'contenderName': 'm1', 'modelKey': 'm1',
+                 'indexScore': 1400.0, 'indexScoreCiLower': 1390.0,
+                 'indexScoreCiUpper': 1410.0, 'signals': {}}]
+    _payload = ('"snapshot":{"lastUpdated":"2026-12-28T17:00:00.000Z","rows":' +
+                json.dumps(_rows) + '}"x":0,"entries":' + json.dumps(_entries))
+    try:
+        _merged, _upd = fm.parse_agent(_payload)
+        _m = _merged[0] if _merged else {}
+    except Exception:
+        _m, _upd = {}, None
+    check(_m.get('model') == 'M One (Max)' and _m.get('modelOrganization') == 'Org'
+          and _m.get('indexScore') == 1400.0,
+          'parse_agent 把 snapshot.rows 与 index entries 按 contenderName 合并',
+          '%s' % (_m.get('model'),))
+    check(_upd == '2026-12-28T17:00:00.000Z',
+          'agent 榜 snapshot.lastUpdated 被读出（源站更新时间可追溯）', str(_upd))
 
     print()
     print('无名次核验：%d 项 ／ FAIL %d' % (total, fails))

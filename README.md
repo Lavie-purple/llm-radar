@@ -109,7 +109,7 @@ python tools/run_all.py --no-snapshot --no-selftest --no-health   # 只抓取与
 
 | 源 | 站内规模（源站自述） | 抓取方式 | 备注 |
 |---|---|---|---|
-| **LMArena** | 12 榜 / 342 行 | 第三方中文镜像 `arena.atease.dev` 的 RSC payload | 官方无公开 API，这是目前唯一的自动通道。2026-11-14 起出现「预览版有 Elo、无正式名次」的记录，抓取器留档、合成层跳过（见「已知陷阱」） |
+| **LMArena** | 12 榜 / 344 行（每榜 Top30） | **官方站 `arena.ai`**：本地真实 Chrome（Playwright，独立配置 `%LOCALAPPDATA%\llm-radar\arena-profile`）过 Cloudflare 挑战抓 12 个榜页 HTML → 解析页面内嵌 RSC payload（`tools/grab_lmarena.js` + `fetch_lmarena.py --pages-dir`） | 2026-12-30 起从第三方镜像 `arena.atease.dev`（自 12-20 对本站 IP 返 403）切回官方直抓。官方 agent 榜主指标为 **Agent Arena Index**（积分制），旧的「净改善度 %」字段官方已下线 |
 | **Artificial Analysis** | 288 模型 | `leaderboards/models` 页面内嵌 RSC payload | 免 API key；官方 API 需付费 key。2026-10-27 起明细 benchmark 字段（HLE/GPQA/CritPt/LCR/MMMU-Pro/IFBench/GDPval/Terminal-Bench 等 17 个）从 payload 下线，只余 Intelligence Index + AA-Omniscience + 价格/速度，相关对照列已删 |
 | **llm-stats** | 448 模型 / 46 分类 | 站点内嵌数据 | 四个源里**唯一提供模型发布日期**（`release_date`，446/448 有值）的源，「新」标识完全依赖它 |
 | **LiveBench** | 35 模型 / 7 类 | `livebench.ai` 2.0 静态文件 `data/<release>/`（release 列表解自站点 JS bundle）；旧 release 走 GitHub raw | 2026-10-23 升级 2.0：类别整套更换、Overall 改加权平均，详见下文「LiveBench 2.0」 |
@@ -118,14 +118,14 @@ python tools/run_all.py --no-snapshot --no-selftest --no-health   # 只抓取与
 
 - 6 大类 / 17 子类（chat 4、general 5、code 2、agent 1、image 2、video 3）
 - 每个子类收录前 **30** 名
-- **模型库 189 个**，其中开源 28 个、覆盖 ≥3 个榜的 52 个
-- 其中 **120 个进入矩阵** —— 入选条件是**覆盖 ≥2 个榜，或在单榜排进前 10**；
-  其余 69 个只在「大类详情」视图里按子类出现
-- 矩阵 120 × 17 = **2040 格**，有值 386 格、空位 1654 格（**填充率 18.9%**）。
+- **模型库 193 个**，其中开源 27 个、覆盖 ≥3 个榜的 53 个
+- 其中 **119 个进入矩阵** —— 入选条件是**覆盖 ≥2 个榜，或在单榜排进前 10**；
+  其余 74 个只在「大类详情」视图里按子类出现
+- 矩阵 119 × 17 = **2023 格**，有值 388 格、空位 1635 格（**填充率 19.2%**）。
   空位多是正常的 —— 不是每个模型都参加了每一个榜
-- **「新」标识**（窗口 **30 天**）：矩阵里 **6 行**亮标；有发布日期的 65 行、无日期的 55 行。
-  各窗口的亮标数也由 `stat_app.py` 一并打印（14 天 0 行 / **30 天 6 行** / 45 天 12 行 /
-  60 天 15 行 / 90 天 23 行）—— 换窗口前先看这组数，别凭感觉调
+- **「新」标识**（窗口 **30 天**）：矩阵里 **11 行**亮标；有发布日期的 68 行、无日期的 51 行。
+  各窗口的亮标数也由 `stat_app.py` 一并打印（14 天 6 行 / **30 天 11 行** / 45 天 16 行 /
+  60 天 19 行 / 90 天 26 行）—— 换窗口前先看这组数，别凭感觉调
 
 **单源子类 10 个**（分歧度必然为空）：
 图生网页、文生图、图像编辑、文生视频、图生视频、视频编辑，
@@ -563,7 +563,10 @@ node tools/check_deploy.js --wait=120
 - **同名不同实体不会自动合并。** 矩阵里存在同显示名、不同 id 的条目（例如 `qwen3.8` 覆盖 10 榜、
   `qwen3.8.27b` 覆盖 4 榜，二者都显示为「Qwen 3.8」，只有后者带「新」标识）。
   这是归一化规则的既有边界（`27B` 是参数量，不是版本号），排查时需要人工比对。
-- **LMArena 数据取自第三方镜像**（`arena.atease.dev`），非官方站。
+- **LMArena 数据取自官方站 `arena.ai`**（2026-12-30 起；此前为第三方镜像 `arena.atease.dev`）。
+  官方站有 Cloudflare 挑战，curl/urllib 拿不到内容，必须由本地真实 Chrome 先抓页面 HTML；
+  因此每日批处理（`tools/run_daily.bat`）会先跑 `grab_lmarena.js` 再跑 `run_all.py --lmarena-pages`。
+  本机没装 Chrome / 配置里 cf_clearance 已失效（换出口 IP）时 LMArena 会抓取失败并以 stale 显示。
 - **LiveBench 2026-10-23 升级 2.0，站点整个重做**（`fetch_livebench.py` 已重写适配）：
   旧静态文件从主站下架（404），新数据在 `data/<release>/` 下，release 列表解自站点 JS bundle；
   类别整套更换（新增 Long Agentic / Browser / Research / Design，**Instruction Following 与
@@ -587,7 +590,22 @@ node tools/check_deploy.js --wait=120
   代价：llm-stats 主源的几个子类（指令遵循 / 推理 / 数学 / 幻觉控制）以及「新」标识的发布日期仍是 12-01 的。
   等 API 恢复后重跑整条管道即可四源齐平 —— 届时快照链会自然接上。
   `run_all.py` 的四源全绿护栏**没有**为这次放宽（`chain_ok` 原样保留），本次只是用 `--only` 缩小了 results 集合。
-- **2026-12-10 LMArena 镜像站两处改版**（`arena.atease.dev`，均已适配 + 守卫）：
+- **2026-12-30 LMArena 切回官方站 `arena.ai`**（旧镜像 `arena.atease.dev` 自 12-20 对本机出口 IP
+  一律 403，换节点/换 UA/浏览器直连均无解；换台湾节点后官方站可直连）：
+  ① 网页是 Next.js RSC，榜单数据在 `self.__next_f.push(...)` 里，`fetch_lmarena.py` 重写为解析官方结构；
+  ② 11 个 Elo 榜字段 `ranking/entries[]` 取 `rating`（取整）、半宽 CI、`rankUpper/rankLower`（小 大）、
+  `votes`、`contextLength`（数值）、`license`（**具体许可证名**，二值化 open/proprietary，原名存 `extra.licenseText`）；
+  ③ **agent 榜主指标官方已换成 Agent Arena Index**（积分制 1200~1500，榜首 Claude Fable 5.2 (Max) 1440.9），
+  官方页不再提供旧「净改善度 %」字段，页面 headline/列单位改成 `index`；`snapshot.rows` 与带 `indexScore`
+  的 `entries` 按 `contenderName` 对齐合并，子信号原始分存 `extra.signals`；
+  ④ 官方不再有 `openrouter_id`/`detail_slug`，卡片「去试 · OpenRouter」链接消失（`openrouterId` 恒为 null），
+  「榜单详情」改指官方模型页 `https://arena.ai/<榜路径>/models/<modelKey>`；官方无 country；
+  ⑤ 出口 IP 换节点/被封时用 `node tools/grab_lmarena.js --headed` 人工过挑战一次即可续上。
+  ⚠️ **教训**：不要复制用户日常 Chrome 的配置目录去跑——Chrome v20 (App-Bound) 加密的 Cookie
+  换目录解不开会被直接删除（本次事故把用户 2843 条 Cookie 清空、密码库未动，需重新登录各站）；
+  抓取专用配置放 `%LOCALAPPDATA%\llm-radar\arena-profile`，且 Playwright 必须去掉默认的
+  `--no-sandbox` 并用真实 Chrome 版本 UA，否则带着 cf_clearance 也会被重新挑战。
+- **2026-12-10 LMArena 镜像站两处改版**（`arena.atease.dev`，均已适配 + 守卫；**镜像通道已于 12-30 停用**）：
   ① **agent 榜主指标从「净改善度」换成「Agent Index」**（表头 Net Improvement → Agent Index，
   `score_val` 由 33.17 变成 1432 这类积分）。净改善度没删，挪到 `netImprovement_val`，
   经全榜 76 条验证与 rank 严格单调。本页 agent 维沿用「净改善度」口径以保历史可比，

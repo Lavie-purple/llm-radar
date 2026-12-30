@@ -2,10 +2,10 @@
  "source": {
   "name": "artificialanalysis.ai",
   "url": "https://artificialanalysis.ai/leaderboards/models",
-  "note": "解析自页面内嵌 RSC payload，未使用官方 API（免 key）。Intelligence Index 版本请以站方标注为准。",
+  "note": "解析自页面内嵌 RSC payload，未使用官方 API（免 key）。Intelligence Index 版本请以站方标注为准。本次经浏览器应急通道抓取（本机代理 502），解析口径相同。",
   "licenseNote": "isOpenWeights 字段区分开放权重与闭源；官方另有 Openness Index。"
  },
- "fetchedAt": "2026-12-30T18:29:09+08:00",
+ "fetchedAt": "2026-12-30T19:57:56+08:00",
  "count": 320,
  "coverage": {
   "intelligenceIndex": 105,

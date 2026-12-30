@@ -115,13 +115,15 @@ CATEGORIES = [
     {
         "key": "agent", "label": "Agent 智能体", "sub": "一个完成的任务",
         "tolerance": "零容忍", "toleranceNote": "自主执行出错代价最高",
-        "headline": {"source": "lmarena", "board": "agent", "label": "净改善度 Net Improvement",
-                     "unit": "pct",
-                     "note": "相比基线模型在复杂多步规划 / 工具调用 / 浏览器自动化上的解决成功率提升幅度，可为负。"},
+        "headline": {"source": "lmarena", "board": "agent", "label": "Agent Arena Index",
+                     "unit": "index",
+                     "note": "官方 Arena Agent 主指标：3 项用户反馈信号 + 6 项工具使用信号合成的积分制指数（越高越好，非百分数）。"
+                             "2026-12 源站改版后不再提供旧的「净改善度 %」字段，只能以 Agent Index 为口径。"},
         "subcats": [
             {"key": "agent.work", "label": "真实工作任务", "primary": "lmarena", "tolerance": "零容忍",
              "question": "交给它一个完整任务，能否自主跑完",
-             "cols": [("lmarena", "agent", "净改善度", "pct", ""),
+             "cols": [("lmarena", "agent", "Agent Arena Index", "index",
+                       "积分制（约 1200~1500），非百分数；2026-12 官方改版前的「净改善度 %」已停用"),
                       ("llmstats", "agents", "LLM Stats Score", "score", ""),
                       # LiveBench 2.0 的旗舰套件（官方权重 ×2）：长时程智能体任务，
                       # 与「自主跑完一个任务」对口。旧版 LiveBench 在此子类没有对应列。
@@ -162,7 +164,7 @@ CATEGORIES = [
 # 源元信息
 SOURCE_META = {
     "lmarena":  {"label": "LMArena", "short": "LMArena", "color": "#FF5A1F",
-                 "url": "https://lmarena.ai/", "scale": "12 榜 / 340 行"},
+                 "url": "https://arena.ai/", "scale": "12 榜 / 340 行"},
     "aa":       {"label": "Artificial Analysis", "short": "AA", "color": "#38BDF8",
                  "url": "https://artificialanalysis.ai/", "scale": "272 模型"},
     "llmstats": {"label": "llm-stats", "short": "LLM-Stats", "color": "#A78BFA",
@@ -188,8 +190,6 @@ def num(v):
 #   pct100  —— 已经是 0~100 的百分数，展示时直接加 %
 #   elo / index / score —— 原样展示
 UNIT_FIX = {
-    # LMArena 的 agent 榜 score 直接就是百分数（13.71 表示 13.71%），不是 0~1
-    ("lmarena", "pct"): "pct100",
     # LiveBench 的 overall 与各类别均为 0~100
     ("livebench", "pct"): "pct100",
 }
@@ -239,6 +239,7 @@ def build_lmarena(raw):
                   "unit": v.get('unit'),
                   "label": v.get('label'),
                   "sourceUrl": v.get('sourceUrl'),
+                  "detailBase": v.get('detailBase'),
                   "rows": rows}
     # 不静默：这类记录是源站的产品事件（未定榜），保留在源数据里留档，
     # 但合成层必须明确说清「跳过了几条、为什么」，否则下次变成一整榜无名次
@@ -425,7 +426,13 @@ def main():
                         if r.get('openrouterId'):
                             mm['links'].setdefault('openrouter', 'https://openrouter.ai/' + r['openrouterId'])
                         if r.get('detailSlug'):
-                            mm['links'].setdefault('detail', 'https://arena.atease.dev/models/%s/' % r['detailSlug'])
+                            # 官方站模型详情页：<本榜页面路径>/models/<modelKey>
+                            dbase = b.get('detailBase')
+                            if dbase:
+                                mm['links'].setdefault('detail', dbase + r['detailSlug'])
+                            else:
+                                mm['links'].setdefault('detail',
+                                                       'https://arena.atease.dev/models/%s/' % r['detailSlug'])
                     entry = {"key": skey, "label": label, "unit": unit, "note": note or "",
                              "total": total, "updated": b.get('updated'),
                              "sourceUrl": b.get('sourceUrl'),

@@ -9,6 +9,8 @@
     python tools/run_all.py --only lmarena,aa    # 只跑指定源
     python tools/run_all.py --no-snapshot        # 不存档
     python tools/run_all.py --aa-html data/aa.html   # AA 应急：用浏览器抓的 HTML
+    python tools/run_all.py --only lmarena --lmarena-pages data/_lmarena_pages
+        # LMArena：arena.ai 有 Cloudflare 挑战，先用 node tools/grab_lmarena.js 抓好页面
 """
 
 import argparse
@@ -63,6 +65,9 @@ def main():
     ap.add_argument("--aa-html", default=None,
                     help="AA 应急：把本地 HTML 路径透传给 fetch_aa.py --html-file"
                          "（本机代理 502 时用浏览器抓的页面）")
+    ap.add_argument("--lmarena-pages", default=None,
+                    help="LMArena 页面目录：透传给 fetch_lmarena.py --pages-dir"
+                         "（arena.ai 有 Cloudflare 挑战，先跑 node tools/grab_lmarena.js）")
     args = ap.parse_args()
 
     only = set(x.strip() for x in args.only.split(",")) if args.only else None
@@ -78,6 +83,9 @@ def main():
         # AA 应急通道：显式给路径时透传 --html-file，解析与闸门逻辑不变。
         if name == "aa" and args.aa_html:
             extra += ["--html-file", args.aa_html]
+        # LMArena：显式给页面目录时透传 --pages-dir，解析与闸门逻辑不变。
+        if name == "lmarena" and args.lmarena_pages:
+            extra += ["--pages-dir", args.lmarena_pages]
         t0 = dt.datetime.now()
         code, out, err = run(script, extra)
         dt_s = (dt.datetime.now() - t0).total_seconds()

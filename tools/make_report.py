@@ -51,10 +51,10 @@ def main():
             )
         cards.append((
             "LMArena",
-            "arena.atease.dev（第三方镜像）",
+            "arena.ai（官方站，本地 Chrome 过 Cloudflare 抓页面后解析）",
             f"{lm['stats']['boardCount']} 榜 / {lm['stats']['totalRows']} 行",
-            "license(open/proprietary) · score+CI · votes · rankSpread · 价格 · context<br>"
-            "agent 榜额外含 净改善度 / confirmedSuccess / toolHallucination / costTaskP50 等 7 项",
+            "license(open/proprietary，原名在 extra.licenseText) · score+CI · votes · rankSpread · 价格 · context<br>"
+            "agent 榜主指标为 Agent Arena Index（积分，非百分数）；另含子信号原始分 extra.signals",
             "<table>" + "".join(rows) + "</table>",
         ))
 

@@ -152,24 +152,21 @@ CASES = [
     ('llm-stats 去掉 model_id 闸门（空数据会覆盖旧文件）',
      LS, 'if not any(m.get("model_id") for m in models):',
      'if False:', 'check_unranked.py'),
-    # LMArena 2026-12-10 把 agent 主指标换成 Agent Index（1432 这类积分）；
-    # 退回 score_val 会把三位数渲染成 1432%（selftest 量纲 FAIL）。
-    ('agent 榜退回 Agent Index 当主指标（三位数百分数）',
-     FM, '            score = ni  # 主指标：净改善度（百分数）',
-     '            score = m.get("score_val")  # 退回：Agent Index（积分）',
+    # LMArena 2026-12-30 换成官方 arena.ai：许可证字段从二值变成具体许可证名，
+    # 必须二值化后再落库（否则筛选器全认不出开源/闭源）。
+    ('许可证二值化把所有模型都判成闭源（开源筛选全灭）',
+     FM, '    return "open"',
+     '    return "proprietary"', 'check_unranked.py'),
+    ('agent 榜主指标错取 CI 上界（Agent Index 变成 1466 这类数）',
+     FM, '        score = _num(e.get("indexScore"))',
+     '        score = _num(e.get("indexScoreCiUpper"))', 'check_unranked.py'),
+    ('Elo 名次区间把上下界写反（rankSpread 顺序颠倒）',
+     FM, '        spread = ("%d %d" % (a, b)) if isinstance(a, int) and isinstance(b, int) else None',
+     '        spread = ("%d %d" % (b, a)) if isinstance(a, int) and isinstance(b, int) else None',
      'check_unranked.py'),
-    ('agent 榜丢掉 Agent Index 附加信息（改版后信息丢失）',
-     FM, '        extra["agentIndex"] = m["score_val"]',
-     '        pass  # 丢掉 Agent Index',
-     'check_unranked.py'),
-    ('openrouterId 推导退回名称模糊匹配（白名单外的也造链接）',
-     FM, '        if cand in or_ids:\n            or_id = cand',
-     '        if cand:\n            or_id = cand',
-     'check_unranked.py'),
-    ('openrouterId 推导覆盖源站已有值（不再是只补空位）',
-     FM, '    if not or_id and slug and or_ids:',
-     '    if slug and or_ids:',
-     'check_unranked.py'),
+    ('agent 榜不对齐 snapshot.rows（丢掉模型名/厂牌/许可证）',
+     FM, '        base = dict(by.get(e.get("contenderName")) or {})',
+     '        base = {}', 'check_unranked.py'),
 ]
 
 # 需要联网 + 真浏览器的用例，默认不跑（每次推完手动开一次就够）。

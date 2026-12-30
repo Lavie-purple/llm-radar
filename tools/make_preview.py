@@ -220,9 +220,10 @@ def main():
   </div>
 
   <div class="warn">
-    ⚠️ <b>数据源为第三方镜像</b>（非 LMArena 官方）。其同步自官方默认视图，
-    而官方自 2025-05-16 起 text / vision arena 默认即为 style-controlled。
-    分数绝对值只在<b>同一榜内</b>可比，跨榜（如 Elo 与净改善度）不可比。
+    ⚠️ <b>数据来自 LMArena 官方站 arena.ai</b>（2026-12-30 起由本地浏览器取页面再解析）。
+    官方自 2025-05-16 起 text / vision arena 默认即为 style-controlled。
+    agent 榜主指标为 Agent Arena Index（积分制）。
+    分数绝对值只在<b>同一榜内</b>可比，跨榜（如 Elo 与 Agent Index）不可比。
   </div>
 
   <nav>{"".join(nav)}</nav>

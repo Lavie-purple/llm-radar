@@ -226,7 +226,7 @@
 
   /* 单位口径：
        pct    —— 0~1 的小数（AA 的各评测），展示时 ×100
-       pct100 —— 已经是 0~100 的百分数（LiveBench 各类别、LMArena agent 净改善度）
+       pct100 —— 已经是 0~100 的百分数（LiveBench 各类别等）
        elo / index / score —— 原样
      fmtVal / fmtValRaw 已把 % 并入返回值，所以 unitLabel 恒为空，
      保留这个函数只是为了让调用处读起来一致。 */
@@ -1004,7 +1004,12 @@
         + '大类主指标：' + esc(hl.label) + '</div><div class="hm-list">'
         + top.map(function (r) {
           var vv = r.values[hl.source];
-          return vv ? '<span><b>' + esc(r.name) + '</b> ' + (vv.value > 0 ? '+' : '') + vv.value + '% <em>#' + vv.rank + '</em></span>' : '';
+          if (!vv) return '';
+          // 百分数口径（旧净改善度）加正负号与 %；积分/指数口径原样按单位格式化。
+          var txt = (hl.unit === 'pct' || hl.unit === 'pct100')
+            ? ((vv.value > 0 ? '+' : '') + vv.value + '%')
+            : fmtVal(vv.value, vv.unit);
+          return '<span><b>' + esc(r.name) + '</b> ' + txt + ' <em>#' + vv.rank + '</em></span>';
         }).join('')
         + '</div><p class="hm-note">' + esc(hl.note) + '</p></div>';
     }
@@ -1306,7 +1311,7 @@
     $('footer-gaps').innerHTML =
       '<li>图像 / 视频两个大类<b>只有 LMArena 一个源</b>——AA 的 image / video Elo 是异步加载的，抓不到；llm-stats 的图像/视频榜也是客户端渲染。这两个维度的分歧度全部为空。</li>'
       + '<li>以上单源子类：<b>' + single.map(function (k) { return APP.subcats[k].label; }).join('、') + '</b>。</li>'
-      + '<li>LMArena 数据取自<b>第三方中文镜像</b>（arena.atease.dev），不是官方站。官方无公开 API，这是目前唯一的自动通道。</li>'
+      + '<li>LMArena 数据取自<b>官方站 arena.ai</b>（2026-12-30 起；此前用的第三方镜像 arena.atease.dev 已对本站封 IP）。官方站有 Cloudflare 挑战，由本地真实 Chrome 过挑战后取页面 HTML 再解析，不是直接 HTTP 抓取；agent 维主指标是官方的 Agent Arena Index（积分制，非百分数）。</li>'
       + '<li>LiveBench 的 release 是<b>半年一刷</b>，最新版里没有当季新模型，缺值是正常的。</li>'
       + '<li><b>名次走势是本站自建的。</b>四个源全都只给「当下快照」，没有一个提供跨时间的名次变化；'
       + '页面上的走势线来自对 snapshots/ 的逐日重算。所以它只能从本站开始抓取的那天算起 ——'

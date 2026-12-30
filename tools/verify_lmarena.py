@@ -138,12 +138,13 @@ def main():
     if agent_rows:
         k0 = set(agent_rows[0].get("extra", {}))
         print(f"agent 榜 extra 字段（共 {len(k0)}）：{sorted(k0)}")
-        print("agent 榜前 3：")
+        print("agent 榜前 3（官方 2026-12 改版后主指标为 Agent Arena Index 积分）：")
         for r in agent_rows[:3]:
             ex = r.get("extra", {})
-            print(f"  #{r['rank']} {r['displayName']:<26} 净改善={r['score']} "
-                  f"每任务成本=${ex.get('costTaskP50')} 确认成功率={ex.get('confirmedSuccess')}")
-        check(len(k0) >= 5, f"agent 榜 extra 字段偏少（{len(k0)}），解析可能不全")
+            print(f"  #{r['rank']} {r['displayName']:<26} Agent Index={r['score']:.1f} "
+                  f"子信号={len(ex.get('signals', {}))} 许可证={ex.get('licenseText')}")
+        check("licenseText" in k0 and "signals" in k0,
+              f"agent 榜 extra 字段缺失（{sorted(k0)}），解析可能不全")
 
     # ---- 开源模型头部 ----
     print()

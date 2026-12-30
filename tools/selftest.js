@@ -237,7 +237,7 @@ ok(cardErr === 0, '展开渲染无 NaN/undefined', cardErr + ' 处');
 click('[data-toggle]', { toggle: 'claude-fable-5.1' });
 const fh = panel('matrix');
 ok(fh.indexOf('全部落点') > 0, '卡片含「全部落点」');
-ok(fh.indexOf('OpenRouter') > 0, '卡片含「去试」链接');
+ok(fh.indexOf('榜单详情') > 0, '卡片含「榜单详情」链接（官方站外链）');
 ok(fh.indexOf('$/任务（Agent）') > 0, '卡片含 Agent 每任务成本');
 // 速度项必须「标签说的是秒、值也得是秒」。
 // 曾经错成 <dt>首答 token</dt><dd>1.23 s</dd> —— 标签写 token 值却是秒。
@@ -289,7 +289,9 @@ ok(covBad === 0, '覆盖广度自洽', String(covBad));
 ok(pBad === 0, '主源在自己源列表内', String(pBad));
 
 /* ══════════ 10. 单位口径 ══════════ */
-// 百分数不应超过 100（净改善度允许为负）；指数 0~100；Elo 1000~2000
+// 百分数不应超过 100；指数 0~100；Elo 1000~2000
+// agent 榜 2026-12-30 换官方 arena.ai 后主指标是 Agent Arena Index（约 1200~1500 积分的 index），
+// 不再是 0~100 的百分数；数值范围由 index 分支放行。
 let unitBad = [], fmtBad = [];
 APP.categories.forEach(c => c.subcats.forEach(k => {
   APP.subcats[k].rows.forEach(r => {
@@ -313,14 +315,19 @@ ok(!/\d{3,}\.\d%/.test(gh), '通用能力表无三位数百分数', (gh.match(/\
 click('[data-view]', { view: 'cat', cat: 'agent' });
 const ah = panel('dtable');
 // agent 头条值从数据里取，不写死：写死的数字（曾经是 13.71%）会在每次数据更新后假报。
-// 详情表用 toFixed(1)（fmtVal/pct100），主指标条用裸值，两边分别对。
+// 官方 arena.ai 后主指标是 Agent Arena Index（index 量纲，fmtVal 保留 1 位、不带 %），
+// 详情表与主指标条都用 fmtVal，所以两处都该出现 toFixed(1) 的值、且不得带 % 后缀。
 const agTop = APP.subcats['agent.work'].rows[0];
 const agV = agTop.values[APP.subcats['agent.work'].primary];
-ok(ah.indexOf(agV.value.toFixed(1) + '%') > 0, 'agent 详情表显示头条净改善度（' + agV.value.toFixed(1) + '%）',
-  ah.indexOf(agV.value.toFixed(1) + '%'));
-ok(panel('cathead').indexOf(agV.value + '%') > 0, 'agent 主指标条显示 ' + agV.value + '%',
-  panel('cathead').indexOf(agV.value + '%'));
-ok(!/\d{3,}\.\d%/.test(ah), 'agent 表无三位数百分数', (ah.match(/\d{3,}\.\d%/g) || []).slice(0, 4).join(','));
+ok(agV.unit === 'index', 'agent 头条单位为 index 积分（非百分数）', agV.unit);
+ok(ah.indexOf(agV.value.toFixed(1)) > 0, 'agent 详情表显示 Agent Index（' + agV.value.toFixed(1) + '）',
+  ah.indexOf(agV.value.toFixed(1)));
+ok(panel('cathead').indexOf(agV.value.toFixed(1)) > 0,
+  'agent 主指标条显示 Agent Index ' + agV.value.toFixed(1),
+  panel('cathead').indexOf(agV.value.toFixed(1)));
+ok(!/\d{3,}\.\d%/.test(ah) && !/\d{3,}\.\d%/.test(panel('cathead')),
+  'agent 表与主指标条无三位数百分数',
+  [ah, panel('cathead')].join(' ').match(/\d{3,}\.\d%/g)?.slice(0, 4).join(','));
 click('[data-view]', { view: 'matrix' });
 
 /* ══════════ 11. 名次走势：多天夹具 ══════════
@@ -437,14 +444,18 @@ ok(rail('matrix-note').indexOf('点行在右侧详情栏查看') > 0, '超宽屏
 ok(rail('matrix-note').indexOf('点行展开') < 0, '超宽屏：脚注不再说「展开」');
 scan('超宽屏 详情栏', rail('detailrail'));
 
-// 默认选中 = 过滤后第一行
-const HR_first = HR.APP.models[HR.APP.matrixIds[0]];
-ok(rail('detailrail').indexOf(HR_first.name) > 0, '超宽屏：默认选中列表第一行',
-  HR_first.name);
+// 默认选中 = 列表渲染出来的第一行（按屏幕上真实的行序取，不拿 APP.matrixIds[0] 假代：
+// 矩阵视图会按「覆盖广度 → 最好名次」重排，matrixIds 的顺序不等于渲染顺序）。
+const renderedRows = (mhR.match(/<tr class="[^"]*" data-row="[^"]+"/g) || [])
+  .map(s => (s.match(/data-row="([^"]+)"/) || [])[1]);
+const firstRowId = renderedRows[0];
+const HR_first = HR.APP.models[firstRowId];
+ok(renderedRows.length > 0 && rail('detailrail').indexOf(HR_first.name) > 0,
+  '超宽屏：默认选中列表第一行', HR_first && HR_first.name);
 // 表里恰好一行带 .open 高亮
 ok((mhR.match(/<tr class="open"/g) || []).length === 1, '超宽屏：矩阵恰好高亮一行');
 ok((mhR.match(/<tr class="open"/g) || [])[0] !== undefined
-  && mhR.indexOf('<tr class="open" data-row="' + HR.APP.matrixIds[0] + '"') > 0,
+  && mhR.indexOf('<tr class="open" data-row="' + firstRowId + '"') > 0,
   '超宽屏：高亮的正是默认选中那行');
 
 // 点另一行 → 栏内换成它
